@@ -118,18 +118,40 @@ def apply_binned_scale(fig, theme="light"):
         trace.hovertemplate = trace.hovertemplate.replace("%{z:,}", "%{customdata[" + str(column) + "]:,}")
         trace.z = np.digitize(counts, BIN_EDGES)
 
-    colours = dp.sequential(theme, len(BIN_LABELS))
-    steps = len(colours)
-    scale = []
-    for i, colour in enumerate(colours):
-        scale += [[i / steps, colour], [(i + 1) / steps, colour]]
+    steps = len(BIN_LABELS)
     fig.update_coloraxes(
-        colorscale=scale,
+        colorscale=binned_colorscale(theme),
         cmin=-0.5,
         cmax=steps - 0.5,
         colorbar=dict(tickvals=list(range(steps)), ticktext=list(BIN_LABELS)),
     )
     return fig
+
+
+def binned_colorscale(theme="light"):
+    """Stepped colourscale: one flat band of the sequential ramp per bin."""
+    colours = dp.sequential(theme, len(BIN_LABELS))
+    steps = len(colours)
+    scale = []
+    for i, colour in enumerate(colours):
+        scale += [[i / steps, colour], [(i + 1) / steps, colour]]
+    return scale
+
+
+def theme_patch(theme="light"):
+    """Everything that differs between a light and a dark map, as Plotly.relayout /
+    Plotly.restyle arguments. The page applies it in the browser when the viewer
+    switches theme, so the map keeps its year, zoom and position."""
+    t = dp.TOKENS[theme]
+    layout = {
+        "template": template(theme).to_plotly_json(),
+        **page_layout(theme),
+        "coloraxis.colorscale": binned_colorscale(theme),
+        "annotations[0].font.color": t["muted"],
+    }
+    layout.update({f"geo.{key}": value for key, value in map_geo(theme).items() if key.endswith("color")})
+    # Trace 1 is the outline drawn around Türkiye.
+    return {"layout": layout, "outline": {"marker.line.color": dp.highlight(theme)}}
 
 
 def _wrap_title(text):

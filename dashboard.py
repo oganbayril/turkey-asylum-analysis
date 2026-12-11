@@ -11,7 +11,8 @@ sys.path.insert(0, str(project_root))
 
 from utils.map_functions import create_applications_to_turkey_map, create_applications_from_turkey_map
 from utils.config import VISUALIZATIONS_DIR, CLEAN_DATA_DIR, CLEAN_DATASETS
-from utils.plot_theme import static_chart_name, phone_layout
+from utils import data_palette as dp
+from utils.plot_theme import static_chart_name, phone_layout, theme_patch
 
 st.set_page_config(
     page_title='Turkey Migration Analysis',
@@ -19,57 +20,81 @@ st.set_page_config(
     layout='wide'
 )
 
-# Light or dark, as chosen in the app settings. Every chart is drawn in both
-# palettes (in keyed containers) and CSS shows the one matching the page, so a
-# theme switch is instant and needs no rerun. `theme` is the server's guess for
-# the first paint, before the watcher below has run.
+# Light or dark, as chosen in the app settings. `theme` is the server's guess
+# for the first paint; after that the watcher below keeps the charts in step
+# with the page in the browser, without a rerun.
 theme = st.context.theme.type or 'light'
-other = 'dark' if theme == 'light' else 'light'
 THEMES = ('light', 'dark')
 
-# Invisible watcher: marks <html data-chart-theme="light|dark"> from the page's
-# text colour, checked every 0.1 s (no network, no rerun, no visible output).
+# Invisible watcher (no network, no rerun, no visible output). On every
+# animation frame it reads the page background and
+#  - marks <html data-chart-theme="light|dark"> for the CSS rules below, and
+#  - recolours any map whose colours do not match, with Plotly.relayout /
+#    Plotly.restyle, so the map keeps its year, zoom and position.
 _THEME_WATCH_JS = """
 export default function(component) {
-    const el = component.parentElement.host || component.parentElement;  // parentElement is a shadow root
+    const patches = component.data.patches;
     const root = document.documentElement;
-    const update = () => {
-        const [r, g, b] = getComputedStyle(el).color.match(/\\d+/g).map(Number);
-        const now = 0.2126 * r + 0.7152 * g + 0.0722 * b > 128 ? 'dark' : 'light';
-        if (root.dataset.chartTheme !== now) root.dataset.chartTheme = now;
+    const page = () => document.querySelector('.stApp') || document.body;
+    const luminance = css => {
+        const [r, g, b] = css.match(/[\\d.]+/g).map(Number);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
     };
-    update();
-    const timer = setInterval(update, 100);
-    return () => clearInterval(timer);
+    let frame;
+    const tick = () => {
+        const now = luminance(getComputedStyle(page()).backgroundColor) < 128 ? 'dark' : 'light';
+        if (root.dataset.chartTheme !== now) root.dataset.chartTheme = now;
+        const patch = patches[now];
+        if (window.Plotly) {
+            for (const gd of document.querySelectorAll('.js-plotly-plot')) {
+                const full = gd._fullLayout;
+                if (!full || gd._themeBusy || full.paper_bgcolor === patch.layout.paper_bgcolor) continue;
+                gd._themeBusy = true;
+                Promise.resolve(window.Plotly.relayout(gd, structuredClone(patch.layout)))
+                    .then(() => window.Plotly.restyle(gd, structuredClone(patch.outline), [1]))
+                    .catch(() => {})
+                    .finally(() => { gd._themeBusy = false; });
+            }
+        }
+        frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
 }
 """
 _theme_watch = st.components.v2.component('theme_watch', js=_THEME_WATCH_JS)
 
-# Big numbers in the heading font (Fraunces), as on oganbayril.com. Chart
-# containers are keyed chart_<theme>_<variant>_<name>: the theme rules show the
-# palette matching the page; maps also come in a desktop (wide) and a phone
-# layout, chosen by screen width.
+# - Big numbers in the heading font (Fraunces), as on oganbayril.com.
+# - Maps come in a desktop (map_wide_*) and a phone (map_phone_*) layout,
+#   chosen by screen width.
+# - Static charts come in both palettes (chart_<theme>_*); the page theme
+#   chooses (before the watcher has run, the server's guess does).
+# - The sidebar's About box takes its colours from the sidebar itself:
+#   Streamlit recolours info boxes a few hundred ms after the rest of the page.
+other = 'dark' if theme == 'light' else 'light'
 st.markdown(
     f"""<style>
     [data-testid='stMetricValue'] {{ font-family: Fraunces, serif; }}
-    @media (max-width: 480px) {{ [class*='st-key-chart_'][class*='_wide_'] {{ display: none; }} }}
-    @media (min-width: 481px) {{ [class*='st-key-chart_'][class*='_phone_'] {{ display: none; }} }}
+    @media (max-width: 480px) {{ [class*='st-key-map_wide_'] {{ display: none; }} }}
+    @media (min-width: 481px) {{ [class*='st-key-map_phone_'] {{ display: none; }} }}
     html[data-chart-theme='dark'] [class*='st-key-chart_light_'],
     html[data-chart-theme='light'] [class*='st-key-chart_dark_'],
     html:not([data-chart-theme]) [class*='st-key-chart_{other}_'] {{ display: none; }}
+    html[data-chart-theme='light'] [data-testid='stSidebar'] [data-testid='stAlertContainer'] {{ background-color: {dp.TOKENS['light']['wash']} !important; transition: none !important; }}
+    html[data-chart-theme='dark'] [data-testid='stSidebar'] [data-testid='stAlertContainer'] {{ background-color: {dp.TOKENS['dark']['wash']} !important; transition: none !important; }}
+    [data-testid='stSidebar'] [data-testid='stAlertContainer'],
+    [data-testid='stSidebar'] [data-testid='stAlertContainer'] * {{ color: inherit !important; transition: none !important; }}
     </style>""",
     unsafe_allow_html=True,
 )
 
 
-def show_map(make_map, name):
-    """One map in both palettes, each in a desktop and a phone layout."""
-    for t in THEMES:
-        fig = make_map(t)
-        with st.container(key=f'chart_{t}_wide_{name}'):
-            st.plotly_chart(fig, width='stretch', theme=None)
-        with st.container(key=f'chart_{t}_phone_{name}'):
-            st.plotly_chart(phone_layout(fig), width='stretch', theme=None)
+def show_map(fig, name):
+    """One map, in a desktop and a phone layout."""
+    with st.container(key=f'map_wide_{name}'):
+        st.plotly_chart(fig, width='stretch', theme=None)
+    with st.container(key=f'map_phone_{name}'):
+        st.plotly_chart(phone_layout(fig), width='stretch', theme=None)
 
 
 @st.cache_data(show_spinner=False)
@@ -123,7 +148,7 @@ st.sidebar.markdown("""
 """)
 
 with st.sidebar:
-    _theme_watch(key='theme_watch', height=0)
+    _theme_watch(key='theme_watch', height=0, data={'patches': {t: theme_patch(t) for t in THEMES}})
 
 with st.expander("Data Limitations & Important Context"):
     st.markdown("""
@@ -178,10 +203,10 @@ Hover over countries for detailed statistics including recognition rates.
 tab1, tab2 = st.tabs(['Applications TO Turkey', 'Applications FROM Turkey'])
 
 with tab1:
-    show_map(create_applications_to_turkey_map, 'to')
+    show_map(create_applications_to_turkey_map(theme), 'to')
 
 with tab2:
-    show_map(create_applications_from_turkey_map, 'from')
+    show_map(create_applications_from_turkey_map(theme), 'from')
 
 
 
