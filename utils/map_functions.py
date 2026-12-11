@@ -3,7 +3,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from .config import CLEAN_DATA_DIR, CLEAN_DATASETS
 from . import data_palette as dp
-from .plot_theme import template, apply_binned_scale, map_geo
+from .plot_theme import template, page_layout, apply_binned_scale, map_geo
 
 def create_applications_to_turkey_map(theme='light'):
     """Create the Applications TO Turkey choropleth map"""
@@ -68,7 +68,8 @@ def create_applications_to_turkey_map(theme='light'):
             projection_type='natural earth'
         ),
         height=600,
-        template=template(theme)
+        template=template(theme),
+        **page_layout(theme)
     )
 
     fig.update_coloraxes(
@@ -163,7 +164,8 @@ def create_applications_from_turkey_map(theme='light'):
             projection_type='natural earth'
         ),
         height=600,
-        template=template(theme)
+        template=template(theme),
+        **page_layout(theme)
     )
 
     fig2.update_coloraxes(

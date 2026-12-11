@@ -1,7 +1,10 @@
 import streamlit as st
 import pandas as pd
+import io
 import sys
 from pathlib import Path
+
+from PIL import Image
 
 project_root = Path.cwd().parent
 sys.path.insert(0, str(project_root))
@@ -12,47 +15,79 @@ from utils.plot_theme import static_chart_name, phone_layout
 
 st.set_page_config(
     page_title='Turkey Migration Analysis',
-    page_icon=str(Path(__file__).parent / 'static' / 'favicon.png'),  # oganbayril.com monogram
+    page_icon=str(Path(__file__).parent / 'static' / 'favicon.png'),  # project icon (source: static/favicon.svg)
     layout='wide'
 )
 
-# Light or dark, as chosen in the app settings; charts use the matching palette.
+# Light or dark, as chosen in the app settings. Every chart is drawn in both
+# palettes (in keyed containers) and CSS shows the one matching the page, so a
+# theme switch is instant and needs no rerun. `theme` is the server's guess for
+# the first paint, before the watcher below has run.
 theme = st.context.theme.type or 'light'
+other = 'dark' if theme == 'light' else 'light'
+THEMES = ('light', 'dark')
 
-# Streamlit does not rerun when the viewer switches theme, so the charts would keep
-# the old palette. This invisible watcher reruns once when the page's text colour
-# flips between light and dark (no network, no visible output).
+# Invisible watcher: marks <html data-chart-theme="light|dark"> from the page's
+# text colour, checked every 0.1 s (no network, no rerun, no visible output).
 _THEME_WATCH_JS = """
 export default function(component) {
-    const { data, setTriggerValue, parentElement } = component;
-    const el = parentElement.host || parentElement;  // parentElement is a shadow root
-    const current = () => {
+    const el = component.parentElement.host || component.parentElement;  // parentElement is a shadow root
+    const root = document.documentElement;
+    const update = () => {
         const [r, g, b] = getComputedStyle(el).color.match(/\\d+/g).map(Number);
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b > 128 ? 'dark' : 'light';
+        const now = 0.2126 * r + 0.7152 * g + 0.0722 * b > 128 ? 'dark' : 'light';
+        if (root.dataset.chartTheme !== now) root.dataset.chartTheme = now;
     };
-    const timer = setInterval(() => {
-        const now = current();
-        if (now !== data.theme && window.__themeRerunFor !== now) {
-            window.__themeRerunFor = now;
-            setTriggerValue('theme', now);
-        }
-    }, 500);
+    update();
+    const timer = setInterval(update, 100);
     return () => clearInterval(timer);
 }
 """
 _theme_watch = st.components.v2.component('theme_watch', js=_THEME_WATCH_JS)
 
-# Big numbers in the heading font (Fraunces), as on oganbayril.com. Each map is
-# drawn twice (desktop and phone layout, in keyed containers); the screen width
-# decides which one shows.
+# Big numbers in the heading font (Fraunces), as on oganbayril.com. Chart
+# containers are keyed chart_<theme>_<variant>_<name>: the theme rules show the
+# palette matching the page; maps also come in a desktop (wide) and a phone
+# layout, chosen by screen width.
 st.markdown(
-    """<style>
-    [data-testid='stMetricValue'] { font-family: Fraunces, serif; }
-    @media (max-width: 480px) { [class*='st-key-map_wide_'] { display: none; } }
-    @media (min-width: 481px) { [class*='st-key-map_phone_'] { display: none; } }
+    f"""<style>
+    [data-testid='stMetricValue'] {{ font-family: Fraunces, serif; }}
+    @media (max-width: 480px) {{ [class*='st-key-chart_'][class*='_wide_'] {{ display: none; }} }}
+    @media (min-width: 481px) {{ [class*='st-key-chart_'][class*='_phone_'] {{ display: none; }} }}
+    html[data-chart-theme='dark'] [class*='st-key-chart_light_'],
+    html[data-chart-theme='light'] [class*='st-key-chart_dark_'],
+    html:not([data-chart-theme]) [class*='st-key-chart_{other}_'] {{ display: none; }}
     </style>""",
     unsafe_allow_html=True,
 )
+
+
+def show_map(make_map, name):
+    """One map in both palettes, each in a desktop and a phone layout."""
+    for t in THEMES:
+        fig = make_map(t)
+        with st.container(key=f'chart_{t}_wide_{name}'):
+            st.plotly_chart(fig, width='stretch', theme=None)
+        with st.container(key=f'chart_{t}_phone_{name}'):
+            st.plotly_chart(phone_layout(fig), width='stretch', theme=None)
+
+
+@st.cache_data(show_spinner=False)
+def web_chart(stem, t, width=2400):
+    """A static chart at web size (the notebook saves 12,000 px wide PNGs)."""
+    with Image.open(VISUALIZATIONS_DIR / static_chart_name(stem, t)) as im:
+        im = im.convert('RGB')
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    buffer = io.BytesIO()
+    im.save(buffer, format='PNG', optimize=True)
+    return buffer.getvalue()
+
+
+def show_static_chart(stem):
+    for t in THEMES:
+        with st.container(key=f'chart_{t}_img_{stem}'):
+            st.image(web_chart(stem, t), width='stretch')
+
 
 st.title('Turkey Migration Analysis Dashboard')
 st.markdown("""
@@ -88,7 +123,7 @@ st.sidebar.markdown("""
 """)
 
 with st.sidebar:
-    _theme_watch(key='theme_watch', data={'theme': theme}, height=0, on_theme_change=lambda: None)
+    _theme_watch(key='theme_watch', height=0)
 
 with st.expander("Data Limitations & Important Context"):
     st.markdown("""
@@ -143,18 +178,10 @@ Hover over countries for detailed statistics including recognition rates.
 tab1, tab2 = st.tabs(['Applications TO Turkey', 'Applications FROM Turkey'])
 
 with tab1:
-    fig1 = create_applications_to_turkey_map(theme)
-    with st.container(key='map_wide_to'):
-        st.plotly_chart(fig1, width='stretch', theme=None)
-    with st.container(key='map_phone_to'):
-        st.plotly_chart(phone_layout(fig1), width='stretch', theme=None)
+    show_map(create_applications_to_turkey_map, 'to')
 
 with tab2:
-    fig2 = create_applications_from_turkey_map(theme)
-    with st.container(key='map_wide_from'):
-        st.plotly_chart(fig2, width='stretch', theme=None)
-    with st.container(key='map_phone_from'):
-        st.plotly_chart(phone_layout(fig2), width='stretch', theme=None)
+    show_map(create_applications_from_turkey_map, 'from')
 
 
 
@@ -165,21 +192,21 @@ recognition rates by nationality, and temporal trends. Expand each section to ex
 """)
 
 with st.expander('Turkey as a Refugee Host Country'):
-    st.image(VISUALIZATIONS_DIR / static_chart_name('to_turkey_analysis', theme), width='stretch')
+    show_static_chart('to_turkey_analysis')
     st.caption("""
     **Key Insights:** Afghanistan sent the most applications overall (~389k), followed by Iraq (~301k).  
     Syria has the highest recognition rate among top applicant countries (~93%), with others varying significantly.
     """)
 
 with st.expander('Turkey as an Origin Country'):
-    st.image(VISUALIZATIONS_DIR / static_chart_name('from_turkey_analysis', theme), width='stretch')
+    show_static_chart('from_turkey_analysis')
     st.caption("""
     **Key Insights:** Germany received the most Turkish asylum applications (~350k), followed by France.  
     Recognition rates vary widely by destination country, with Canada showing the highest acceptance rate.
     """)
 
 with st.expander("Comparative Analysis: Turkey's Dual Role"):
-    st.image(VISUALIZATIONS_DIR / static_chart_name('comparison_analysis', theme), width='stretch')
+    show_static_chart('comparison_analysis')
     st.caption("""
     **Key Insight:** The crossover point occurred around 2021-2023, when Turkish citizens seeking asylum abroad 
     began to exceed refugees seeking protection in Turkey (in formal applications tracked by UNHCR).

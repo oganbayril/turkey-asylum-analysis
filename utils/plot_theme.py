@@ -37,15 +37,29 @@ def map_geo(theme="light"):
     )
 
 
+def page_layout(theme="light"):
+    """Background and text, to set on each figure as well as in the template.
+
+    Streamlit's chart wrapper fills paper_bgcolor, plot_bgcolor and font from
+    the page's *current* theme whenever the figure leaves them unset (a
+    template value does not count), so a chart drawn for the other theme would
+    take the wrong background and text colour.
+    """
+    t = dp.TOKENS[theme]
+    return dict(
+        paper_bgcolor=t["paper"],
+        plot_bgcolor=t["paper"],
+        font=dict(family=TEXT_FONT, color=t["body"], size=13),
+    )
+
+
 def template(theme="light"):
     """Plotly template: fonts, backgrounds, text, hover, legend, colourbar, map, slider."""
     t = dp.TOKENS[theme]
     return go.layout.Template(
         layout=dict(
-            font=dict(family=TEXT_FONT, color=t["body"], size=13),
+            **page_layout(theme),
             title=dict(font=dict(family=TITLE_FONT, color=t["ink"], size=20), x=0.01, xanchor="left"),
-            paper_bgcolor=t["paper"],
-            plot_bgcolor=t["paper"],
             colorway=dp.categorical(theme),
             margin=dict(l=8, r=8, t=56, b=56),
             hoverlabel=dict(
