@@ -8,14 +8,53 @@ sys.path.insert(0, str(project_root))
 
 from utils.map_functions import create_applications_to_turkey_map, create_applications_from_turkey_map
 from utils.config import VISUALIZATIONS_DIR, CLEAN_DATA_DIR, CLEAN_DATASETS
+from utils.plot_theme import static_chart_name, phone_layout
 
 st.set_page_config(
     page_title='Turkey Migration Analysis',
-    page_icon='🗺️',
+    page_icon=str(Path(__file__).parent / 'static' / 'favicon.png'),  # oganbayril.com monogram
     layout='wide'
 )
 
-st.title('🗺️ Turkey Migration Analysis Dashboard')
+# Light or dark, as chosen in the app settings; charts use the matching palette.
+theme = st.context.theme.type or 'light'
+
+# Streamlit does not rerun when the viewer switches theme, so the charts would keep
+# the old palette. This invisible watcher reruns once when the page's text colour
+# flips between light and dark (no network, no visible output).
+_THEME_WATCH_JS = """
+export default function(component) {
+    const { data, setTriggerValue, parentElement } = component;
+    const el = parentElement.host || parentElement;  // parentElement is a shadow root
+    const current = () => {
+        const [r, g, b] = getComputedStyle(el).color.match(/\\d+/g).map(Number);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b > 128 ? 'dark' : 'light';
+    };
+    const timer = setInterval(() => {
+        const now = current();
+        if (now !== data.theme && window.__themeRerunFor !== now) {
+            window.__themeRerunFor = now;
+            setTriggerValue('theme', now);
+        }
+    }, 500);
+    return () => clearInterval(timer);
+}
+"""
+_theme_watch = st.components.v2.component('theme_watch', js=_THEME_WATCH_JS)
+
+# Big numbers in the heading font (Fraunces), as on oganbayril.com. Each map is
+# drawn twice (desktop and phone layout, in keyed containers); the screen width
+# decides which one shows.
+st.markdown(
+    """<style>
+    [data-testid='stMetricValue'] { font-family: Fraunces, serif; }
+    @media (max-width: 480px) { [class*='st-key-map_wide_'] { display: none; } }
+    @media (min-width: 481px) { [class*='st-key-map_phone_'] { display: none; } }
+    </style>""",
+    unsafe_allow_html=True,
+)
+
+st.title('Turkey Migration Analysis Dashboard')
 st.markdown("""
 Interactive exploration of refugee and asylum seeker flows involving Turkey from 2000-2025.  
 This dashboard examines Turkey's unique dual role as both a major refugee host country and a source of asylum seekers.
@@ -39,16 +78,19 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("**Key Findings:**")
 st.sidebar.markdown("""
 **Turkey as Refugee Host (2011-2018):**
-- 🔴 Syrian crisis peaked at ~130k applications in 2015
+- Syrian crisis peaked at ~130k applications in 2015
 - Recognition rates varied widely by nationality
 
 **Turkey as Origin Country (2016-present):**
-- 🟠 Initial surge after 2016 coup attempt
-- 📈 Dramatic increase 2021-2023 (economic crisis, political repression)
+- Initial surge after 2016 coup attempt
+- Dramatic increase 2021-2023 (economic crisis, political repression)
 - Applications peaked at ~150k in 2023
 """)
 
-with st.expander("⚠️ Data Limitations & Important Context"):
+with st.sidebar:
+    _theme_watch(key='theme_watch', data={'theme': theme}, height=0, on_theme_change=lambda: None)
+
+with st.expander("Data Limitations & Important Context"):
     st.markdown("""
     ### Data Completeness Issues
     
@@ -78,7 +120,7 @@ def load_data():
 apps_to_turkey, apps_from_turkey = load_data()
 
 
-st.header('📊 Quick Stats')
+st.header('Quick Stats')
 
 col1, col2 = st.columns(2)
 
@@ -92,7 +134,7 @@ with col2:
 
 
 
-st.header('🗺️ Interactive Maps')
+st.header('Interactive Maps')
 st.markdown("""
 Use the **year slider** on each map to see how refugee flows evolved over time.  
 Hover over countries for detailed statistics including recognition rates.
@@ -101,37 +143,43 @@ Hover over countries for detailed statistics including recognition rates.
 tab1, tab2 = st.tabs(['Applications TO Turkey', 'Applications FROM Turkey'])
 
 with tab1:
-    fig1 = create_applications_to_turkey_map()
-    st.plotly_chart(fig1, width='stretch')
+    fig1 = create_applications_to_turkey_map(theme)
+    with st.container(key='map_wide_to'):
+        st.plotly_chart(fig1, width='stretch', theme=None)
+    with st.container(key='map_phone_to'):
+        st.plotly_chart(phone_layout(fig1), width='stretch', theme=None)
 
 with tab2:
-    fig2 = create_applications_from_turkey_map()
-    st.plotly_chart(fig2, width='stretch')
+    fig2 = create_applications_from_turkey_map(theme)
+    with st.container(key='map_wide_from'):
+        st.plotly_chart(fig2, width='stretch', theme=None)
+    with st.container(key='map_phone_from'):
+        st.plotly_chart(phone_layout(fig2), width='stretch', theme=None)
 
 
 
-st.header('📊 Detailed Analysis')
+st.header('Detailed Analysis')
 st.markdown("""
 The following charts provide deeper statistical insights into application volumes, 
 recognition rates by nationality, and temporal trends. Expand each section to explore.
 """)
 
-with st.expander('🔍 Turkey as a Refugee Host Country'):
-    st.image(VISUALIZATIONS_DIR / 'to_turkey_analysis.png', width='stretch')
+with st.expander('Turkey as a Refugee Host Country'):
+    st.image(VISUALIZATIONS_DIR / static_chart_name('to_turkey_analysis', theme), width='stretch')
     st.caption("""
     **Key Insights:** Afghanistan sent the most applications overall (~389k), followed by Iraq (~301k).  
     Syria has the highest recognition rate among top applicant countries (~93%), with others varying significantly.
     """)
 
-with st.expander('🔍 Turkey as an Origin Country'):
-    st.image(VISUALIZATIONS_DIR / 'from_turkey_analysis.png', width='stretch')
+with st.expander('Turkey as an Origin Country'):
+    st.image(VISUALIZATIONS_DIR / static_chart_name('from_turkey_analysis', theme), width='stretch')
     st.caption("""
     **Key Insights:** Germany received the most Turkish asylum applications (~350k), followed by France.  
     Recognition rates vary widely by destination country, with Canada showing the highest acceptance rate.
     """)
 
-with st.expander("🔍 Comparative Analysis: Turkey's Dual Role"):
-    st.image(VISUALIZATIONS_DIR / 'comparison_analysis.png', width='stretch')
+with st.expander("Comparative Analysis: Turkey's Dual Role"):
+    st.image(VISUALIZATIONS_DIR / static_chart_name('comparison_analysis', theme), width='stretch')
     st.caption("""
     **Key Insight:** The crossover point occurred around 2021-2023, when Turkish citizens seeking asylum abroad 
     began to exceed refugees seeking protection in Turkey (in formal applications tracked by UNHCR).
@@ -139,9 +187,10 @@ with st.expander("🔍 Comparative Analysis: Turkey's Dual Role"):
     
 st.markdown("---")
 st.markdown("""
-<div style='text-align: center; color: gray; font-size: 0.9em;'>
-    📓 <a href='https://github.com/oganbayril/turkey-asylum-analysis' target='_blank'>View on GitHub</a> 
+<div style='text-align: center; font-size: 0.9em;'>
+    <a href='https://github.com/oganbayril/turkey-asylum-analysis' target='_blank'>View on GitHub</a> 
     for detailed methodology and Jupyter notebooks<br>
-    Data: UNHCR Population Statistics Database | Analysis: 2000-2025
+    Data: UNHCR Population Statistics Database | Analysis: 2000-2025<br>
+    <a href='https://oganbayril.com/projects' target='_blank'>Part of oganbayril.com</a>
 </div>
 """, unsafe_allow_html=True)

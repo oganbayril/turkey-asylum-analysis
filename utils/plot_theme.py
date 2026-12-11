@@ -1,0 +1,206 @@
+"""Shared chart look for the dashboard (portfolio theme, light and dark).
+
+Colours come only from data_palette.py. Fonts: Inter for text, Fraunces for
+titles; the browser gets them from the app's self-hosted @font-face rules
+(.streamlit/config.toml), matplotlib from the TTFs in utils/fonts.
+"""
+from pathlib import Path
+
+import numpy as np
+import plotly.graph_objects as go
+
+from . import data_palette as dp
+
+TEXT_FONT = "Inter, sans-serif"
+TITLE_FONT = "Fraunces, serif"
+
+# Map bins: decades (each step 10x the last). Values are integer counts >= 5.
+BIN_EDGES = (10, 100, 1_000, 10_000)
+BIN_LABELS = ("Under 10", "10–99", "100–999", "1,000–9,999", "10,000+")
+
+
+def map_geo(theme="light"):
+    """Map base layers. Apply with fig.update_geos(**map_geo(theme)) as well: a
+    figure's geo.visible=False switches these layers off over the template."""
+    t = dp.TOKENS[theme]
+    return dict(
+        bgcolor=t["paper"],
+        showland=True,
+        landcolor=dp.land(theme),
+        showcountries=True,
+        countrycolor=t["rule"],
+        showcoastlines=True,
+        coastlinecolor=t["rule"],
+        showocean=False,
+        showlakes=False,
+        showframe=False,
+    )
+
+
+def template(theme="light"):
+    """Plotly template: fonts, backgrounds, text, hover, legend, colourbar, map, slider."""
+    t = dp.TOKENS[theme]
+    return go.layout.Template(
+        layout=dict(
+            font=dict(family=TEXT_FONT, color=t["body"], size=13),
+            title=dict(font=dict(family=TITLE_FONT, color=t["ink"], size=20), x=0.01, xanchor="left"),
+            paper_bgcolor=t["paper"],
+            plot_bgcolor=t["paper"],
+            colorway=dp.categorical(theme),
+            margin=dict(l=8, r=8, t=56, b=56),
+            hoverlabel=dict(
+                bgcolor=t["paper"],
+                bordercolor=t["ink"],
+                font=dict(family=TEXT_FONT, color=t["ink"], size=13),
+            ),
+            legend=dict(bgcolor=t["legend_bg"], borderwidth=0, font=dict(color=t["body"])),
+            coloraxis=dict(
+                colorbar=dict(
+                    outlinewidth=0,
+                    ticks="",
+                    tickfont=dict(color=t["body"]),
+                    title=dict(font=dict(color=t["ink"])),
+                )
+            ),
+            geo=map_geo(theme),
+            annotationdefaults=dict(font=dict(color=t["muted"])),
+            sliderdefaults=dict(
+                bgcolor=t["wash"],
+                activebgcolor=t["ink"],
+                bordercolor=t["rule"],
+                borderwidth=1,
+                tickcolor=t["muted"],
+                font=dict(color=t["body"], size=11),
+                currentvalue=dict(font=dict(family=TITLE_FONT, color=t["ink"], size=18)),
+            ),
+            updatemenudefaults=dict(
+                bgcolor=t["paper"],
+                bordercolor=t["ink"],
+                borderwidth=1,
+                font=dict(color=t["ink"]),
+            ),
+        ),
+        data=dict(
+            choropleth=[go.Choropleth(marker=dict(line=dict(color=t["paper"], width=0.5)))],
+        ),
+    )
+
+
+def apply_binned_scale(fig, theme="light"):
+    """Colour an animated px.choropleth by BIN_EDGES on the sequential ramp.
+
+    The colour value z becomes the bin index; the real count moves to the last
+    customdata column and the hover template reads it from there with the same
+    format, so hover text is unchanged. Fixed cmin/cmax keep the scale the same
+    in every frame.
+    """
+    traces = [fig.data[0]] + [frame.data[0] for frame in fig.frames]
+    for trace in traces:
+        counts = np.asarray(trace.z)
+        custom = np.asarray(trace.customdata, dtype=object)
+        column = custom.shape[1]
+        assert trace.hovertemplate.count("%{z:,}") == 1, trace.hovertemplate
+        trace.customdata = np.column_stack([custom, counts.astype(object)])
+        trace.hovertemplate = trace.hovertemplate.replace("%{z:,}", "%{customdata[" + str(column) + "]:,}")
+        trace.z = np.digitize(counts, BIN_EDGES)
+
+    colours = dp.sequential(theme, len(BIN_LABELS))
+    steps = len(colours)
+    scale = []
+    for i, colour in enumerate(colours):
+        scale += [[i / steps, colour], [(i + 1) / steps, colour]]
+    fig.update_coloraxes(
+        colorscale=scale,
+        cmin=-0.5,
+        cmax=steps - 0.5,
+        colorbar=dict(tickvals=list(range(steps)), ticktext=list(BIN_LABELS)),
+    )
+    return fig
+
+
+def _wrap_title(text):
+    """Break a one-line title at the space nearest its middle (same words, two lines)."""
+    if "<br>" in text or " " not in text:
+        return text
+    middle = len(text) / 2
+    cut = min((i for i, ch in enumerate(text) if ch == " "), key=lambda i: abs(i - middle))
+    return text[:cut] + "<br>" + text[cut + 1:]
+
+
+PHONE_HEIGHT = 520
+
+
+def phone_layout(fig):
+    """Copy of an animated map laid out for phones (about 480px wide or less).
+
+    The map gets the full width; the colourbar runs horizontally below it, then
+    the source note, then the play buttons and year slider. The title wraps onto
+    two lines at a smaller size so it is not clipped. Data, frames and hover are
+    untouched.
+    """
+    fig = go.Figure(fig)
+    top, bottom = 96, 190  # top leaves a strip above the title for Plotly's toolbar
+    plot_h = PHONE_HEIGHT - top - bottom
+    below = lambda px: -px / plot_h  # paper y for `px` pixels under the map
+
+    fig.update_layout(
+        height=PHONE_HEIGHT,
+        margin=dict(l=0, r=0, t=top, b=bottom),
+        title=dict(text=_wrap_title(fig.layout.title.text), font=dict(size=16), x=0.02,
+                   yref="paper", y=1, yanchor="bottom", pad=dict(b=10)),
+    )
+    fig.update_coloraxes(colorbar=dict(
+        orientation="h", lenmode="fraction", len=1, x=0.5, xanchor="center",
+        y=below(6), yanchor="top", thickness=12,
+        title=dict(side="top"), tickfont=dict(size=10),
+    ))
+    fig.update_annotations(y=below(84), yanchor="top", x=0, xanchor="left")
+    fig.update_layout(
+        updatemenus=[dict(x=0, xanchor="left", pad=dict(t=112, r=10))],
+        sliders=[dict(x=0.27, len=0.68, pad=dict(t=104, b=10))],  # room for the last year label
+    )
+    return fig
+
+
+# --- matplotlib (static PNGs made in notebooks/02_analysis.ipynb) ---------------
+
+FONT_DIR = Path(__file__).parent / "fonts"
+
+
+def static_chart_name(stem, theme="light"):
+    """File name of a static chart: light keeps the original name, dark adds _dark."""
+    return f"{stem}.png" if theme == "light" else f"{stem}_dark.png"
+
+
+def mpl_rc(theme="light"):
+    """rcParams for matplotlib/pandas charts in the portfolio look."""
+    from cycler import cycler
+    from matplotlib import font_manager
+
+    for font_file in ("Inter.ttf", "Fraunces.ttf"):
+        font_manager.fontManager.addfont(str(FONT_DIR / font_file))
+
+    t = dp.TOKENS[theme]
+    return {
+        "font.family": "Inter",
+        "text.color": t["body"],
+        "axes.titlecolor": t["ink"],
+        "axes.labelcolor": t["body"],
+        "xtick.color": t["muted"],
+        "ytick.color": t["muted"],
+        "xtick.labelcolor": t["body"],
+        "ytick.labelcolor": t["body"],
+        "axes.prop_cycle": cycler(color=dp.categorical(theme)),
+        "figure.facecolor": t["paper"],
+        "axes.facecolor": t["paper"],
+        "savefig.facecolor": t["paper"],
+        "axes.edgecolor": t["rule"],
+        "axes.linewidth": 0.8,
+        "axes.grid": True,
+        "grid.color": t["rule"],
+        "grid.linewidth": 0.6,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "legend.frameon": False,
+        "patch.edgecolor": "none",
+    }
