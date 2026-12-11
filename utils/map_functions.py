@@ -2,8 +2,10 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from .config import CLEAN_DATA_DIR, CLEAN_DATASETS
+from . import data_palette as dp
+from .plot_theme import template, apply_binned_scale, map_geo
 
-def create_applications_to_turkey_map():
+def create_applications_to_turkey_map(theme='light'):
     """Create the Applications TO Turkey choropleth map"""
     
     apps_from_turkey = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['apps_to_turkey'])
@@ -48,7 +50,6 @@ def create_applications_to_turkey_map():
                     'Applications': ':,',
                     'Recognition Rate': True
                     },
-        color_continuous_scale='Viridis',       
         labels={'Applications': 'Applications',
                 'Recognition Rate': 'Recognition Rate'},
         title='Asylum Applications to Turkey by Origin Country (2000-2018)'
@@ -66,7 +67,8 @@ def create_applications_to_turkey_map():
             showcoastlines=True,
             projection_type='natural earth'
         ),
-        height=600
+        height=600,
+        template=template(theme)
     )
 
     fig.update_coloraxes(
@@ -77,13 +79,16 @@ def create_applications_to_turkey_map():
         )
     )
 
+    fig.update_geos(**map_geo(theme))
+    apply_binned_scale(fig, theme)
+
     fig.add_trace(
         go.Choropleth(
             locations=['TUR'],
             z=[0],
             colorscale=[[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0)']],  # Transparent fill
             showscale=False,
-            marker_line_color='red',
+            marker_line_color=dp.highlight(theme),
             marker_line_width=2,
             text=['Turkey (Destination)'],
             hoverinfo='text',
@@ -95,12 +100,12 @@ def create_applications_to_turkey_map():
         xref='paper', yref='paper',
         x=0, y=-0.1,
         showarrow=False,
-        font=dict(size=10, color='gray')
+        font=dict(size=10, color=dp.TOKENS[theme]['muted'])
     )
     
     return fig
 
-def create_applications_from_turkey_map():
+def create_applications_from_turkey_map(theme='light'):
     """Create the Applications FROM Turkey choropleth map"""
     
     apps_from_turkey = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['apps_from_turkey'])
@@ -141,7 +146,6 @@ def create_applications_from_turkey_map():
                     'Applications': ':,',
                     'Recognition Rate': True
                     },
-        color_continuous_scale='Viridis',
         labels={'Applications': 'Applications',
                 'Recognition Rate': 'Recognition Rate'},
         title='Asylum Applications from Turkey by Destination Country (2000-2025)'
@@ -158,7 +162,8 @@ def create_applications_from_turkey_map():
             showcoastlines=True,
             projection_type='natural earth'
         ),
-        height=600
+        height=600,
+        template=template(theme)
     )
 
     fig2.update_coloraxes(
@@ -169,13 +174,16 @@ def create_applications_from_turkey_map():
         )
     )
 
+    fig2.update_geos(**map_geo(theme))
+    apply_binned_scale(fig2, theme)
+
     fig2.add_trace(
         go.Choropleth(
             locations=['TUR'],
             z=[0],
             colorscale=[[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0)']],  # Transparent fill
             showscale=False,
-            marker_line_color='orange',
+            marker_line_color=dp.highlight(theme),
             marker_line_width=2,
             text=['Turkey (Origin)'],
             hoverinfo='text',
@@ -187,7 +195,7 @@ def create_applications_from_turkey_map():
         xref='paper', yref='paper',
         x=0, y=-0.1,
         showarrow=False,
-        font=dict(size=10, color='gray')
+        font=dict(size=10, color=dp.TOKENS[theme]['muted'])
     )
 
     return fig2
