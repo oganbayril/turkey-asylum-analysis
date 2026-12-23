@@ -209,8 +209,8 @@ with st.expander("Data Limitations & Important Context"):
 
     ### Data Completeness Issues
     
-    **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~3.6 million Syrian 
-    refugees are under "Temporary Protection" status and not reflected in these numbers.
+    **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~2.3 million Syrian 
+    refugees (end of 2025) are under "Temporary Protection" status and not reflected in these numbers.
     
     **Missing recent data:** Some countries (Syria, Somalia) have incomplete data post-2018, likely due to 
     reporting changes or Turkey's shift to Temporary Protection policies.
@@ -276,14 +276,14 @@ recognition rates by nationality, and temporal trends. Expand each section to ex
 with st.expander('Turkey as a Refugee Host Country'):
     show_static_chart('to_turkey_analysis')
     st.caption("""
-    **Key Insights:** Afghanistan sent the most applications overall (~387k), followed by Iraq (~300k).  
+    **Key Insights:** Afghanistan sent the most applications overall (~389k), followed by Iraq (~301k).  
     Syria has the highest recognition rate among top applicant countries (~94% of decisions), with others varying significantly.
     """)
 
 with st.expander('Turkey as an Origin Country'):
     show_static_chart('from_turkey_analysis')
     st.caption("""
-    **Key Insights:** Germany received the most Turkish asylum applications (~250k), followed by France.  
+    **Key Insights:** Germany received the most Turkish asylum applications (~255k), followed by France.  
     Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).
     """)
 

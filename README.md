@@ -43,7 +43,7 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 - Germany, France, and the United States were top destination countries
 
 ### Data Limitations
-Post-2018 data for applications TO Turkey is incomplete due to Turkey's shift to "Temporary Protection" status for many refugees (particularly Syrians). Turkey currently hosts ~3.6 million Syrian refugees under this status, not reflected in formal UNHCR asylum statistics.
+Post-2018 data for applications TO Turkey is incomplete due to Turkey's shift to "Temporary Protection" status for many refugees (particularly Syrians). At the end of 2025, Turkey hosted ~2.3 million Syrian refugees under this status, not reflected in formal UNHCR asylum statistics.
 
 ## 🗂️ Project Structure
 ```
@@ -71,6 +71,7 @@ turkey-asylum-analysis/
 ├── dashboard.py               # Streamlit dashboard application
 ├── pyproject.toml             # Dependencies (exact versions in uv.lock)
 ├── requirements.txt           # The same versions, for pip
+├── DATA_NOTES.md              # Definitions, decisions and known data issues
 └── README.md
 ```
 
@@ -121,6 +122,8 @@ They check the definitions, the maps, and that the figures quoted in the text ma
 - Asylum applications and decisions data (2000-2025)
 - Covers 4 datasets: applications to/from Turkey, decisions by Turkey/other countries
 - Available at: https://data.humdata.org/dataset/unhcr-population-data-for-tur
+
+Definitions, decisions and known data issues: [DATA_NOTES.md](DATA_NOTES.md).
 
 ## 🛠️ Technologies Used
 
