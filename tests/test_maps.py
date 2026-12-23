@@ -92,3 +92,11 @@ def test_phone_layout_leaves_the_original_alone(name):
 
 def test_palette_contrast():
     dp.check()
+
+
+@pytest.mark.parametrize('name', MAPS)
+def test_map_sets_its_own_view(name):
+    """Left unset, the view is up to the map library, and its default has changed before."""
+    fig = MAPS[name][0]()
+    for figure in (fig, phone_layout(fig)):
+        assert figure.layout.geo.fitbounds is not None
