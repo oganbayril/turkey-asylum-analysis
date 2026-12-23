@@ -22,40 +22,61 @@ st.set_page_config(
 theme = st.context.theme.type or 'light'
 THEMES = ('light', 'dark')
 
-# Invisible watcher (no network, no rerun, no visible output). On every
-# animation frame it reads the page background and
+# Invisible watcher (no network, no rerun, no visible output). When the page
+# changes, it reads the page background before the next frame is drawn and
 #  - marks <html data-chart-theme="light|dark"> for the CSS rules below, and
 #  - recolours any map whose colours do not match, with Plotly.relayout /
 #    Plotly.restyle, so the map keeps its year, zoom and position.
+# Streamlit switches theme by changing CSS classes, and new maps add elements,
+# so watching those two is enough. The background then fades, so it checks every
+# frame for a second after each change. An idle page costs nothing.
 _THEME_WATCH_JS = """
 export default function(component) {
     const patches = component.data.patches;
     const root = document.documentElement;
     const page = () => document.querySelector('.stApp') || document.body;
-    const luminance = css => {
-        const [r, g, b] = css.match(/[\\d.]+/g).map(Number);
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const pageTheme = () => {
+        const rgb = (getComputedStyle(page()).backgroundColor.match(/[\\d.]+/g) || []).map(Number);
+        if (rgb.length < 3) return null;
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] < 128 ? 'dark' : 'light';
     };
-    let frame;
-    const tick = () => {
-        const now = luminance(getComputedStyle(page()).backgroundColor) < 128 ? 'dark' : 'light';
-        if (root.dataset.chartTheme !== now) root.dataset.chartTheme = now;
-        const patch = patches[now];
-        if (window.Plotly) {
-            for (const gd of document.querySelectorAll('.js-plotly-plot')) {
-                const full = gd._fullLayout;
-                if (!full || gd._themeBusy || full.paper_bgcolor === patch.layout.paper_bgcolor) continue;
-                gd._themeBusy = true;
-                Promise.resolve(window.Plotly.relayout(gd, structuredClone(patch.layout)))
-                    .then(() => window.Plotly.restyle(gd, structuredClone(patch.outline), [1]))
-                    .catch(() => {})
-                    .finally(() => { gd._themeBusy = false; });
-            }
-        }
-        frame = requestAnimationFrame(tick);
+    const recolour = (gd, theme) => {
+        const patch = patches[theme];
+        const full = gd._fullLayout;
+        if (!full || gd._themeBusy || gd._themeFailed === theme) return;
+        if (full.paper_bgcolor === patch.layout.paper_bgcolor) return;
+        gd._themeBusy = true;
+        Promise.resolve(window.Plotly.relayout(gd, structuredClone(patch.layout)))
+            .then(() => window.Plotly.restyle(gd, structuredClone(patch.outline), [1]))
+            .then(() => { gd._themeFailed = null; })
+            .catch(error => {
+                gd._themeFailed = theme;  // do not retry the same change forever
+                console.warn('Could not recolour a map for the', theme, 'theme:', error);
+            })
+            .finally(() => { gd._themeBusy = false; schedule(); });
     };
-    tick();
-    return () => cancelAnimationFrame(frame);
+    let frame = 0;
+    let watchUntil = 0;
+    const update = () => {
+        frame = performance.now() < watchUntil ? requestAnimationFrame(update) : 0;
+        const theme = pageTheme();
+        if (!theme) return;
+        if (root.dataset.chartTheme !== theme) root.dataset.chartTheme = theme;
+        if (!window.Plotly) return;
+        for (const gd of document.querySelectorAll('.js-plotly-plot')) recolour(gd, theme);
+    };
+    const schedule = () => {
+        watchUntil = performance.now() + 1000;
+        if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    const observer = new MutationObserver(schedule);
+    observer.observe(root, {subtree: true, childList: true, attributes: true, attributeFilter: ['class']});
+    schedule();
+    return () => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+    };
 }
 """
 _theme_watch = st.components.v2.component('theme_watch', js=_THEME_WATCH_JS)
