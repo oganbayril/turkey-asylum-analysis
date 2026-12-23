@@ -148,7 +148,13 @@ def create_applications_from_turkey_map(theme='light'):
         title='First-Time Asylum Applications from Turkey by Destination Country (2000-2025)'
     )
 
+    # A fixed world view. Unset, newer Plotly versions zoom to the coloured
+    # countries, which centres the map on the Americas. 11 degrees east keeps
+    # every country whole; the latitudes leave out Antarctica.
     fig2.update_geos(
+        fitbounds=False,
+        projection_rotation_lon=11,
+        lataxis_range=[-57, 84],
         visible=False,
         showcountries=True
     )
