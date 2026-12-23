@@ -2,6 +2,10 @@
 #    uv export --frozen --no-hashes --no-emit-project -o requirements.txt
 altair==6.0.0
     # via streamlit
+anyio==4.16.0
+    # via
+    #   starlette
+    #   streamlit
 appnope==0.1.4 ; sys_platform == 'darwin'
     # via ipykernel
 asttokens==3.0.0
@@ -10,12 +14,8 @@ attrs==25.4.0
     # via
     #   jsonschema
     #   referencing
-blinker==1.9.0
-    # via streamlit
 branca==0.8.2
     # via folium
-cachetools==7.0.2
-    # via streamlit
 certifi==2026.11.20
     # via requests
 cffi==1.17.1 ; implementation_name == 'pypy'
@@ -23,7 +23,9 @@ cffi==1.17.1 ; implementation_name == 'pypy'
 charset-normalizer==3.4.4
     # via requests
 click==8.3.1
-    # via streamlit
+    # via
+    #   streamlit
+    #   uvicorn
 colorama==0.4.6 ; sys_platform == 'win32'
     # via
     #   click
@@ -46,18 +48,20 @@ folium==0.20.0
     # via turkey-migration-analysis
 fonttools==4.69.1
     # via matplotlib
-gitdb==4.0.12
-    # via gitpython
-gitpython==3.2.1
-    # via streamlit
+h11==0.16.0
+    # via uvicorn
 idna==3.22
-    # via requests
+    # via
+    #   anyio
+    #   requests
 ipykernel==6.29.5
     # via turkey-migration-analysis
 ipython==9.4.0
     # via ipykernel
 ipython-pygments-lexers==1.1.1
     # via ipython
+itsdangerous==2.2.0
+    # via streamlit
 jedi==0.19.2
     # via ipython
 jinja2==3.1.6
@@ -127,7 +131,7 @@ pathlib==1.0.1
     # via turkey-migration-analysis
 pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
     # via ipython
-pillow==12.3.0
+pillow==13.0.0
     # via
     #   matplotlib
     #   streamlit
@@ -162,6 +166,8 @@ python-dateutil==2.9.0.post0
     #   jupyter-client
     #   matplotlib
     #   pandas
+python-multipart==0.0.37
+    # via streamlit
 pytz==2025.2
     # via pandas
 pywin32==310 ; platform_python_implementation != 'PyPy' and sys_platform == 'win32'
@@ -186,21 +192,16 @@ seaborn==0.13.2
     # via turkey-migration-analysis
 six==1.17.0
     # via python-dateutil
-smmap==5.0.2
-    # via gitdb
 stack-data==0.6.3
     # via ipython
-streamlit==1.55.0
+starlette==1.11.2
+    # via streamlit
+streamlit==1.69.0
     # via turkey-migration-analysis
-tenacity==9.1.4
-    # via streamlit
-toml==0.10.2
-    # via streamlit
 tornado==6.6.2
     # via
     #   ipykernel
     #   jupyter-client
-    #   streamlit
 traitlets==5.14.3
     # via
     #   comm
@@ -210,19 +211,25 @@ traitlets==5.14.3
     #   jupyter-core
     #   matplotlib-inline
     #   nbformat
-typing-extensions==4.14.1
+typing-extensions==4.16.0
     # via
     #   altair
+    #   anyio
     #   ipython
     #   referencing
+    #   starlette
     #   streamlit
 tzdata==2025.2
     # via pandas
 urllib3==2.8.1
     # via requests
-watchdog==6.0.0 ; sys_platform != 'darwin'
+uvicorn==0.58.0
+    # via streamlit
+watchdog==6.0.0 ; sys_platform != 'emscripten'
     # via streamlit
 wcwidth==0.2.13
     # via prompt-toolkit
+websockets==17.4
+    # via streamlit
 xyzservices==2025.11.0
     # via folium
