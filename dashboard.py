@@ -25,8 +25,9 @@ THEMES = ('light', 'dark')
 # Invisible watcher (no network, no rerun, no visible output). When the page
 # changes, it reads the page background before the next frame is drawn and
 #  - marks <html data-chart-theme="light|dark"> for the CSS rules below, and
-#  - recolours any map whose colours do not match, with Plotly.relayout /
-#    Plotly.restyle, so the map keeps its year, zoom and position.
+#  - recolours any map whose colours do not match, with Plotly.update, so the
+#    map keeps its year, zoom and position. The page cannot be drawn while a map
+#    is recoloured, so hidden maps (other tab, other layout) wait their turn.
 # Streamlit switches theme by changing CSS classes, and new maps add elements,
 # so watching those two is enough. The background then fades, so it checks every
 # frame for a second after each change. An idle page costs nothing.
@@ -40,14 +41,12 @@ export default function(component) {
         if (rgb.length < 3) return null;
         return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] < 128 ? 'dark' : 'light';
     };
+    const needsColour = (gd, theme) => gd._fullLayout && !gd._themeBusy && gd._themeFailed !== theme
+        && gd._fullLayout.paper_bgcolor !== patches[theme].layout.paper_bgcolor;
     const recolour = (gd, theme) => {
-        const patch = patches[theme];
-        const full = gd._fullLayout;
-        if (!full || gd._themeBusy || gd._themeFailed === theme) return;
-        if (full.paper_bgcolor === patch.layout.paper_bgcolor) return;
+        const patch = structuredClone(patches[theme]);
         gd._themeBusy = true;
-        Promise.resolve(window.Plotly.relayout(gd, structuredClone(patch.layout)))
-            .then(() => window.Plotly.restyle(gd, structuredClone(patch.outline), [1]))
+        Promise.resolve(window.Plotly.update(gd, patch.outline, patch.layout, [1]))
             .then(() => { gd._themeFailed = null; })
             .catch(error => {
                 gd._themeFailed = theme;  // do not retry the same change forever
@@ -56,6 +55,7 @@ export default function(component) {
             .finally(() => { gd._themeBusy = false; schedule(); });
     };
     let frame = 0;
+    let hiddenTimer = 0;
     let watchUntil = 0;
     const update = () => {
         frame = performance.now() < watchUntil ? requestAnimationFrame(update) : 0;
@@ -63,7 +63,16 @@ export default function(component) {
         if (!theme) return;
         if (root.dataset.chartTheme !== theme) root.dataset.chartTheme = theme;
         if (!window.Plotly) return;
-        for (const gd of document.querySelectorAll('.js-plotly-plot')) recolour(gd, theme);
+        const maps = [...document.querySelectorAll('.js-plotly-plot')].filter(gd => needsColour(gd, theme));
+        const isVisible = gd => gd.offsetParent !== null;
+        maps.filter(isVisible).forEach(gd => recolour(gd, theme));
+        if (!hiddenTimer && maps.some(gd => !isVisible(gd))) hiddenTimer = setTimeout(recolourOneHidden, 400);
+    };
+    const recolourOneHidden = () => {
+        hiddenTimer = 0;
+        const theme = pageTheme();
+        const gd = [...document.querySelectorAll('.js-plotly-plot')].find(gd => theme && needsColour(gd, theme));
+        if (gd) recolour(gd, theme);  // schedule() then queues the next one
     };
     const schedule = () => {
         watchUntil = performance.now() + 1000;
@@ -76,6 +85,7 @@ export default function(component) {
     return () => {
         observer.disconnect();
         cancelAnimationFrame(frame);
+        clearTimeout(hiddenTimer);
     };
 }
 """
@@ -199,8 +209,8 @@ with st.expander("Data Limitations & Important Context"):
 
     ### Data Completeness Issues
     
-    **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~3.6 million Syrian 
-    refugees are under "Temporary Protection" status and not reflected in these numbers.
+    **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~2.3 million Syrian 
+    refugees (end of 2025) are under "Temporary Protection" status and not reflected in these numbers.
     
     **Missing recent data:** Some countries (Syria, Somalia) have incomplete data post-2018, likely due to 
     reporting changes or Turkey's shift to Temporary Protection policies.
@@ -266,14 +276,14 @@ recognition rates by nationality, and temporal trends. Expand each section to ex
 with st.expander('Turkey as a Refugee Host Country'):
     show_static_chart('to_turkey_analysis')
     st.caption("""
-    **Key Insights:** Afghanistan sent the most applications overall (~387k), followed by Iraq (~300k).  
+    **Key Insights:** Afghanistan sent the most applications overall (~389k), followed by Iraq (~301k).  
     Syria has the highest recognition rate among top applicant countries (~94% of decisions), with others varying significantly.
     """)
 
 with st.expander('Turkey as an Origin Country'):
     show_static_chart('from_turkey_analysis')
     st.caption("""
-    **Key Insights:** Germany received the most Turkish asylum applications (~250k), followed by France.  
+    **Key Insights:** Germany received the most Turkish asylum applications (~255k), followed by France.  
     Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).
     """)
 

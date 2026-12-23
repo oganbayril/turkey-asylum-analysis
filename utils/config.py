@@ -6,6 +6,10 @@ RAW_DATA_DIR = PROJECT_ROOT / 'data' / 'raw'
 CLEAN_DATA_DIR = PROJECT_ROOT / 'data' / 'clean'
 VISUALIZATIONS_DIR = PROJECT_ROOT / 'visualizations'
 
+# The last year with full figures. UNHCR's files also hold the first half of
+# 2026, which would look like a sharp fall next to full years.
+LAST_FULL_YEAR = 2025
+
 RAW_DATASETS = {
     'apps_originating': 'asylum_applications_originating_tur.csv',
     'apps_residing': 'asylum_applications_residing_tur.csv',

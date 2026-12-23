@@ -140,9 +140,9 @@ def binned_colorscale(theme="light"):
 
 
 def theme_patch(theme="light"):
-    """Everything that differs between a light and a dark map, as Plotly.relayout /
-    Plotly.restyle arguments. The page applies it in the browser when the viewer
-    switches theme, so the map keeps its year, zoom and position."""
+    """Everything that differs between a light and a dark map, as the layout and
+    trace arguments of Plotly.update. The page applies it in the browser when the
+    viewer switches theme, so the map keeps its year, zoom and position."""
     t = dp.TOKENS[theme]
     layout = {
         "template": template(theme).to_plotly_json(),

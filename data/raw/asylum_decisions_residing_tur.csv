@@ -1,5 +1,4 @@
 Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Country of Asylum Name,Procedure Type,Procedure Name,Decision Type Code,Decision Data Type,Decision Data,Decisions Average Persons Per Case,Recognized,Complementary Protection,Otherwise Closed,Rejected,Total Decided
-#date+year,#country+code+origin,#country+code+asylum,#country+name+origin,#country+name+asylum,#indicator+procedure_type,#indicator+procedure+name,#indicator+decision_type+code,#indicator+decision_data_type,#indicator+decision_data,#indicator+decision_average_persons+num,#inneed+asylum_seekers+recognized,#inneed+asylum_seekers+recognized_other,#inneed+asylum_seekers+otherwise_closed,#inneed+asylum_seekers+rejected,#inneed+asylum_seekers+total_decided
 2000,AFG,TUR,Afghanistan,Türkiye,U,UNHCR,FI,P,Persons,0,29,0,49,24,102
 2000,DZA,TUR,Algeria,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,5,0,5
 2000,CHN,TUR,China,Türkiye,U,UNHCR,FI,P,Persons,0,14,0,0,0,14
@@ -506,7 +505,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2013,EGY,TUR,Egypt,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,14,0,14
 2013,BGD,TUR,Bangladesh,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,0,5,5
 2013,BGD,TUR,Bangladesh,Türkiye,U,UNHCR,RA,P,Persons,0,0,0,5,0,5
-2013,CHN,TUR,China,Türkiye,U,UNHCR,FI,P,Persons,0,11,0,21,0,32
+2013,CHN,TUR,China,Türkiye,U,UNHCR,FI,P,Persons,0,11,0,22,0,33
 2013,CMR,TUR,Cameroon,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,16,5,21
 2013,COG,TUR,Congo,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,5,0,5
 2013,COD,TUR,Democratic Republic of the Congo,Türkiye,U,UNHCR,AR,P,Persons,0,0,0,5,0,5
@@ -722,7 +721,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2016,BDI,TUR,Burundi,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,5,0,5
 2016,BGD,TUR,Bangladesh,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,233,0,233
 2016,CAF,TUR,Central African Republic,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,10,0,10
-2016,CHN,TUR,China,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,27,0,27
+2016,CHN,TUR,China,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,28,0,28
 2016,CMR,TUR,Cameroon,Türkiye,U,UNHCR,AR,P,Persons,0,0,0,5,0,5
 2016,CMR,TUR,Cameroon,Türkiye,U,UNHCR,FI,P,Persons,0,5,0,38,0,43
 2016,COG,TUR,Congo,Türkiye,U,UNHCR,FI,P,Persons,0,0,0,147,0,147

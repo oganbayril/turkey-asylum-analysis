@@ -1,5 +1,4 @@
 Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Country of Asylum Name,Procedure Type,Procedure Name,Application Type Code,Application Type,Application Data Type,Application Data,Application Average Persons Per Case,Number of Applications
-#date+year,#country+code+origin,#country+code+asylum,#country+name+origin,#country+name+asylum,#indicator+procedure_type,#indicator+procedure+name,#indicator+application_type+code,#indicator+application_type,#indicator+application_data_type,#indicator+application_data,#indicator+application_average_persons+num,#inneed+asylum_seekers+applications
 2000,AFG,TUR,Afghanistan,Türkiye,U,UNHCR,V,Various,P,Persons,0,81
 2000,DZA,TUR,Algeria,Türkiye,U,UNHCR,V,Various,P,Persons,0,5
 2000,CHN,TUR,China,Türkiye,U,UNHCR,V,Various,P,Persons,0,11
@@ -220,7 +219,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2008,BGD,TUR,Bangladesh,Türkiye,U,UNHCR,N,New,P,Persons,0,5
 2008,BTN,TUR,Bhutan,Türkiye,U,UNHCR,N,New,P,Persons,0,5
 2008,CHN,TUR,China,Türkiye,U,UNHCR,N,New,P,Persons,0,6
-2008,CHN,TUR,China,Türkiye,U,UNHCR,N,New,P,Persons,0,27
+2008,CHN,TUR,China,Türkiye,U,UNHCR,N,New,P,Persons,0,28
 2008,CMR,TUR,Cameroon,Türkiye,U,UNHCR,N,New,P,Persons,0,18
 2008,COD,TUR,Democratic Republic of the Congo,Türkiye,U,UNHCR,N,New,P,Persons,0,25
 2008,COD,TUR,Democratic Republic of the Congo,Türkiye,U,UNHCR,N,New,P,Persons,0,71
@@ -934,8 +933,12 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2024,IRQ,TUR,Iraq,Türkiye,G,Government,N,New,P,Persons,0,1881
 2024,UKN,TUR,Various / unknown,Türkiye,G,Government,N,New,P,Persons,0,655
 2024,UKR,TUR,Ukraine,Türkiye,G,Government,N,New,P,Persons,0,139
-2025,AFG,TUR,Afghanistan,Türkiye,G,Government,N,New,P,Persons,0,1982
-2025,IRN,TUR,Iran (Islamic Republic of),Türkiye,G,Government,N,New,P,Persons,0,253
-2025,IRQ,TUR,Iraq,Türkiye,G,Government,N,New,P,Persons,0,716
-2025,UKN,TUR,Various / unknown,Türkiye,G,Government,N,New,P,Persons,0,276
-2025,UKR,TUR,Ukraine,Türkiye,G,Government,N,New,P,Persons,0,40
+2025,AFG,TUR,Afghanistan,Türkiye,G,Government,N,New,P,Persons,0,3472
+2025,IRN,TUR,Iran (Islamic Republic of),Türkiye,G,Government,N,New,P,Persons,0,585
+2025,IRQ,TUR,Iraq,Türkiye,G,Government,N,New,P,Persons,0,1463
+2025,UKN,TUR,Various / unknown,Türkiye,G,Government,N,New,P,Persons,0,910
+2025,UKR,TUR,Ukraine,Türkiye,G,Government,N,New,P,Persons,0,29
+2026,AFG,TUR,Afghanistan,Türkiye,G,Government,N,New,P,Persons,0,1120
+2026,IRN,TUR,Iran (Islamic Republic of),Türkiye,G,Government,N,New,P,Persons,0,248
+2026,IRQ,TUR,Iraq,Türkiye,G,Government,N,New,P,Persons,0,610
+2026,UKN,TUR,Various / unknown,Türkiye,G,Government,N,New,P,Persons,0,696
