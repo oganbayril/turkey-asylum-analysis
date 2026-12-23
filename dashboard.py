@@ -85,22 +85,39 @@ st.markdown(
 )
 
 
-def show_map(fig, name):
+MAPS = {'to': create_applications_to_turkey_map, 'from': create_applications_from_turkey_map}
+
+
+# cache_resource shares one copy between visitors; cache_data would rebuild the
+# figures on every run. Nothing may change the returned figures.
+@st.cache_resource(show_spinner=False)
+def map_figures(name, t):
+    """One map in its desktop and phone layouts, built once per theme."""
+    fig = MAPS[name](t)
+    return fig, phone_layout(fig)
+
+
+def show_map(name):
     """One map, in a desktop and a phone layout."""
+    wide, phone = map_figures(name, theme)
     with st.container(key=f'map_wide_{name}'):
-        st.plotly_chart(fig, width='stretch', theme=None)
+        st.plotly_chart(wide, width='stretch', theme=None)
     with st.container(key=f'map_phone_{name}'):
-        st.plotly_chart(phone_layout(fig), width='stretch', theme=None)
+        st.plotly_chart(phone, width='stretch', theme=None)
+
+
+# st.image shrinks anything wider than this on every run, so do it once here.
+MAX_IMAGE_WIDTH = 1460
 
 
 @st.cache_data(show_spinner=False)
-def web_chart(stem, t, width=2400):
-    """A static chart at web size (the notebook saves 12,000 px wide PNGs)."""
+def web_chart(stem, t):
+    """A static chart at the widest size Streamlit serves."""
     with Image.open(VISUALIZATIONS_DIR / static_chart_name(stem, t)) as im:
         im = im.convert('RGB')
-        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.thumbnail((MAX_IMAGE_WIDTH, im.height), Image.LANCZOS)
     buffer = io.BytesIO()
-    im.save(buffer, format='PNG', optimize=True)
+    im.save(buffer, format='PNG')
     return buffer.getvalue()
 
 
@@ -153,7 +170,8 @@ with st.expander("Data Limitations & Important Context"):
 
     **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out, 
     because they count the same person again. Before 2006, UNHCR mostly reports a single "Various" type, 
-    which is kept and may include some of these.
+    which is kept and may include some of these. Some countries, mainly the UK and US, report some years 
+    as cases, which can cover more than one person.
 
     **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise 
     closed cases, and decisions on appeal.
@@ -211,10 +229,10 @@ Hover over countries for detailed statistics including recognition rates (recogn
 tab1, tab2 = st.tabs(['Applications TO Turkey', 'Applications FROM Turkey'])
 
 with tab1:
-    show_map(create_applications_to_turkey_map(theme), 'to')
+    show_map('to')
 
 with tab2:
-    show_map(create_applications_from_turkey_map(theme), 'from')
+    show_map('from')
 
 
 

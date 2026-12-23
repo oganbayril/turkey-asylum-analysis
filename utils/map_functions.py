@@ -6,6 +6,9 @@ from . import data_palette as dp
 from .metrics import recognition_rate
 from .plot_theme import template, page_layout, apply_binned_scale, map_geo
 
+# UNHCR codes for stateless people and unknown origin: no country to colour.
+UNMAPPED_CODES = ('STA', 'UKN')
+
 def create_applications_to_turkey_map(theme='light'):
     """Create the Applications TO Turkey choropleth map"""
     
@@ -90,8 +93,14 @@ def create_applications_to_turkey_map(theme='light'):
         )
     )
 
+    unmapped = apps_to_turkey_by_country_filtered.loc[
+        apps_to_turkey_by_country_filtered['ISO_Code'].isin(UNMAPPED_CODES), 'Applications'
+    ].sum()
+
     fig.add_annotation(
-        text='Source: UNHCR Population Statistics Database',
+        text='Source: UNHCR Population Statistics Database<br>'
+             f'Not shown: {unmapped:,} applications from stateless people or unknown origins',
+        align='left',
         xref='paper', yref='paper',
         x=0, y=-0.1,
         showarrow=False,

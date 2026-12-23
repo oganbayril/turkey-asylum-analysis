@@ -163,19 +163,19 @@ def _wrap_title(text):
     return text[:cut] + "<br>" + text[cut + 1:]
 
 
-PHONE_HEIGHT = 520
+PHONE_HEIGHT = 534
 
 
 def phone_layout(fig):
     """Copy of an animated map laid out for phones (about 480px wide or less).
 
     The map gets the full width; the colourbar runs horizontally below it, then
-    the source note, then the play buttons and year slider. The title wraps onto
+    the source note (up to two lines), then the play buttons and year slider. The title wraps onto
     two lines at a smaller size so it is not clipped. Data, frames and hover are
     untouched.
     """
     fig = go.Figure(fig)
-    top, bottom = 96, 190  # top leaves a strip above the title for Plotly's toolbar
+    top, bottom = 96, 204  # top leaves a strip above the title for Plotly's toolbar
     plot_h = PHONE_HEIGHT - top - bottom
     below = lambda px: -px / plot_h  # paper y for `px` pixels under the map
 
@@ -192,8 +192,8 @@ def phone_layout(fig):
     ))
     fig.update_annotations(y=below(84), yanchor="top", x=0, xanchor="left")
     fig.update_layout(
-        updatemenus=[dict(x=0, xanchor="left", pad=dict(t=112, r=10))],
-        sliders=[dict(x=0.27, len=0.68, pad=dict(t=104, b=10))],  # room for the last year label
+        updatemenus=[dict(x=0, xanchor="left", pad=dict(t=126, r=10))],
+        sliders=[dict(x=0.27, len=0.68, pad=dict(t=118, b=10))],  # room for the last year label
     )
     return fig
 
