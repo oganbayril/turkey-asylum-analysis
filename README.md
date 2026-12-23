@@ -63,6 +63,7 @@ turkey-asylum-analysis/
 │   ├── applications_to_turkey_map.html
 │   ├── applications_from_turkey_map.html
 │   └── *.png                  # Static analysis figures
+├── tests/                     # Checks on the data, maps and quoted figures
 ├── dashboard.py               # Streamlit dashboard application
 └── README.md
 ```
@@ -101,6 +102,12 @@ Navigate to `/notebooks` and run them in order (01 → 02 → 03)
 ```bash
 streamlit run dashboard.py
 ```
+
+5. **Run the tests** (needs uv)
+```bash
+uv run pytest
+```
+They check the definitions, the maps, and that the figures quoted in the text match the data. GitHub runs them on every pull request.
 
 ## 📊 Data Source
 
