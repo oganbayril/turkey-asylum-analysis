@@ -8,7 +8,7 @@ An interactive data analysis project examining Turkey's dual role as both a majo
 
 This project analyzes UNHCR asylum application and decision data to explore refugee and asylum seeker flows involving Turkey over 25 years. The analysis reveals Turkey's unique position in global migration patterns, serving simultaneously as:
 
-- **A major refugee host** - Particularly during the Syrian crisis (2011-2015)
+- **A major refugee host** - Applications peaked in 2015, mostly from Afghanistan and Iraq
 - **A source of asylum seekers** - With a dramatic surge following the 2016 coup attempt and subsequent political/economic developments
 
 ## ✨ Key Features
@@ -27,7 +27,7 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 ## 📈 Key Findings
 
 **Definitions**
-- **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out because they count the same person again. Before 2006, UNHCR mostly reports a single "Various" type, which is kept and may include some of these.
+- **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out because they count the same person again. Before 2006, UNHCR mostly reports a single "Various" type, which is kept and may include some of these. Some countries, mainly the UK and US, report some years as cases, which can cover more than one person.
 - **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise closed cases, and decisions on appeal.
 
 ### Turkey as Refugee Host (2011-2018)
@@ -70,7 +70,7 @@ turkey-asylum-analysis/
 ## 🚀 Installation & Usage
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.11+
 - uv package manager (or pip)
 
 ### Setup
@@ -111,7 +111,7 @@ streamlit run dashboard.py
 
 ## 🛠️ Technologies Used
 
-- **Python 3.10+** - Core language
+- **Python 3.11+** - Core language
 - **Pandas** - Data manipulation and analysis
 - **Plotly** - Interactive choropleth maps
 - **Matplotlib & Seaborn** - Statistical visualizations
