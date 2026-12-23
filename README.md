@@ -26,8 +26,12 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 
 ## 📈 Key Findings
 
+**Definitions**
+- **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out because they count the same person again. Before 2006, UNHCR mostly reports a single "Various" type, which is kept and may include some of these.
+- **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise closed cases, and decisions on appeal.
+
 ### Turkey as Refugee Host (2011-2018)
-- Applications peaked at ~135,000 in 2015, mostly from Afghanistan and Iraq
+- Applications peaked at ~133,000 in 2015, mostly from Afghanistan and Iraq
 - Few Syrians appear in this data (~9,000 applications in total), as most are under Temporary Protection
 - Afghanistan, Iraq, and Iran were top origin countries
 - Recognition rates varied widely by nationality
@@ -35,7 +39,7 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 ### Turkey as Origin Country (2016-present)
 - Initial surge after 2016 coup attempt
 - Dramatic increase 2021-2023 driven by economic crisis, political repression, and deteriorating rule of law
-- Applications peaked at ~150,000 in 2023
+- Applications peaked at ~125,000 in 2023
 - Germany, France, and the United States were top destination countries
 
 ### Data Limitations
@@ -53,6 +57,7 @@ turkey-asylum-analysis/
 │   └── 03_interactive_visualization.ipynb
 ├── utils/
 │   ├── config.py              # Centralized paths and configuration
+│   ├── metrics.py             # Shared definitions (first-time applications, recognition rate)
 │   └── map_functions.py       # Reusable map creation functions
 ├── visualizations/
 │   ├── applications_to_turkey_map.html

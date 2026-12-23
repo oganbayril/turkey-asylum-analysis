@@ -3,6 +3,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from .config import CLEAN_DATA_DIR, CLEAN_DATASETS
 from . import data_palette as dp
+from .metrics import recognition_rate
 from .plot_theme import template, page_layout, apply_binned_scale, map_geo
 
 def create_applications_to_turkey_map(theme='light'):
@@ -13,14 +14,7 @@ def create_applications_to_turkey_map(theme='light'):
     
     apps_to_turkey_by_country = apps_from_turkey.groupby(['Country of Origin Name', 'Country of Origin Code', 'Year'])['Number of Applications'].sum().reset_index()
 
-    recognition_data_turkey = decisions_turkey.groupby(['Country of Origin Name', 'Year']).agg({
-        'Recognized': 'sum',
-        'Total Decided': 'sum'
-    }).reset_index()
-
-    recognition_data_turkey['Recognition Rate'] = (
-        recognition_data_turkey['Recognized'] / recognition_data_turkey['Total Decided'] * 100
-    ).round(1)
+    recognition_data_turkey = recognition_rate(decisions_turkey, ['Country of Origin Name', 'Year']).round(1).reset_index()
 
 
     apps_to_turkey_by_country = apps_to_turkey_by_country.merge(
@@ -52,7 +46,7 @@ def create_applications_to_turkey_map(theme='light'):
                     },
         labels={'Applications': 'Applications',
                 'Recognition Rate': 'Recognition Rate'},
-        title='Asylum Applications to Turkey by Origin Country (2000-2018)'
+        title='First-Time Asylum Applications to Turkey by Origin Country (2000-2018)'
     )
 
     fig.update_geos(
@@ -114,14 +108,7 @@ def create_applications_from_turkey_map(theme='light'):
     
     apps_from_turkey_by_country = apps_from_turkey.groupby(['Country of Asylum Name', 'Country of Asylum Code', 'Year'])['Number of Applications'].sum().reset_index()
 
-    recognition_data_others = decisions_from_others.groupby(['Country of Asylum Name', 'Year']).agg({
-        'Recognized': 'sum',
-        'Total Decided': 'sum'
-    }).reset_index()
-
-    recognition_data_others['Recognition Rate'] = (
-        recognition_data_others['Recognized'] / recognition_data_others['Total Decided'] * 100
-    ).round(1)
+    recognition_data_others = recognition_rate(decisions_from_others, ['Country of Asylum Name', 'Year']).round(1).reset_index()
 
     apps_from_turkey_by_country = apps_from_turkey_by_country.merge(
         recognition_data_others[['Country of Asylum Name', 'Year', 'Recognition Rate']],
@@ -149,7 +136,7 @@ def create_applications_from_turkey_map(theme='light'):
                     },
         labels={'Applications': 'Applications',
                 'Recognition Rate': 'Recognition Rate'},
-        title='Asylum Applications from Turkey by Destination Country (2000-2025)'
+        title='First-Time Asylum Applications from Turkey by Destination Country (2000-2025)'
     )
 
     fig2.update_geos(

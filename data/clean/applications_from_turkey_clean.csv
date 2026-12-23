@@ -280,43 +280,33 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2005,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,73
 2005,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,24
 2006,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,5
-2006,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,22
 2006,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,22
 2006,TUR,AUT,Türkiye,Austria,G,Government,NR,New and repeat,P,Persons,0,668
-2006,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,P,Persons,0,112
 2006,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,380
 2006,TUR,BGR,Türkiye,Bulgaria,G,Government,N,New,P,Persons,0,10
 2006,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,270
-2006,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,82
 2006,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,87
-2006,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,42
 2006,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,66
 2006,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,39
 2006,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,41
 2006,TUR,FRA,Türkiye,France,G,Government,NR,New and repeat,P,Persons,0,3691
 2006,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,2758
-2006,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,1406
 2006,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,567
 2006,TUR,DEU,Türkiye,Germany,G,Government,,New and appeal,P,Persons,0,1949
-2006,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,1061
 2006,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,90
 2006,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,43
-2006,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,6
 2006,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,7
 2006,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,168
 2006,TUR,ISR,Türkiye,Israel,J,Joint,N,New,C,Cases,0,126
 2006,TUR,ITA,Türkiye,Italy,G,Government,NR,New and repeat,P,Persons,0,175
 2006,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,149
-2006,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,C,Cases,0,12
 2006,TUR,LBN,Türkiye,Lebanon,U,UNHCR,N,New,P,Persons,0,8
 2006,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,5
 2006,TUR,MDA,Türkiye,Republic of Moldova,G,Government,NR,New and repeat,P,Persons,0,11
 2006,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,5
 2006,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,341
-2006,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,96
 2006,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,69
 2006,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,5
-2006,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,5
 2006,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,17
 2006,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,5
 2006,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,27
@@ -328,45 +318,34 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2006,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,693
 2006,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,45
 2006,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,18
-2007,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,27
 2007,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,38
 2007,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,659
 2007,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,250
 2007,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,13
 2007,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,172
-2007,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,37
 2007,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,46
 2007,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,117
 2007,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,213
 2007,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,23
 2007,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,74
-2007,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,2371
 2007,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,2234
-2007,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,819
 2007,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,256
 2007,TUR,GEO,Türkiye,Georgia,G,Government,NR,New and repeat,P,Persons,0,5
 2007,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1437
-2007,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,701
 2007,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,133
 2007,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,5
 2007,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,56
-2007,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,5
 2007,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,6
 2007,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,130
 2007,TUR,ISR,Türkiye,Israel,J,Joint,FA,First and appeal,P,Persons,0,178
 2007,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,394
-2007,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,51
 2007,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,76
 2007,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,5
 2007,TUR,MDA,Türkiye,Republic of Moldova,G,Government,NR,New and repeat,P,Persons,0,5
-2007,TUR,MLT,Türkiye,Malta,G,Government,A,Appeal,P,Persons,0,5
 2007,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,5
 2007,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,103
-2007,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,55
 2007,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,49
-2007,TUR,NZL,Türkiye,New Zealand,G,Government,A,Appeal,P,Persons,0,5
 2007,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,5
-2007,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,11
 2007,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,12
 2007,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,40
 2007,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,18
@@ -376,36 +355,27 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2007,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,621
 2007,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,5
 2007,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,5
-2007,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,28
 2007,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,24
 2008,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,5
-2008,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,17
 2008,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,36
 2008,TUR,AUT,Türkiye,Austria,G,Government,NR,New and repeat,P,Persons,0,417
 2008,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,284
-2008,TUR,BGR,Türkiye,Bulgaria,G,Government,R,Repeat,P,Persons,0,7
 2008,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,232
 2008,TUR,CHL,Türkiye,Chile,G,Government,N,New,P,Persons,0,5
-2008,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,33
 2008,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,72
 2008,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,172
 2008,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,253
 2008,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,39
 2008,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,65
 2008,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,2198
-2008,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,747
 2008,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,232
 2008,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1408
-2008,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,494
 2008,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,53
 2008,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,10
 2008,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,70
-2008,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,5
 2008,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,5
 2008,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,99
-2008,TUR,ISR,Türkiye,Israel,J,Joint,A,Appeal,P,Persons,0,40
 2008,TUR,ISR,Türkiye,Israel,J,Joint,N,New,P,Persons,0,142
-2008,TUR,ISR,Türkiye,Israel,J,Joint,R,Repeat,P,Persons,0,10
 2008,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,501
 2008,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,84
 2008,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,156
@@ -413,9 +383,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2008,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,71
 2008,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,70
 2008,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,82
-2008,TUR,NZL,Türkiye,New Zealand,G,Government,A,Appeal,P,Persons,0,5
 2008,TUR,PAK,Türkiye,Pakistan,U,UNHCR,NR,New and repeat,P,Persons,0,5
-2008,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,5
 2008,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,17
 2008,TUR,ROU,Türkiye,Romania,G,Government,NR,New and repeat,P,Persons,0,81
 2008,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,26
@@ -425,20 +393,15 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2008,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,254
 2008,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,519
 2008,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,5
-2008,TUR,UKR,Türkiye,Ukraine,G,Government,A,Appeal,P,Persons,0,5
 2008,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,13
 2008,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,48
 2008,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,54
 2008,TUR,VEN,Türkiye,Venezuela (Bolivarian Republic of),G,Government,N,New,P,Persons,0,5
-2009,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,19
 2009,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,60
 2009,TUR,AUT,Türkiye,Austria,G,Government,NR,New and repeat,P,Persons,0,554
 2009,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,259
-2009,TUR,BGR,Türkiye,Bulgaria,G,Government,R,Repeat,P,Persons,0,23
 2009,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,247
-2009,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,53
 2009,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,76
-2009,TUR,CZE,Türkiye,Czechia,G,Government,A,Appeal,P,Persons,0,17
 2009,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,69
 2009,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,29
 2009,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,140
@@ -446,7 +409,6 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2009,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,563
 2009,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,216
 2009,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1429
-2009,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,418
 2009,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,71
 2009,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,6
 2009,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,114
@@ -454,26 +416,21 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2009,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,28
 2009,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,541
 2009,TUR,JOR,Türkiye,Jordan,U,UNHCR,N,New,P,Persons,0,7
-2009,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,129
 2009,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,94
 2009,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,5
 2009,TUR,MDA,Türkiye,Republic of Moldova,G,Government,NR,New and repeat,P,Persons,0,5
 2009,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,69
 2009,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,82
-2009,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,11
 2009,TUR,ROU,Türkiye,Romania,G,Government,,New and appeal,P,Persons,0,82
 2009,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,14
 2009,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,5
 2009,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,12
-2009,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,154
 2009,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,272
 2009,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,559
-2009,TUR,UKR,Türkiye,Ukraine,G,Government,A,Appeal,P,Persons,0,5
 2009,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,8
 2009,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,47
 2009,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,48
 2010,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,9
-2010,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,30
 2010,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,115
 2010,TUR,AUT,Türkiye,Austria,G,Government,NR,New and repeat,P,Persons,0,369
 2010,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,275
@@ -486,21 +443,15 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2010,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,68
 2010,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,51
 2010,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,117
-2010,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,1705
 2010,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,1415
-2010,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,559
 2010,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,176
-2010,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,7
 2010,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1340
 2010,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,370
-2010,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,5
 2010,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,71
 2010,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,5
 2010,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,59
-2010,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,5
 2010,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,22
 2010,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,854
-2010,TUR,JOR,Türkiye,Jordan,U,UNHCR,A,Appeal,P,Persons,0,7
 2010,TUR,JOR,Türkiye,Jordan,U,UNHCR,N,New,P,Persons,0,6
 2010,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,90
 2010,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,126
@@ -508,9 +459,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2010,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,18
 2010,TUR,MDA,Türkiye,Republic of Moldova,G,Government,NR,New and repeat,P,Persons,0,5
 2010,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,92
-2010,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,12
 2010,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,74
-2010,TUR,NZL,Türkiye,New Zealand,G,Government,A,Appeal,P,Persons,0,5
 2010,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,5
 2010,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,19
 2010,TUR,ROU,Türkiye,Romania,G,Government,NR,New and repeat,P,Persons,0,70
@@ -522,35 +471,25 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2010,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,240
 2010,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,153
 2010,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,462
-2010,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,68
-2010,TUR,UKR,Türkiye,Ukraine,G,Government,A,Appeal,P,Persons,0,6
 2010,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,7
-2010,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,38
 2010,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,49
-2011,TUR,ARM,Türkiye,Armenia,G,Government,A,Appeal,P,Persons,0,5
 2011,TUR,AUS,Türkiye,Australia,G,Government,N,New,C,Cases,0,82
 2011,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,90
 2011,TUR,AUT,Türkiye,Austria,G,Government,NR,New and repeat,P,Persons,0,414
 2011,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,430
-2011,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,90
 2011,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,5
 2011,TUR,BGR,Türkiye,Bulgaria,G,Government,N,New,P,Persons,0,5
 2011,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,332
-2011,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,28
 2011,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,33
 2011,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,32
 2011,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,25
 2011,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,74
 2011,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,1737
 2011,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,468
-2011,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,99
 2011,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,181
-2011,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,13
 2011,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1578
-2011,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,316
 2011,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,34
 2011,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,9
-2011,TUR,HUN,Türkiye,Hungary,G,Government,R,Repeat,P,Persons,0,25
 2011,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,118
 2011,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,657
 2011,TUR,JOR,Türkiye,Jordan,U,UNHCR,NR,New and repeat,P,Persons,0,5
@@ -561,50 +500,35 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2011,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,5
 2011,TUR,MDA,Türkiye,Republic of Moldova,G,Government,NR,New and repeat,P,Persons,0,5
 2011,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,96
-2011,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,16
 2011,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,83
 2011,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,42
 2011,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,5
 2011,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,11
-2011,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,6
-2011,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,40
 2011,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,12
 2011,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,5
 2011,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,C,Cases,0,12
-2011,TUR,SVN,Türkiye,Slovenia,G,Government,R,Repeat,P,Persons,0,51
 2011,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,146
 2011,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,139
 2011,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,508
 2011,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,5
-2011,TUR,UKR,Türkiye,Ukraine,G,Government,A,Appeal,C,Cases,0,6
-2011,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,24
 2011,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,65
 2012,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,5
-2012,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,60
 2012,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,108
 2012,TUR,AUT,Türkiye,Austria,G,Government,,New and appeal,P,Persons,0,273
 2012,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,340
-2012,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,109
 2012,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,5
 2012,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,363
-2012,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,17
 2012,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,25
 2012,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,12
 2012,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,13
 2012,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,54
 2012,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,5
 2012,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,56
-2012,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,1482
 2012,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,2054
-2012,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,396
-2012,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,79
 2012,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,200
-2012,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,9
 2012,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1457
-2012,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,302
 2012,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,32
 2012,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,17
-2012,TUR,HUN,Türkiye,Hungary,G,Government,R,Repeat,P,Persons,0,30
 2012,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,350
 2012,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,478
 2012,TUR,JPN,Türkiye,Japan,G,Government,NR,New and repeat,P,Persons,0,296
@@ -612,218 +536,136 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2012,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,10
 2012,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,5
 2012,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,89
-2012,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,14
 2012,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,52
 2012,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,42
-2012,TUR,NZL,Türkiye,New Zealand,G,Government,A,Appeal,P,Persons,0,5
 2012,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,9
-2012,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,5
 2012,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,8
-2012,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,21
 2012,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,22
 2012,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,14
 2012,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,26
 2012,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,149
-2012,TUR,CHE,Türkiye,Switzerland,G,Government,A,Appeal,P,Persons,0,252
 2012,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,515
-2012,TUR,UKR,Türkiye,Ukraine,G,Government,A,Appeal,P,Persons,0,6
 2012,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,9
-2012,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,40
 2012,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,64
 2013,TUR,ARG,Türkiye,Argentina,G,Government,N,New,P,Persons,0,5
-2013,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,38
 2013,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,104
 2013,TUR,AUT,Türkiye,Austria,G,Government,NR,New and repeat,P,Persons,0,302
 2013,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,204
-2013,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,103
 2013,TUR,BGR,Türkiye,Bulgaria,G,Government,N,New,P,Persons,0,5
 2013,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,183
-2013,TUR,CYP,Türkiye,Cyprus,G,Government,R,Repeat,P,Persons,0,29
 2013,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,5
 2013,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,11
-2013,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,5
-2013,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,8
 2013,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,18
 2013,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,55
-2013,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,9
-2013,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,1336
 2013,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,1682
-2013,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,247
-2013,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,117
 2013,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,267
-2013,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,13
 2013,TUR,GEO,Türkiye,Georgia,G,Government,,New and appeal,P,Persons,0,5
 2013,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1521
-2013,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,247
-2013,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,6
 2013,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,30
 2013,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,6
 2013,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,84
 2013,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,5
 2013,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,517
 2013,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,487
-2013,TUR,ITA,Türkiye,Italy,G,Government,R,Repeat,P,Persons,0,8
 2013,TUR,JOR,Türkiye,Jordan,U,UNHCR,NR,New and repeat,P,Persons,0,8
-2013,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,406
 2013,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,658
 2013,TUR,KOR,Türkiye,Republic of Korea,G,Government,NR,New and repeat,P,Persons,0,5
 2013,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,5
 2013,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,6
 2013,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,59
 2013,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,25
-2013,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,47
 2013,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,62
-2013,TUR,NOR,Türkiye,Norway,G,Government,R,Repeat,P,Persons,0,5
 2013,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,12
 2013,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,12
-2013,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,5
 2013,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,25
-2013,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,5
 2013,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,7
 2013,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,5
 2013,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,11
-2013,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,107
 2013,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,187
-2013,TUR,CHE,Türkiye,Switzerland,G,Government,A,Appeal,P,Persons,0,324
 2013,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,373
-2013,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,64
 2013,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,5
 2013,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,8
 2013,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,18
 2013,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,48
-2014,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,34
 2014,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,137
 2014,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,203
 2014,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,144
-2014,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,C,Cases,0,135
-2014,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,136
 2014,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,14
 2014,TUR,BGR,Türkiye,Bulgaria,G,Government,N,New,P,Persons,0,10
 2014,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,182
 2014,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,36
-2014,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,6
 2014,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,18
 2014,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,41
-2014,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,5
-2014,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,1333
 2014,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,1401
-2014,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,185
-2014,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,223
-2014,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,157
 2014,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,283
-2014,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,15
 2014,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,11
 2014,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1565
-2014,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,241
-2014,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,30
 2014,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,41
 2014,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,7
 2014,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,101
-2014,TUR,HUN,Türkiye,Hungary,G,Government,R,Repeat,P,Persons,0,15
 2014,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,503
 2014,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,384
-2014,TUR,ITA,Türkiye,Italy,G,Government,R,Repeat,P,Persons,0,28
 2014,TUR,JOR,Türkiye,Jordan,U,UNHCR,N,New,P,Persons,0,14
-2014,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,496
 2014,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,845
 2014,TUR,KOR,Türkiye,Republic of Korea,G,Government,N,New,P,Persons,0,5
 2014,TUR,LBN,Türkiye,Lebanon,U,UNHCR,N,New,P,Persons,0,9
-2014,TUR,LUX,Türkiye,Luxembourg,G,Government,A,Appeal,P,Persons,0,29
 2014,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,5
-2014,TUR,LUX,Türkiye,Luxembourg,G,Government,J,Judiciary,P,Persons,0,8
 2014,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,46
-2014,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,14
-2014,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,44
 2014,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,46
-2014,TUR,NOR,Türkiye,Norway,G,Government,R,Repeat,P,Persons,0,6
 2014,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,9
 2014,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,5
 2014,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,31
 2014,TUR,RUS,Türkiye,Russian Federation,G,Government,N,New,P,Persons,0,5
 2014,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,10
-2014,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,130
 2014,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,155
-2014,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,28
 2014,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,264
-2014,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,69
-2014,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,A,Appeal,P,Persons,0,5
 2014,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,5
-2014,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,R,Repeat,P,Persons,0,5
 2014,TUR,UKR,Türkiye,Ukraine,U,UNHCR,N,New,P,Persons,0,5
 2014,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,20
 2014,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,67
-2015,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,40
 2015,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,69
 2015,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,193
-2015,TUR,AUT,Türkiye,Austria,G,Government,R,Repeat,P,Persons,0,28
 2015,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,186
-2015,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,C,Cases,0,110
-2015,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,118
 2015,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,16
-2015,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,46
 2015,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,262
 2015,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,5
 2015,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,5
-2015,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,7
 2015,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,29
 2015,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,53
-2015,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,5
-2015,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,847
 2015,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,1030
-2015,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,226
-2015,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,285
-2015,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,202
 2015,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,249
-2015,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,5
 2015,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,31
 2015,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,1500
-2015,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,267
-2015,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,6
 2015,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,38
-2015,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,5
 2015,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,10
 2015,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,275
-2015,TUR,HUN,Türkiye,Hungary,G,Government,R,Repeat,P,Persons,0,17
 2015,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,160
 2015,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,260
-2015,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,462
 2015,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,926
 2015,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,16
-2015,TUR,LUX,Türkiye,Luxembourg,G,Government,J,Judiciary,P,Persons,0,16
 2015,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,9
-2015,TUR,MDA,Türkiye,Republic of Moldova,G,Government,J,Judiciary,P,Persons,0,5
 2015,TUR,MEX,Türkiye,Mexico,G,Government,N,New,P,Persons,0,6
 2015,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,5
 2015,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,56
-2015,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,13
-2015,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,60
 2015,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,84
-2015,TUR,NOR,Türkiye,Norway,G,Government,R,Repeat,P,Persons,0,5
 2015,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,7
 2015,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,13
 2015,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,44
-2015,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,5
 2015,TUR,RUS,Türkiye,Russian Federation,G,Government,N,New,P,Persons,0,7
 2015,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,7
 2015,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,5
-2015,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,63
 2015,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,221
-2015,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,32
 2015,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,387
-2015,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,37
 2015,TUR,URY,Türkiye,Uruguay,G,Government,N,New,P,Persons,0,5
 2015,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,15
 2015,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,130
 2016,TUR,ARG,Türkiye,Argentina,G,Government,N,New,P,Persons,0,12
 2016,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,5
-2016,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,126
 2016,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,160
 2016,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,310
 2016,TUR,AZE,Türkiye,Azerbaijan,U,UNHCR,N,New,P,Persons,0,8
 2016,TUR,BHR,Türkiye,Bahrain,U,UNHCR,N,New,P,Persons,0,5
 2016,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,652
-2016,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,C,Cases,0,30
-2016,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,84
 2016,TUR,BEN,Türkiye,Benin,G,Government,N,New,P,Persons,0,5
 2016,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,5
 2016,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,19
@@ -831,36 +673,23 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2016,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,1106
 2016,TUR,CHL,Türkiye,Chile,G,Government,N,New,P,Persons,0,9
 2016,TUR,COL,Türkiye,Colombia,G,Government,N,New,P,Persons,0,19
-2016,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,5
 2016,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,27
 2016,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,23
-2016,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,7
 2016,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,19
 2016,TUR,DOM,Türkiye,Dominican Republic,U,UNHCR,N,New,P,Persons,0,5
 2016,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,5
 2016,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,98
-2016,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,5
-2016,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,500
 2016,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,1017
-2016,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,312
-2016,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,330
-2016,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,158
 2016,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,424
-2016,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,5
 2016,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,34
 2016,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,5383
-2016,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,359
-2016,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,37
 2016,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,182
-2016,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,7
 2016,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,68
 2016,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,411
-2016,TUR,HUN,Türkiye,Hungary,G,Government,R,Repeat,P,Persons,0,14
 2016,TUR,IDN,Türkiye,Indonesia,U,UNHCR,N,New,P,Persons,0,5
 2016,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,2611
 2016,TUR,ISR,Türkiye,Israel,U,UNHCR,N,New,P,Persons,0,5
 2016,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,335
-2016,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,575
 2016,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,1143
 2016,TUR,KOR,Türkiye,Republic of Korea,G,Government,N,New,P,Persons,0,11
 2016,TUR,LBN,Türkiye,Lebanon,U,UNHCR,N,New,P,Persons,0,7
@@ -871,16 +700,12 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2016,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,7
 2016,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,5
 2016,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,299
-2016,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,15
-2016,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,41
 2016,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,81
-2016,TUR,NOR,Türkiye,Norway,G,Government,R,Repeat,P,Persons,0,8
 2016,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,20
 2016,TUR,PAK,Türkiye,Pakistan,U,UNHCR,N,New,P,Persons,0,370
 2016,TUR,PRY,Türkiye,Paraguay,G,Government,N,New,P,Persons,0,5
 2016,TUR,PER,Türkiye,Peru,G,Government,N,New,P,Persons,0,36
 2016,TUR,PHL,Türkiye,Philippines,G,Government,N,New,P,Persons,0,11
-2016,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,6
 2016,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,65
 2016,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,5
 2016,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,33
@@ -889,11 +714,8 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2016,TUR,RUS,Türkiye,Russian Federation,G,Government,N,New,P,Persons,0,9
 2016,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,23
 2016,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,60
-2016,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,161
 2016,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,692
-2016,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,49
 2016,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,475
-2016,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,51
 2016,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,17
 2016,TUR,TUN,Türkiye,Tunisia,U,UNHCR,N,New,P,Persons,0,5
 2016,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,10
@@ -903,20 +725,16 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2017,TUR,ALB,Türkiye,Albania,G,Government,N,New,P,Persons,0,9
 2017,TUR,EGY,Türkiye,Egypt,U,UNHCR,N,New,P,Persons,0,387
 2017,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,6
-2017,TUR,ARM,Türkiye,Armenia,G,Government,J,Judiciary,P,Persons,0,5
-2017,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,23
 2017,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,237
 2017,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,260
 2017,TUR,AZE,Türkiye,Azerbaijan,G,Government,N,New,P,Persons,0,51
 2017,TUR,BDI,Türkiye,Burundi,G,Government,N,New,P,Persons,0,24
-2017,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,70
 2017,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,465
 2017,TUR,BGD,Türkiye,Bangladesh,U,UNHCR,N,New,P,Persons,0,105
 2017,TUR,BLR,Türkiye,Belarus,G,Government,N,New,P,Persons,0,5
 2017,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,114
 2017,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,29
 2017,TUR,BGR,Türkiye,Bulgaria,G,Government,N,New,P,Persons,0,18
-2017,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,140
 2017,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,2163
 2017,TUR,CAF,Türkiye,Central African Republic,G,Government,N,New,P,Persons,0,7
 2017,TUR,TCD,Türkiye,Chad,G,Government,FA,First and appeal,P,Persons,0,7
@@ -926,31 +744,17 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2017,TUR,COG,Türkiye,Congo,G,Government,N,New,P,Persons,0,5
 2017,TUR,COL,Türkiye,Colombia,G,Government,N,New,P,Persons,0,7
 2017,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,62
-2017,TUR,CYP,Türkiye,Cyprus,G,Government,R,Repeat,P,Persons,0,5
 2017,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,27
-2017,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,5
-2017,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,14
 2017,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,36
 2017,TUR,ECU,Türkiye,Ecuador,G,Government,N,New,P,Persons,0,10
 2017,TUR,FIN,Türkiye,Finland,G,Government,N,New,C,Cases,0,89
-2017,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,C,Cases,0,24
-2017,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,724
 2017,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,1299
-2017,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,221
-2017,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,286
-2017,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,171
 2017,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,507
-2017,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,5
 2017,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,67
 2017,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,8027
-2017,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,456
-2017,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,25
 2017,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,1819
-2017,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,8
 2017,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,190
-2017,TUR,HRV,Türkiye,Croatia,G,Government,J,Judiciary,P,Persons,0,5
 2017,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,20
-2017,TUR,HUN,Türkiye,Hungary,G,Government,R,Repeat,P,Persons,0,9
 2017,TUR,ISL,Türkiye,Iceland,G,Government,N,New,P,Persons,0,5
 2017,TUR,CIV,Türkiye,Côte d'Ivoire,J,Joint,N,New,P,Persons,0,20
 2017,TUR,IDN,Türkiye,Indonesia,U,UNHCR,N,New,P,Persons,0,38
@@ -958,9 +762,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2017,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,855
 2017,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,41
 2017,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,298
-2017,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,657
 2017,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,1198
-2017,TUR,KAZ,Türkiye,Kazakhstan,G,Government,A,Appeal,P,Persons,0,9
 2017,TUR,KAZ,Türkiye,Kazakhstan,G,Government,N,New,P,Persons,0,18
 2017,TUR,KEN,Türkiye,Kenya,J,Joint,N,New,P,Persons,0,12
 2017,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,12
@@ -968,106 +770,74 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2017,TUR,KWT,Türkiye,Kuwait,U,UNHCR,N,New,P,Persons,0,7
 2017,TUR,LBR,Türkiye,Liberia,J,Joint,N,New,P,Persons,0,5
 2017,TUR,LTU,Türkiye,Lithuania,G,Government,N,New,P,Persons,0,20
-2017,TUR,LUX,Türkiye,Luxembourg,G,Government,A,Appeal,P,Persons,0,5
 2017,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,10
 2017,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,11
 2017,TUR,MDG,Türkiye,Madagascar,U,UNHCR,N,New,P,Persons,0,43
 2017,TUR,MRT,Türkiye,Mauritania,U,UNHCR,N,New,P,Persons,0,82
 2017,TUR,MKD,Türkiye,North Macedonia,G,Government,N,New,P,Persons,0,13
 2017,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,8
-2017,TUR,MDA,Türkiye,Republic of Moldova,G,Government,J,Judiciary,P,Persons,0,5
 2017,TUR,MLI,Türkiye,Mali,G,Government,N,New,P,Persons,0,162
 2017,TUR,MYS,Türkiye,Malaysia,U,UNHCR,N,New,P,Persons,0,19
 2017,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,158
 2017,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,15
 2017,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,481
-2017,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,26
 2017,TUR,NER,Türkiye,Niger,G,Government,N,New,P,Persons,0,16
 2017,TUR,NGA,Türkiye,Nigeria,G,Government,N,New,P,Persons,0,138
-2017,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,33
 2017,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,165
 2017,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,34
 2017,TUR,PAK,Türkiye,Pakistan,U,UNHCR,N,New,P,Persons,0,13
 2017,TUR,PER,Türkiye,Peru,G,Government,N,New,P,Persons,0,27
 2017,TUR,PHL,Türkiye,Philippines,G,Government,N,New,P,Persons,0,14
-2017,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,18
 2017,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,45
 2017,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,5
 2017,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,54
-2017,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,11
 2017,TUR,RUS,Türkiye,Russian Federation,G,Government,N,New,P,Persons,0,6
 2017,TUR,SEN,Türkiye,Senegal,G,Government,N,New,P,Persons,0,88
 2017,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,90
 2017,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,7
 2017,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,6
 2017,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,99
-2017,TUR,SVN,Türkiye,Slovenia,G,Government,R,Repeat,P,Persons,0,5
-2017,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,172
 2017,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,832
-2017,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,42
 2017,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,769
-2017,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,83
 2017,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,6
-2017,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,A,Appeal,P,Persons,0,5
 2017,TUR,TGO,Türkiye,Togo,G,Government,N,New,P,Persons,0,18
 2017,TUR,TUN,Türkiye,Tunisia,U,UNHCR,N,New,P,Persons,0,17
 2017,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,16
 2017,TUR,URY,Türkiye,Uruguay,G,Government,N,New,P,Persons,0,5
-2017,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,5
 2017,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,126
 2017,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,1600
 2017,TUR,ZMB,Türkiye,Zambia,G,Government,N,New,P,Persons,0,16
 2018,TUR,AFG,Türkiye,Afghanistan,U,UNHCR,N,New,P,Persons,0,128
 2018,TUR,ALB,Türkiye,Albania,G,Government,N,New,P,Persons,0,22
 2018,TUR,EGY,Türkiye,Egypt,U,UNHCR,N,New,P,Persons,0,40
-2018,TUR,ARM,Türkiye,Armenia,G,Government,J,Judiciary,P,Persons,0,8
 2018,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,7
-2018,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,45
 2018,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,251
 2018,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,201
 2018,TUR,AZE,Türkiye,Azerbaijan,G,Government,N,New,P,Persons,0,9
 2018,TUR,BHR,Türkiye,Bahrain,U,UNHCR,N,New,P,Persons,0,5
 2018,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,785
-2018,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,40
 2018,TUR,BEN,Türkiye,Benin,G,Government,N,New,P,Persons,0,5
 2018,TUR,BGD,Türkiye,Bangladesh,U,UNHCR,N,New,P,Persons,0,20
 2018,TUR,BFA,Türkiye,Burkina Faso,G,Government,N,New,P,Persons,0,7
 2018,TUR,BLR,Türkiye,Belarus,G,Government,N,New,P,Persons,0,7
 2018,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,65
 2018,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,22
-2018,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,J,Judiciary,P,Persons,0,5
 2018,TUR,BGR,Türkiye,Bulgaria,G,Government,N,New,P,Persons,0,13
-2018,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,110
 2018,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,1820
 2018,TUR,CAF,Türkiye,Central African Republic,G,Government,N,New,P,Persons,0,15
 2018,TUR,CMR,Türkiye,Cameroon,U,UNHCR,N,New,P,Persons,0,65
 2018,TUR,COL,Türkiye,Colombia,G,Government,N,New,P,Persons,0,27
-2018,TUR,CRI,Türkiye,Costa Rica,G,Government,A,Appeal,P,Persons,0,13
-2018,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,12
 2018,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,57
-2018,TUR,CYP,Türkiye,Cyprus,G,Government,R,Repeat,P,Persons,0,8
 2018,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,35
-2018,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,5
-2018,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,10
 2018,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,25
 2018,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,279
-2018,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,14
-2018,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,863
 2018,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,2055
-2018,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,245
-2018,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,305
-2018,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,259
 2018,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,784
-2018,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,5
 2018,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,80
-2018,TUR,DEU,Türkiye,Germany,G,Government,J,Judiciary,P,Persons,0,5040
 2018,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,10160
-2018,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,495
 2018,TUR,GHA,Türkiye,Ghana,G,Government,N,New,P,Persons,0,47
 2018,TUR,GNB,Türkiye,Guinea-Bissau,G,Government,N,New,P,Persons,0,5
-2018,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,41
 2018,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,4818
-2018,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,16
 2018,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,21
 2018,TUR,ISL,Türkiye,Iceland,G,Government,N,New,P,Persons,0,5
 2018,TUR,CIV,Türkiye,Côte d'Ivoire,G,Government,N,New,P,Persons,0,8
@@ -1076,7 +846,6 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2018,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,918
 2018,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,169
 2018,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,449
-2018,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,752
 2018,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,563
 2018,TUR,KEN,Türkiye,Kenya,G,Government,N,New,P,Persons,0,48
 2018,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,19
@@ -1087,18 +856,13 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2018,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,8
 2018,TUR,MKD,Türkiye,North Macedonia,G,Government,N,New,P,Persons,0,10
 2018,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,40
-2018,TUR,MDA,Türkiye,Republic of Moldova,G,Government,J,Judiciary,P,Persons,0,16
 2018,TUR,MEX,Türkiye,Mexico,G,Government,N,New,P,Persons,0,5
 2018,TUR,MLI,Türkiye,Mali,G,Government,N,New,P,Persons,0,5
 2018,TUR,MWI,Türkiye,Malawi,G,Government,N,New,P,Persons,0,48
 2018,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,8
-2018,TUR,MLT,Türkiye,Malta,G,Government,A,Appeal,P,Persons,0,7
 2018,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,1300
-2018,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,28
 2018,TUR,NGA,Türkiye,Nigeria,G,Government,N,New,P,Persons,0,55
-2018,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,27
 2018,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,760
-2018,TUR,NOR,Türkiye,Norway,G,Government,R,Repeat,P,Persons,0,5
 2018,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,8
 2018,TUR,PER,Türkiye,Peru,G,Government,N,New,P,Persons,0,20
 2018,TUR,PHL,Türkiye,Philippines,G,Government,N,New,P,Persons,0,45
@@ -1106,24 +870,18 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2018,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,53
 2018,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,25
 2018,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,69
-2018,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,5
 2018,TUR,ZAF,Türkiye,South Africa,G,Government,N,New,P,Persons,0,5
 2018,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,283
 2018,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,77
 2018,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,5
 2018,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,67
-2018,TUR,SVN,Türkiye,Slovenia,G,Government,R,Repeat,P,Persons,0,5
 2018,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,442
-2018,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,351
-2018,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,51
 2018,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,925
-2018,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,80
 2018,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,6
 2018,TUR,TGO,Türkiye,Togo,G,Government,N,New,P,Persons,0,28
 2018,TUR,UGA,Türkiye,Uganda,G,Government,N,New,P,Persons,0,18
 2018,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,8
 2018,TUR,URY,Türkiye,Uruguay,G,Government,N,New,P,Persons,0,5
-2018,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,193
 2018,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,179
 2018,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,1140
 2018,TUR,ZMB,Türkiye,Zambia,G,Government,N,New,P,Persons,0,21
@@ -1131,44 +889,29 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2019,TUR,AGO,Türkiye,Angola,G,Government,N,New,P,Persons,0,35
 2019,TUR,EGY,Türkiye,Egypt,U,UNHCR,N,New,P,Persons,0,21
 2019,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,5
-2019,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,63
 2019,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,161
 2019,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,298
 2019,TUR,AZE,Türkiye,Azerbaijan,G,Government,N,New,P,Persons,0,5
 2019,TUR,AZE,Türkiye,Azerbaijan,U,UNHCR,N,New,P,Persons,0,5
 2019,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,404
-2019,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,63
 2019,TUR,BFA,Türkiye,Burkina Faso,G,Government,N,New,P,Persons,0,5
 2019,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,63
 2019,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,74
 2019,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,9
-2019,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,54
 2019,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,1548
 2019,TUR,CAF,Türkiye,Central African Republic,G,Government,N,New,P,Persons,0,5
 2019,TUR,CRI,Türkiye,Costa Rica,G,Government,N,New,P,Persons,0,5
 2019,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,111
-2019,TUR,CYP,Türkiye,Cyprus,G,Government,R,Repeat,P,Persons,0,11
 2019,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,22
-2019,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,5
-2019,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,16
 2019,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,23
 2019,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,22
 2019,TUR,FIN,Türkiye,Finland,G,Government,N,New,C,Cases,0,374
-2019,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,C,Cases,0,27
-2019,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,1153
 2019,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,3726
-2019,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,284
-2019,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,386
-2019,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,166
 2019,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,1266
-2019,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,5
 2019,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,64
 2019,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,10784
-2019,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,639
 2019,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,3794
-2019,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,10
 2019,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,55
-2019,TUR,HRV,Türkiye,Croatia,G,Government,A,Appeal,P,Persons,0,5
 2019,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,5
 2019,TUR,ISL,Türkiye,Iceland,G,Government,N,New,P,Persons,0,10
 2019,TUR,CIV,Türkiye,Côte d'Ivoire,G,Government,N,New,P,Persons,0,5
@@ -1178,7 +921,6 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2019,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,309
 2019,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,322
 2019,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,451
-2019,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,406
 2019,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,1331
 2019,TUR,KEN,Türkiye,Kenya,G,Government,N,New,P,Persons,0,22
 2019,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,28
@@ -1189,138 +931,97 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2019,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,5
 2019,TUR,MDG,Türkiye,Madagascar,U,UNHCR,N,New,P,Persons,0,36
 2019,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,22
-2019,TUR,MDA,Türkiye,Republic of Moldova,G,Government,J,Judiciary,P,Persons,0,5
 2019,TUR,MLI,Türkiye,Mali,G,Government,N,New,P,Persons,0,10
 2019,TUR,MNE,Türkiye,Montenegro,G,Government,N,New,P,Persons,0,10
 2019,TUR,MNG,Türkiye,Mongolia,U,UNHCR,N,New,P,Persons,0,21
 2019,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,8
-2019,TUR,MLT,Türkiye,Malta,G,Government,A,Appeal,P,Persons,0,5
 2019,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,1251
-2019,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,30
 2019,TUR,NGA,Türkiye,Nigeria,G,Government,N,New,P,Persons,0,11
-2019,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,46
 2019,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,359
 2019,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,13
 2019,TUR,PER,Türkiye,Peru,G,Government,N,New,P,Persons,0,5
 2019,TUR,PHL,Türkiye,Philippines,G,Government,N,New,P,Persons,0,6
-2019,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,5
 2019,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,117
 2019,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,9
 2019,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,102
-2019,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,11
 2019,TUR,ZAF,Türkiye,South Africa,G,Government,N,New,P,Persons,0,120
 2019,TUR,RUS,Türkiye,Russian Federation,G,Government,N,New,P,Persons,0,5
 2019,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,168
 2019,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,69
 2019,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,5
-2019,TUR,SVN,Türkiye,Slovenia,G,Government,A,Appeal,P,Persons,0,13
 2019,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,68
-2019,TUR,SVN,Türkiye,Slovenia,G,Government,R,Repeat,P,Persons,0,5
-2019,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,281
 2019,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,635
-2019,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,31
 2019,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,1224
-2019,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,63
 2019,TUR,TGO,Türkiye,Togo,G,Government,N,New,P,Persons,0,13
 2019,TUR,UGA,Türkiye,Uganda,G,Government,N,New,P,Persons,0,20
 2019,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,5
 2019,TUR,URY,Türkiye,Uruguay,G,Government,N,New,P,Persons,0,5
-2019,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,215
 2019,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,242
 2019,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,1236
 2019,TUR,ZMB,Türkiye,Zambia,G,Government,N,New,P,Persons,0,18
 2020,TUR,DZA,Türkiye,Algeria,U,UNHCR,N,New,P,Persons,0,11
 2020,TUR,EGY,Türkiye,Egypt,U,UNHCR,N,New,P,Persons,0,17
 2020,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,6
-2020,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,48
 2020,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,104
 2020,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,313
 2020,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,583
-2020,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,88
 2020,TUR,BFA,Türkiye,Burkina Faso,G,Government,N,New,P,Persons,0,6
 2020,TUR,BLR,Türkiye,Belarus,G,Government,N,New,P,Persons,0,12
 2020,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,27
 2020,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,39
 2020,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,11
-2020,TUR,CAN,Türkiye,Canada,G,Government,R,Repeat,P,Persons,0,5
 2020,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,312
 2020,TUR,COL,Türkiye,Colombia,G,Government,N,New,P,Persons,0,5
 2020,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,62
 2020,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,27
-2020,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,7
-2020,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,9
 2020,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,35
 2020,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,5
 2020,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,136
-2020,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,16
-2020,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,1251
 2020,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,3113
-2020,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,355
-2020,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,484
-2020,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,87
 2020,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,794
-2020,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,5
 2020,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,94
 2020,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,5778
-2020,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,784
 2020,TUR,GHA,Türkiye,Ghana,G,Government,N,New,P,Persons,0,6
-2020,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,20
 2020,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,1591
-2020,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,10
 2020,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,75
-2020,TUR,HRV,Türkiye,Croatia,G,Government,A,Appeal,P,Persons,0,14
-2020,TUR,ISL,Türkiye,Iceland,G,Government,A,Appeal,P,Persons,0,6
 2020,TUR,IDN,Türkiye,Indonesia,U,UNHCR,N,New,P,Persons,0,5
 2020,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,8
 2020,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,120
 2020,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,89
-2020,TUR,ITA,Türkiye,Italy,G,Government,A,Appeal,P,Persons,0,5
 2020,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,221
 2020,TUR,KEN,Türkiye,Kenya,G,Government,N,New,P,Persons,0,78
 2020,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,262
 2020,TUR,KOR,Türkiye,Republic of Korea,G,Government,N,New,P,Persons,0,171
 2020,TUR,LBR,Türkiye,Liberia,G,Government,N,New,P,Persons,0,15
 2020,TUR,LTU,Türkiye,Lithuania,G,Government,N,New,P,Persons,0,16
-2020,TUR,LUX,Türkiye,Luxembourg,G,Government,A,Appeal,P,Persons,0,6
 2020,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,41
 2020,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,5
 2020,TUR,MDG,Türkiye,Madagascar,U,UNHCR,N,New,P,Persons,0,5
 2020,TUR,MRT,Türkiye,Mauritania,U,UNHCR,N,New,P,Persons,0,8
 2020,TUR,MKD,Türkiye,North Macedonia,G,Government,N,New,P,Persons,0,27
 2020,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,44
-2020,TUR,MDA,Türkiye,Republic of Moldova,G,Government,A,Appeal,P,Persons,0,12
 2020,TUR,MEX,Türkiye,Mexico,G,Government,N,New,P,Persons,0,6
 2020,TUR,MLI,Türkiye,Mali,G,Government,N,New,P,Persons,0,5
 2020,TUR,MNE,Türkiye,Montenegro,G,Government,N,New,P,Persons,0,8
 2020,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,13
 2020,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,5
 2020,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,989
-2020,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,21
-2020,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,28
 2020,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,83
 2020,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,8
 2020,TUR,PER,Türkiye,Peru,G,Government,N,New,P,Persons,0,5
 2020,TUR,PHL,Türkiye,Philippines,G,Government,N,New,P,Persons,0,7
-2020,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,14
 2020,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,71
 2020,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,6
 2020,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,366
-2020,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,5
 2020,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,113
 2020,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,33
 2020,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,18
-2020,TUR,SVN,Türkiye,Slovenia,G,Government,A,Appeal,P,Persons,0,7
 2020,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,55
-2020,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,300
 2020,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,393
-2020,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,19
 2020,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,1129
-2020,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,72
-2020,TUR,TGO,Türkiye,Togo,G,Government,A,Appeal,P,Persons,0,10
 2020,TUR,TGO,Türkiye,Togo,G,Government,N,New,P,Persons,0,8
 2020,TUR,UGA,Türkiye,Uganda,G,Government,N,New,P,Persons,0,16
 2020,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,7
-2020,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,117
 2020,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,166
 2020,TUR,USA,Türkiye,United States of America,G,Government,N,New,C,Cases,0,1035
 2020,TUR,ZMB,Türkiye,Zambia,G,Government,N,New,P,Persons,0,27
@@ -1328,52 +1029,31 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2021,TUR,AGO,Türkiye,Angola,G,Government,N,New,P,Persons,0,6
 2021,TUR,EGY,Türkiye,Egypt,U,UNHCR,N,New,P,Persons,0,5
 2021,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,6
-2021,TUR,ARM,Türkiye,Armenia,G,Government,A,Appeal,P,Persons,0,7
-2021,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,64
 2021,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,921
 2021,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,565
-2021,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,95
 2021,TUR,BFA,Türkiye,Burkina Faso,G,Government,N,New,P,Persons,0,107
 2021,TUR,BLR,Türkiye,Belarus,G,Government,N,New,P,Persons,0,15
 2021,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,12
 2021,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,33
-2021,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,J,Judiciary,P,Persons,0,6
 2021,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,24
-2021,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,25
-2021,TUR,CAN,Türkiye,Canada,G,Government,R,Repeat,P,Persons,0,5
 2021,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,842
 2021,TUR,CAF,Türkiye,Central African Republic,G,Government,N,New,P,Persons,0,5
 2021,TUR,CRI,Türkiye,Costa Rica,G,Government,N,New,P,Persons,0,5
 2021,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,54
-2021,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,5
 2021,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,37
-2021,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,13
-2021,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,16
 2021,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,36
 2021,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,8
 2021,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,126
-2021,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,16
-2021,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,3918
 2021,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,4524
-2021,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,552
-2021,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,724
-2021,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,90
 2021,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,748
-2021,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,5
 2021,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,137
 2021,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,7067
-2021,TUR,DEU,Türkiye,Germany,G,Government,J,Judiciary,P,Persons,0,3798
-2021,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,806
 2021,TUR,GHA,Türkiye,Ghana,G,Government,N,New,P,Persons,0,9
-2021,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,79
 2021,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,1910
-2021,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,13
 2021,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,83
-2021,TUR,HRV,Türkiye,Croatia,G,Government,A,Appeal,P,Persons,0,5
 2021,TUR,IND,Türkiye,India,U,UNHCR,N,New,P,Persons,0,5
 2021,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,15
 2021,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,128
-2021,TUR,ITA,Türkiye,Italy,G,Government,A,Appeal,P,Persons,0,11
 2021,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,349
 2021,TUR,KEN,Türkiye,Kenya,G,Government,N,New,P,Persons,0,42
 2021,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,295
@@ -1383,21 +1063,15 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2021,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,5
 2021,TUR,MKD,Türkiye,North Macedonia,G,Government,N,New,P,Persons,0,9
 2021,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,18
-2021,TUR,MDA,Türkiye,Republic of Moldova,G,Government,A,Appeal,P,Persons,0,7
 2021,TUR,MLI,Türkiye,Mali,G,Government,N,New,P,Persons,0,8
 2021,TUR,MWI,Türkiye,Malawi,G,Government,N,New,P,Persons,0,11
 2021,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,8
-2021,TUR,MLT,Türkiye,Malta,G,Government,A,Appeal,P,Persons,0,5
 2021,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,5
 2021,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,2460
-2021,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,21
 2021,TUR,NGA,Türkiye,Nigeria,G,Government,N,New,P,Persons,0,221
-2021,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,18
 2021,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,98
 2021,TUR,PRY,Türkiye,Paraguay,G,Government,N,New,P,Persons,0,5
 2021,TUR,PHL,Türkiye,Philippines,G,Government,N,New,P,Persons,0,5
-2021,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,5
-2021,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,6
 2021,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,104
 2021,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,25
 2021,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,336
@@ -1405,79 +1079,48 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2021,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,30
 2021,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,12
 2021,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,276
-2021,TUR,SVN,Türkiye,Slovenia,G,Government,R,Repeat,P,Persons,0,5
-2021,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,192
 2021,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,453
-2021,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,39
 2021,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,2246
-2021,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,84
 2021,TUR,UGA,Türkiye,Uganda,G,Government,N,New,P,Persons,0,13
 2021,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,9
-2021,TUR,UKR,Türkiye,Ukraine,G,Government,J,Judiciary,P,Persons,0,5
-2021,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,80
 2021,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,256
 2021,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,1244
 2021,TUR,ZMB,Türkiye,Zambia,G,Government,N,New,P,Persons,0,24
 2022,TUR,EGY,Türkiye,Egypt,U,UNHCR,N,New,P,Persons,0,9
 2022,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,8
-2022,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,10
 2022,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,130
 2022,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,5241
 2022,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,1630
-2022,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,P,Persons,0,108
-2022,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,98
 2022,TUR,BFA,Türkiye,Burkina Faso,G,Government,N,New,P,Persons,0,11
 2022,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,34
 2022,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,29
-2022,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,J,Judiciary,P,Persons,0,7
 2022,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,40
-2022,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,16
-2022,TUR,CAN,Türkiye,Canada,G,Government,R,Repeat,P,Persons,0,12
 2022,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,9196
-2022,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,5
 2022,TUR,CMR,Türkiye,Cameroon,U,UNHCR,N,New,P,Persons,0,5
 2022,TUR,CRI,Türkiye,Costa Rica,G,Government,N,New,P,Persons,0,5
 2022,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,153
-2022,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,16
 2022,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,221
-2022,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,15
-2022,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,5
 2022,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,59
 2022,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,12
 2022,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,174
-2022,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,15
-2022,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,4566
 2022,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,8463
-2022,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,774
-2022,TUR,FRA,Türkiye,France,G,Government,R,Repeat,P,Persons,0,1241
-2022,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,66
 2022,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,2008
-2022,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,21
 2022,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,203
 2022,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,23938
-2022,TUR,DEU,Türkiye,Germany,G,Government,J,Judiciary,P,Persons,0,6899
-2022,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,1116
-2022,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,102
 2022,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,1387
-2022,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,47
 2022,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,197
-2022,TUR,HRV,Türkiye,Croatia,G,Government,A,Appeal,P,Persons,0,11
 2022,TUR,ISL,Türkiye,Iceland,G,Government,N,New,P,Persons,0,16
-2022,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,5
 2022,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,43
 2022,TUR,IRQ,Türkiye,Iraq,U,UNHCR,N,New,P,Persons,0,18
 2022,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,159
 2022,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,1170
-2022,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,413
 2022,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,445
 2022,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,44
-2022,TUR,KOR,Türkiye,Republic of Korea,G,Government,A,Appeal,P,Persons,0,139
 2022,TUR,KOR,Türkiye,Republic of Korea,G,Government,N,New,P,Persons,0,1188
 2022,TUR,LBY,Türkiye,Libya,U,UNHCR,N,New,P,Persons,0,5
 2022,TUR,LBN,Türkiye,Lebanon,U,UNHCR,N,New,P,Persons,0,16
 2022,TUR,LTU,Türkiye,Lithuania,G,Government,N,New,P,Persons,0,5
 2022,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,83
-2022,TUR,LUX,Türkiye,Luxembourg,G,Government,R,Repeat,P,Persons,0,11
 2022,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,5
 2022,TUR,MKD,Türkiye,North Macedonia,G,Government,N,New,P,Persons,0,8
 2022,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,22
@@ -1487,28 +1130,20 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2022,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,5
 2022,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,6
 2022,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,2683
-2022,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,24
 2022,TUR,NGA,Türkiye,Nigeria,G,Government,N,New,P,Persons,0,23
-2022,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,5
 2022,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,233
-2022,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,10
 2022,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,91
 2022,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,20
 2022,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,511
-2022,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,5
 2022,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,230
 2022,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,26
 2022,TUR,VNM,Türkiye,Viet Nam,U,UNHCR,N,New,P,Persons,0,5
 2022,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,75
 2022,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,199
-2022,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,193
 2022,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,434
-2022,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,35
 2022,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,4681
-2022,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,110
 2022,TUR,SYR,Türkiye,Syrian Arab Republic,U,UNHCR,N,New,P,Persons,0,5
 2022,TUR,UGA,Türkiye,Uganda,G,Government,N,New,P,Persons,0,7
-2022,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,118
 2022,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,3259
 2022,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,2866
 2023,TUR,DZA,Türkiye,Algeria,U,UNHCR,N,New,P,Persons,0,5
@@ -1517,56 +1152,33 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2023,TUR,AUS,Türkiye,Australia,G,Government,N,New,P,Persons,0,267
 2023,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,7769
 2023,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,2402
-2023,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,P,Persons,0,332
-2023,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,168
 2023,TUR,BEN,Türkiye,Benin,G,Government,N,New,P,Persons,0,5
 2023,TUR,BLR,Türkiye,Belarus,G,Government,N,New,P,Persons,0,6
 2023,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,54
 2023,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,25
 2023,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,29
-2023,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,63
 2023,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,5
-2023,TUR,CAN,Türkiye,Canada,G,Government,R,Repeat,P,Persons,0,12
 2023,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,6578
-2023,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,5
 2023,TUR,CMR,Türkiye,Cameroon,U,UNHCR,N,New,P,Persons,0,5
 2023,TUR,COL,Türkiye,Colombia,G,Government,N,New,P,Persons,0,5
 2023,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,63
-2023,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,19
 2023,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,187
-2023,TUR,CZE,Türkiye,Czechia,G,Government,A,Appeal,P,Persons,0,98
-2023,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,26
-2023,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,5
 2023,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,58
 2023,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,9
 2023,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,326
-2023,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,9
 2023,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,8457
-2023,TUR,FRA,Türkiye,France,G,Government,RA,Repeat/reopened,P,Persons,0,2331
-2023,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,A,Appeal,C,Cases,0,17
 2023,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,4255
-2023,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,97
 2023,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,156
 2023,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,61181
-2023,TUR,DEU,Türkiye,Germany,G,Government,A,Appeal,P,Persons,0,18134
-2023,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,1443
-2023,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,92
 2023,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,2650
-2023,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,64
 2023,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,178
-2023,TUR,HRV,Türkiye,Croatia,G,Government,A,Appeal,P,Persons,0,12
-2023,TUR,ISL,Türkiye,Iceland,G,Government,A,Appeal,P,Persons,0,13
 2023,TUR,ISL,Türkiye,Iceland,G,Government,N,New,P,Persons,0,36
-2023,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,10
 2023,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,29
 2023,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,256
 2023,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,1416
-2023,TUR,ITA,Türkiye,Italy,G,Government,R,Repeat,P,Persons,0,20
-2023,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,1208
 2023,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,2406
 2023,TUR,KEN,Türkiye,Kenya,G,Government,N,New,P,Persons,0,12
 2023,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,5
-2023,TUR,KOR,Türkiye,Republic of Korea,G,Government,A,Appeal,P,Persons,0,535
 2023,TUR,KOR,Türkiye,Republic of Korea,G,Government,N,New,P,Persons,0,564
 2023,TUR,LBY,Türkiye,Libya,U,UNHCR,N,New,P,Persons,0,6
 2023,TUR,LIE,Türkiye,Liechtenstein,G,Government,N,New,P,Persons,0,5
@@ -1579,202 +1191,122 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2023,TUR,MNE,Türkiye,Montenegro,G,Government,N,New,P,Persons,0,10
 2023,TUR,MLT,Türkiye,Malta,G,Government,N,New,P,Persons,0,5
 2023,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,2862
-2023,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,32
-2023,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,40
 2023,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,532
-2023,TUR,NZL,Türkiye,New Zealand,G,Government,A,Appeal,P,Persons,0,5
 2023,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,14
 2023,TUR,PER,Türkiye,Peru,G,Government,N,New,P,Persons,0,7
 2023,TUR,PHL,Türkiye,Philippines,U,UNHCR,N,New,P,Persons,0,6
-2023,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,16
-2023,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,21
 2023,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,232
 2023,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,15
 2023,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,106
-2023,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,5
 2023,TUR,RUS,Türkiye,Russian Federation,G,Government,N,New,P,Persons,0,5
 2023,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,59
 2023,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,24
 2023,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,131
-2023,TUR,SVK,Türkiye,Slovakia,G,Government,R,Repeat,P,Persons,0,8
 2023,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,26
-2023,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,394
 2023,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,488
-2023,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,46
 2023,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,6636
-2023,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,186
 2023,TUR,UGA,Türkiye,Uganda,G,Government,N,New,P,Persons,0,11
 2023,TUR,UKR,Türkiye,Ukraine,G,Government,N,New,P,Persons,0,5
-2023,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,66
 2023,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,6626
 2023,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,8087
 2023,TUR,ZMB,Türkiye,Zambia,G,Government,N,New,P,Persons,0,5
 2024,TUR,DZA,Türkiye,Algeria,U,UNHCR,N,New,P,Persons,0,5
 2024,TUR,ARG,Türkiye,Argentina,G,Government,N,New,P,Persons,0,11
-2024,TUR,ARM,Türkiye,Armenia,G,Government,A,Appeal,P,Persons,0,13
 2024,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,5
-2024,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,P,Persons,0,21
 2024,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,981
-2024,TUR,AUT,Türkiye,Austria,G,Government,R,Repeat,P,Persons,0,140
-2024,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,P,Persons,0,407
-2024,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,236
 2024,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,40
 2024,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,33
 2024,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,42
-2024,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,264
 2024,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,2755
 2024,TUR,CAF,Türkiye,Central African Republic,G,Government,N,New,P,Persons,0,5
 2024,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,37
-2024,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,23
 2024,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,53
-2024,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,46
-2024,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,20
 2024,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,267
 2024,TUR,EST,Türkiye,Estonia,G,Government,N,New,P,Persons,0,7
 2024,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,169
-2024,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,21
-2024,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,7499
 2024,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,5746
-2024,TUR,FRA,Türkiye,France,G,Government,RA,Repeat/reopened,P,Persons,0,2677
 2024,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,3019
-2024,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,56
 2024,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,248
 2024,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,29177
-2024,TUR,DEU,Türkiye,Germany,G,Government,A,Appeal,P,Persons,0,32447
-2024,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,1879
 2024,TUR,GHA,Türkiye,Ghana,G,Government,N,New,P,Persons,0,12
-2024,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,132
 2024,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,4228
-2024,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,46
 2024,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,195
-2024,TUR,HRV,Türkiye,Croatia,G,Government,A,Appeal,P,Persons,0,27
-2024,TUR,ISL,Türkiye,Iceland,G,Government,A,Appeal,P,Persons,0,19
 2024,TUR,ISL,Türkiye,Iceland,G,Government,N,New,P,Persons,0,18
-2024,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,15
 2024,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,40
 2024,TUR,ISR,Türkiye,Israel,G,Government,N,New,P,Persons,0,161
 2024,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,1297
-2024,TUR,ITA,Türkiye,Italy,G,Government,R,Repeat,P,Persons,0,29
-2024,TUR,JPN,Türkiye,Japan,G,Government,A,Appeal,P,Persons,0,665
 2024,TUR,JPN,Türkiye,Japan,G,Government,N,New,P,Persons,0,1223
 2024,TUR,KEN,Türkiye,Kenya,G,Government,N,New,P,Persons,0,5
 2024,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,5
-2024,TUR,KOR,Türkiye,Republic of Korea,G,Government,A,Appeal,P,Persons,0,324
 2024,TUR,KOR,Türkiye,Republic of Korea,G,Government,N,New,P,Persons,0,785
 2024,TUR,LIE,Türkiye,Liechtenstein,G,Government,N,New,P,Persons,0,5
 2024,TUR,LTU,Türkiye,Lithuania,G,Government,N,New,P,Persons,0,8
 2024,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,100
-2024,TUR,LUX,Türkiye,Luxembourg,G,Government,R,Repeat,P,Persons,0,6
-2024,TUR,LVA,Türkiye,Latvia,G,Government,A,Appeal,P,Persons,0,5
 2024,TUR,LVA,Türkiye,Latvia,G,Government,N,New,P,Persons,0,5
 2024,TUR,MKD,Türkiye,North Macedonia,G,Government,N,New,P,Persons,0,20
 2024,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,22
-2024,TUR,MDA,Türkiye,Republic of Moldova,G,Government,A,Appeal,P,Persons,0,5
 2024,TUR,MEX,Türkiye,Mexico,G,Government,N,New,P,Persons,0,11
 2024,TUR,MLI,Türkiye,Mali,G,Government,N,New,P,Persons,0,5
 2024,TUR,MNE,Türkiye,Montenegro,G,Government,N,New,P,Persons,0,9
 2024,TUR,MAR,Türkiye,Morocco,U,UNHCR,N,New,P,Persons,0,15
 2024,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,1868
-2024,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,37
 2024,TUR,NGA,Türkiye,Nigeria,G,Government,N,New,P,Persons,0,16
-2024,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,155
 2024,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,264
 2024,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,22
-2024,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,24
-2024,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,16
 2024,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,41
 2024,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,13
 2024,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,77
-2024,TUR,ROU,Türkiye,Romania,G,Government,A,Appeal,P,Persons,0,5
-2024,TUR,ROU,Türkiye,Romania,G,Government,R,Repeat,P,Persons,0,5
 2024,TUR,ZAF,Türkiye,South Africa,G,Government,NR,New and repeat,P,Persons,0,5
 2024,TUR,RUS,Türkiye,Russian Federation,G,Government,N,New,P,Persons,0,5
 2024,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,50
 2024,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,44
 2024,TUR,SVK,Türkiye,Slovakia,G,Government,N,New,P,Persons,0,5
 2024,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,30
-2024,TUR,SVN,Türkiye,Slovenia,G,Government,R,Repeat,P,Persons,0,5
-2024,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,266
 2024,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,360
-2024,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,72
 2024,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,3771
-2024,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,336
 2024,TUR,TZA,Türkiye,United Republic of Tanzania,G,Government,N,New,P,Persons,0,5
 2024,TUR,UGA,Türkiye,Uganda,G,Government,N,New,P,Persons,0,8
-2024,TUR,USA,Türkiye,United States of America,G,Government,A,Appeal,P,Persons,0,34
 2024,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,5145
 2024,TUR,USA,Türkiye,United States of America,G,Government,N,New,P,Persons,0,3099
 2025,TUR,ARG,Türkiye,Argentina,G,Government,N,New,P,Persons,0,6
 2025,TUR,ARM,Türkiye,Armenia,G,Government,N,New,P,Persons,0,5
-2025,TUR,AUS,Türkiye,Australia,G,Government,A,Appeal,C,Cases,0,11
 2025,TUR,AUS,Türkiye,Australia,G,Government,NR,New and repeat,P,Persons,0,138
 2025,TUR,AUT,Türkiye,Austria,G,Government,N,New,P,Persons,0,275
-2025,TUR,AUT,Türkiye,Austria,G,Government,R,Repeat,P,Persons,0,109
 2025,TUR,BEL,Türkiye,Belgium,G,Government,N,New,P,Persons,0,939
-2025,TUR,BEL,Türkiye,Belgium,G,Government,A,Appeal,P,Persons,0,294
-2025,TUR,BEL,Türkiye,Belgium,G,Government,R,Repeat,P,Persons,0,117
 2025,TUR,BRA,Türkiye,Brazil,G,Government,N,New,P,Persons,0,44
 2025,TUR,BIH,Türkiye,Bosnia and Herzegovina,G,Government,N,New,P,Persons,0,19
 2025,TUR,BGR,Türkiye,Bulgaria,G,Government,NR,New and repeat,P,Persons,0,32
-2025,TUR,CAN,Türkiye,Canada,G,Government,A,Appeal,P,Persons,0,126
 2025,TUR,CAN,Türkiye,Canada,G,Government,N,New,P,Persons,0,740
-2025,TUR,CAN,Türkiye,Canada,G,Government,R,Repeat,P,Persons,0,5
 2025,TUR,CYP,Türkiye,Cyprus,G,Government,N,New,P,Persons,0,16
-2025,TUR,CYP,Türkiye,Cyprus,G,Government,R,Repeat,P,Persons,0,5
-2025,TUR,CYP,Türkiye,Cyprus,G,Government,A,Appeal,P,Persons,0,8
 2025,TUR,CZE,Türkiye,Czechia,G,Government,N,New,P,Persons,0,18
-2025,TUR,CZE,Türkiye,Czechia,G,Government,R,Repeat,P,Persons,0,18
-2025,TUR,DNK,Türkiye,Denmark,G,Government,A,Appeal,P,Persons,0,5
 2025,TUR,DNK,Türkiye,Denmark,G,Government,N,New,P,Persons,0,59
-2025,TUR,FIN,Türkiye,Finland,G,Government,A,Appeal,P,Persons,0,64
 2025,TUR,FIN,Türkiye,Finland,G,Government,N,New,P,Persons,0,38
-2025,TUR,FIN,Türkiye,Finland,G,Government,R,Repeat,P,Persons,0,12
-2025,TUR,FRA,Türkiye,France,G,Government,A,Appeal,P,Persons,0,2707
 2025,TUR,FRA,Türkiye,France,G,Government,N,New,P,Persons,0,2096
-2025,TUR,FRA,Türkiye,France,G,Government,RA,Repeat/reopened,P,Persons,0,1455
 2025,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,N,New,P,Persons,0,906
-2025,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,R,Repeat,P,Persons,0,96
 2025,TUR,GEO,Türkiye,Georgia,G,Government,N,New,P,Persons,0,118
 2025,TUR,DEU,Türkiye,Germany,G,Government,N,New,P,Persons,0,6438
-2025,TUR,DEU,Türkiye,Germany,G,Government,A,Appeal,P,Persons,0,25818
-2025,TUR,DEU,Türkiye,Germany,G,Government,R,Repeat,P,Persons,0,1255
-2025,TUR,GRC,Türkiye,Greece,G,Government,A,Appeal,P,Persons,0,131
 2025,TUR,GRC,Türkiye,Greece,G,Government,N,New,P,Persons,0,810
-2025,TUR,GRC,Türkiye,Greece,G,Government,R,Repeat,P,Persons,0,64
 2025,TUR,HRV,Türkiye,Croatia,G,Government,N,New,P,Persons,0,139
 2025,TUR,HUN,Türkiye,Hungary,G,Government,N,New,P,Persons,0,5
-2025,TUR,ISL,Türkiye,Iceland,G,Government,A,Appeal,P,Persons,0,5
-2025,TUR,IRL,Türkiye,Ireland,G,Government,A,Appeal,P,Persons,0,5
 2025,TUR,IRL,Türkiye,Ireland,G,Government,N,New,P,Persons,0,5
 2025,TUR,ITA,Türkiye,Italy,G,Government,N,New,P,Persons,0,529
-2025,TUR,ITA,Türkiye,Italy,G,Government,R,Repeat,P,Persons,0,8
 2025,TUR,KEN,Türkiye,Kenya,G,Government,N,New,P,Persons,0,10
 2025,TUR,KGZ,Türkiye,Kyrgyzstan,G,Government,N,New,P,Persons,0,6
-2025,TUR,KOR,Türkiye,Republic of Korea,G,Government,A,Appeal,P,Persons,0,177
 2025,TUR,KOR,Türkiye,Republic of Korea,G,Government,N,New,P,Persons,0,199
 2025,TUR,LTU,Türkiye,Lithuania,G,Government,N,New,P,Persons,0,5
 2025,TUR,LUX,Türkiye,Luxembourg,G,Government,N,New,P,Persons,0,30
 2025,TUR,MKD,Türkiye,North Macedonia,G,Government,N,New,P,Persons,0,13
 2025,TUR,MDA,Türkiye,Republic of Moldova,G,Government,N,New,P,Persons,0,15
-2025,TUR,MDA,Türkiye,Republic of Moldova,G,Government,A,Appeal,P,Persons,0,9
 2025,TUR,MNE,Türkiye,Montenegro,G,Government,N,New,P,Persons,0,9
 2025,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,N,New,P,Persons,0,635
-2025,TUR,NLD,Türkiye,Netherlands (Kingdom of the),G,Government,R,Repeat,P,Persons,0,31
-2025,TUR,NOR,Türkiye,Norway,G,Government,A,Appeal,P,Persons,0,66
 2025,TUR,NOR,Türkiye,Norway,G,Government,N,New,P,Persons,0,58
-2025,TUR,NOR,Türkiye,Norway,G,Government,R,Repeat,P,Persons,0,6
 2025,TUR,NZL,Türkiye,New Zealand,G,Government,N,New,P,Persons,0,5
 2025,TUR,PER,Türkiye,Peru,G,Government,N,New,P,Persons,0,5
-2025,TUR,POL,Türkiye,Poland,G,Government,R,Repeat,P,Persons,0,10
-2025,TUR,POL,Türkiye,Poland,G,Government,A,Appeal,P,Persons,0,6
 2025,TUR,POL,Türkiye,Poland,G,Government,N,New,P,Persons,0,25
 2025,TUR,PRT,Türkiye,Portugal,G,Government,N,New,P,Persons,0,7
 2025,TUR,ROU,Türkiye,Romania,G,Government,N,New,P,Persons,0,16
 2025,TUR,ESP,Türkiye,Spain,G,Government,N,New,P,Persons,0,8
 2025,TUR,SRB,Türkiye,Serbia,G,Government,N,New,P,Persons,0,5
 2025,TUR,SVN,Türkiye,Slovenia,G,Government,N,New,P,Persons,0,24
-2025,TUR,SWE,Türkiye,Sweden,G,Government,A,Appeal,P,Persons,0,104
 2025,TUR,SWE,Türkiye,Sweden,G,Government,N,New,P,Persons,0,145
-2025,TUR,SWE,Türkiye,Sweden,G,Government,R,Repeat,P,Persons,0,45
 2025,TUR,CHE,Türkiye,Switzerland,G,Government,N,New,P,Persons,0,1042
-2025,TUR,CHE,Türkiye,Switzerland,G,Government,R,Repeat,P,Persons,0,196

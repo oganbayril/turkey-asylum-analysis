@@ -134,14 +134,14 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("**Key Findings:**")
 st.sidebar.markdown("""
 **Turkey as Refugee Host (2011-2018):**
-- Applications peaked at ~135k in 2015, mostly from Afghanistan and Iraq
+- Applications peaked at ~133k in 2015, mostly from Afghanistan and Iraq
 - Few Syrians appear here: most are under Temporary Protection, outside this data
 - Recognition rates varied widely by nationality
 
 **Turkey as Origin Country (2016-present):**
 - Initial surge after 2016 coup attempt
 - Dramatic increase 2021-2023 (economic crisis, political repression)
-- Applications peaked at ~150k in 2023
+- Applications peaked at ~125k in 2023
 """)
 
 with st.sidebar:
@@ -149,6 +149,15 @@ with st.sidebar:
 
 with st.expander("Data Limitations & Important Context"):
     st.markdown("""
+    ### Definitions
+
+    **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out, 
+    because they count the same person again. Before 2006, UNHCR mostly reports a single "Various" type, 
+    which is kept and may include some of these.
+
+    **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise 
+    closed cases, and decisions on appeal.
+
     ### Data Completeness Issues
     
     **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~3.6 million Syrian 
@@ -183,18 +192,20 @@ col1, col2 = st.columns(2)
 
 with col1:
     total_apps_to_turkey = apps_to_turkey['Number of Applications'].sum()
-    st.metric('Total Applications TO Turkey', f"{total_apps_to_turkey:,}")
+    st.metric('First-Time Applications TO Turkey', f"{total_apps_to_turkey:,}")
 
 with col2:
     total_apps_from_turkey = apps_from_turkey['Number of Applications'].sum()
-    st.metric('Total Applications FROM Turkey', f"{total_apps_from_turkey:,}")
+    st.metric('First-Time Applications FROM Turkey', f"{total_apps_from_turkey:,}")
+
+st.caption('2000-2025. Appeals, court reviews and repeat applications are not counted.')
 
 
 
 st.header('Interactive Maps')
 st.markdown("""
 Use the **year slider** on each map to see how refugee flows evolved over time.  
-Hover over countries for detailed statistics including recognition rates.
+Hover over countries for detailed statistics including recognition rates (recognized ÷ total decisions).
 """)
 
 tab1, tab2 = st.tabs(['Applications TO Turkey', 'Applications FROM Turkey'])
@@ -216,22 +227,22 @@ recognition rates by nationality, and temporal trends. Expand each section to ex
 with st.expander('Turkey as a Refugee Host Country'):
     show_static_chart('to_turkey_analysis')
     st.caption("""
-    **Key Insights:** Afghanistan sent the most applications overall (~389k), followed by Iraq (~301k).  
-    Syria has the highest recognition rate among top applicant countries (~93%), with others varying significantly.
+    **Key Insights:** Afghanistan sent the most applications overall (~387k), followed by Iraq (~300k).  
+    Syria has the highest recognition rate among top applicant countries (~94% of decisions), with others varying significantly.
     """)
 
 with st.expander('Turkey as an Origin Country'):
     show_static_chart('from_turkey_analysis')
     st.caption("""
-    **Key Insights:** Germany received the most Turkish asylum applications (~350k), followed by France.  
-    Recognition rates vary widely by destination country, with Canada showing the highest acceptance rate.
+    **Key Insights:** Germany received the most Turkish asylum applications (~250k), followed by France.  
+    Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).
     """)
 
 with st.expander("Comparative Analysis: Turkey's Dual Role"):
     show_static_chart('comparison_analysis')
     st.caption("""
-    **Key Insight:** Applications from Turkey have exceeded applications to Turkey every year since 2021. 
-    This also happened in 2000-2007 and 2009; from 2010 to 2020, Turkey received more than its citizens filed abroad 
+    **Key Insight:** First-time applications from Turkey have exceeded those to Turkey every year since 2022. 
+    This also happened in 2000-2007 and 2009; from 2010 to 2021, Turkey received more than its citizens filed abroad 
     (in formal applications tracked by UNHCR).
     """)
     
