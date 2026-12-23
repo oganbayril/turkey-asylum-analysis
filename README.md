@@ -27,7 +27,8 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 ## 📈 Key Findings
 
 ### Turkey as Refugee Host (2011-2018)
-- Syrian crisis peaked at ~130,000 applications in 2015
+- Applications peaked at ~135,000 in 2015, mostly from Afghanistan and Iraq
+- Few Syrians appear in this data (~9,000 applications in total), as most are under Temporary Protection
 - Afghanistan, Iraq, and Iran were top origin countries
 - Recognition rates varied widely by nationality
 
@@ -35,7 +36,7 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 - Initial surge after 2016 coup attempt
 - Dramatic increase 2021-2023 driven by economic crisis, political repression, and deteriorating rule of law
 - Applications peaked at ~150,000 in 2023
-- Germany, France, and Greece were top destination countries
+- Germany, France, and the United States were top destination countries
 
 ### Data Limitations
 Post-2018 data for applications TO Turkey is incomplete due to Turkey's shift to "Temporary Protection" status for many refugees (particularly Syrians). Turkey currently hosts ~3.6 million Syrian refugees under this status, not reflected in formal UNHCR asylum statistics.

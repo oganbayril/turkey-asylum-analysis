@@ -1,13 +1,9 @@
 import streamlit as st
 import pandas as pd
 import io
-import sys
 from pathlib import Path
 
 from PIL import Image
-
-project_root = Path.cwd().parent
-sys.path.insert(0, str(project_root))
 
 from utils.map_functions import create_applications_to_turkey_map, create_applications_from_turkey_map
 from utils.config import VISUALIZATIONS_DIR, CLEAN_DATA_DIR, CLEAN_DATASETS
@@ -126,7 +122,7 @@ st.sidebar.info(
     **Data Source:** UNHCR Population Statistics Database
     
     This analysis explores:
-    - Refugees seeking asylum **IN** Turkey (mainly from Syria, Iraq, Afghanistan)
+    - Refugees seeking asylum **IN** Turkey (mainly from Afghanistan, Iraq, Iran)
     - Turkish citizens seeking asylum **abroad** (post-2016 surge)
     
     **Note:** Post-2018 data for applications TO Turkey is incomplete due to Turkey's 
@@ -138,7 +134,8 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("**Key Findings:**")
 st.sidebar.markdown("""
 **Turkey as Refugee Host (2011-2018):**
-- Syrian crisis peaked at ~130k applications in 2015
+- Applications peaked at ~135k in 2015, mostly from Afghanistan and Iraq
+- Few Syrians appear here: most are under Temporary Protection, outside this data
 - Recognition rates varied widely by nationality
 
 **Turkey as Origin Country (2016-present):**
@@ -233,8 +230,9 @@ with st.expander('Turkey as an Origin Country'):
 with st.expander("Comparative Analysis: Turkey's Dual Role"):
     show_static_chart('comparison_analysis')
     st.caption("""
-    **Key Insight:** The crossover point occurred around 2021-2023, when Turkish citizens seeking asylum abroad 
-    began to exceed refugees seeking protection in Turkey (in formal applications tracked by UNHCR).
+    **Key Insight:** Applications from Turkey have exceeded applications to Turkey every year since 2021. 
+    This also happened in 2000-2007 and 2009; from 2010 to 2020, Turkey received more than its citizens filed abroad 
+    (in formal applications tracked by UNHCR).
     """)
     
 st.markdown("---")
