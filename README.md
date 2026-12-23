@@ -58,13 +58,19 @@ turkey-asylum-analysis/
 ├── utils/
 │   ├── config.py              # Centralized paths and configuration
 │   ├── metrics.py             # Shared definitions (first-time applications, recognition rate)
-│   └── map_functions.py       # Reusable map creation functions
+│   ├── map_functions.py       # Reusable map creation functions
+│   ├── plot_theme.py          # Shared chart look, light and dark
+│   ├── data_palette.py        # Colours for charts, maps and the page
+│   └── fonts/                 # Fonts for the static charts
+├── static/                    # Fonts and icon served by the dashboard
 ├── visualizations/
 │   ├── applications_to_turkey_map.html
 │   ├── applications_from_turkey_map.html
 │   └── *.png                  # Static analysis figures
 ├── tests/                     # Checks on the data, maps and quoted figures
 ├── dashboard.py               # Streamlit dashboard application
+├── pyproject.toml             # Dependencies (exact versions in uv.lock)
+├── requirements.txt           # The same versions, for pip
 └── README.md
 ```
 

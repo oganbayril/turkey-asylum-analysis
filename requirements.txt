@@ -51,7 +51,7 @@ idna==3.22
     #   anyio
     #   requests
 ipykernel==6.29.5
-    # via turkey-migration-analysis
+    # via turkey-asylum-analysis
 ipython==9.4.0
     # via ipykernel
 ipython-pygments-lexers==1.1.1
@@ -84,7 +84,7 @@ markupsafe==3.0.3
 matplotlib==3.10.3
     # via
     #   seaborn
-    #   turkey-migration-analysis
+    #   turkey-asylum-analysis
 matplotlib-inline==0.1.7
     # via
     #   ipykernel
@@ -94,7 +94,7 @@ narwhals==2.16.0
     #   altair
     #   plotly
 nbformat==5.10.4
-    # via turkey-migration-analysis
+    # via turkey-asylum-analysis
 nest-asyncio==1.6.0
     # via ipykernel
 numpy==2.3.1
@@ -105,7 +105,7 @@ numpy==2.3.1
     #   pydeck
     #   seaborn
     #   streamlit
-    #   turkey-migration-analysis
+    #   turkey-asylum-analysis
 packaging==25.0
     # via
     #   altair
@@ -117,7 +117,7 @@ pandas==2.3.1
     # via
     #   seaborn
     #   streamlit
-    #   turkey-migration-analysis
+    #   turkey-asylum-analysis
 parso==0.8.4
     # via jedi
 pexpect==4.9.0 ; sys_platform != 'emscripten' and sys_platform != 'win32'
@@ -129,7 +129,7 @@ pillow==13.0.0
 platformdirs==4.3.8
     # via jupyter-core
 plotly==6.5.2
-    # via turkey-migration-analysis
+    # via turkey-asylum-analysis
 prompt-toolkit==3.0.51
     # via ipython
 protobuf==6.33.5
@@ -178,7 +178,7 @@ rpds-py==0.30.0
     #   jsonschema
     #   referencing
 seaborn==0.13.2
-    # via turkey-migration-analysis
+    # via turkey-asylum-analysis
 six==1.17.0
     # via python-dateutil
 stack-data==0.6.3
@@ -186,7 +186,7 @@ stack-data==0.6.3
 starlette==1.11.2
     # via streamlit
 streamlit==1.69.0
-    # via turkey-migration-analysis
+    # via turkey-asylum-analysis
 tornado==6.6.2
     # via
     #   ipykernel

@@ -113,7 +113,8 @@ def apply_binned_scale(fig, theme="light"):
         counts = np.asarray(trace.z)
         custom = np.asarray(trace.customdata, dtype=object)
         column = custom.shape[1]
-        assert trace.hovertemplate.count("%{z:,}") == 1, trace.hovertemplate
+        if trace.hovertemplate.count("%{z:,}") != 1:
+            raise ValueError(f"Expected one %{{z:,}} in the hover template: {trace.hovertemplate}")
         trace.customdata = np.column_stack([custom, counts.astype(object)])
         trace.hovertemplate = trace.hovertemplate.replace("%{z:,}", "%{customdata[" + str(column) + "]:,}")
         trace.z = np.digitize(counts, BIN_EDGES)
