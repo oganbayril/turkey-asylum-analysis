@@ -36,6 +36,12 @@ def test_bin_edges(count, label):
     assert fig.data[0].customdata[0][-1] == count  # hover still shows the real count
 
 
+def test_bins_need_a_count_in_the_hover_text():
+    trace = go.Choropleth(z=[1], customdata=[['x']], hovertemplate='no count')
+    with pytest.raises(ValueError, match='no count'):
+        apply_binned_scale(go.Figure(trace))
+
+
 @pytest.mark.parametrize('name', MAPS)
 def test_map_shows_the_data(clean, name):
     build, apps_key, decisions_key, side = MAPS[name]

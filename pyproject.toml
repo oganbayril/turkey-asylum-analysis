@@ -1,7 +1,7 @@
 [project]
-name = "turkey-migration-analysis"
+name = "turkey-asylum-analysis"
 version = "0.1.0"
-description = "Add your description here"
+description = "Analysis and dashboard of asylum applications to and from Turkey, 2000-2025"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

@@ -1591,7 +1591,7 @@ wheels = [
 ]
 
 [[package]]
-name = "turkey-migration-analysis"
+name = "turkey-asylum-analysis"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
