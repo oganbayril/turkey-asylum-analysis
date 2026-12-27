@@ -57,6 +57,7 @@ turkey-asylum-analysis/
 │   └── 03_interactive_visualization.ipynb
 ├── utils/
 │   ├── config.py              # Centralized paths and configuration
+│   ├── raw_data.py            # Loads the raw files
 │   ├── metrics.py             # Shared definitions (first-time applications, recognition rate)
 │   ├── map_functions.py       # Reusable map creation functions
 │   ├── plot_theme.py          # Shared chart look, light and dark

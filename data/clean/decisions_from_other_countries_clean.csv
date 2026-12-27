@@ -1,4 +1,5 @@
 Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Country of Asylum Name,Procedure Type,Procedure Name,Decision Type Code,Decision Data Type,Decision Data,Decisions Average Persons Per Case,Recognized,Complementary Protection,Otherwise Closed,Rejected,Total Decided
+2000,TUR,ALB,Türkiye,Albania,G,Government,FI,C,Cases,0,10,0,30,0,40
 2000,TUR,AUS,Türkiye,Australia,G,Government,AR,C,Cases,0,17,0,5,56,78
 2000,TUR,AUS,Türkiye,Australia,G,Government,FI,C,Cases,0,38,0,5,99,142
 2000,TUR,AUT,Türkiye,Austria,G,Government,FA,P,Persons,0,18,0,157,165,340
