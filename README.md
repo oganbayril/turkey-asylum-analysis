@@ -43,7 +43,8 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 - Germany, France, and the United States were top destination countries
 
 ### Data Limitations
-Post-2018 data for applications TO Turkey is incomplete due to Turkey's shift to "Temporary Protection" status for many refugees (particularly Syrians). At the end of 2025, Turkey hosted ~2.3 million Syrian refugees under this status, not reflected in formal UNHCR asylum statistics.
+- **Change after 2018:** Until September 2018, UNHCR registered non-Syrian asylum seekers in Turkey. Later figures come from the Turkish government and name only three or four countries of origin a year, so the years before and after are hard to compare.
+- **Syrians:** Most Syrians in Turkey do not appear in any year. They are under "Temporary Protection", outside the asylum procedure: ~2.3 million at the end of 2025.
 
 ## 🗂️ Project Structure
 ```

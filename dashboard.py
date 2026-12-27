@@ -178,8 +178,8 @@ st.sidebar.info(
     - Refugees seeking asylum **IN** Turkey (mainly from Afghanistan, Iraq, Iran)
     - Turkish citizens seeking asylum **abroad** (post-2016 surge)
     
-    **Note:** Post-2018 data for applications TO Turkey is incomplete due to Turkey's 
-    shift to "Temporary Protection" status for many refugees.
+    **Note:** Data for applications TO Turkey is less detailed after 2018. The Turkish 
+    government took over registration from UNHCR that September.
     """
 )
 
@@ -217,8 +217,9 @@ with st.expander("Data Limitations & Important Context"):
     **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~2.3 million Syrian 
     refugees (end of 2025) are under "Temporary Protection" status and not reflected in these numbers.
     
-    **Missing recent data:** Some countries (Syria, Somalia) have incomplete data post-2018, likely due to 
-    reporting changes or Turkey's shift to Temporary Protection policies.
+    **Change after 2018:** Until September 2018, UNHCR registered non-Syrian asylum seekers in Turkey. Later 
+    figures come from the Turkish government and name only three or four countries of origin a year. Others, 
+    such as Somalia, no longer appear separately. Part of the fall after 2018 may come from this change.
     
     **Recognition vs. immigration:** Recognition rates reflect formal asylum/refugee decisions only, not other 
     immigration pathways (work visas, student visas, family reunification, etc.).
@@ -226,8 +227,8 @@ with st.expander("Data Limitations & Important Context"):
     ### Implications
     
     The "FROM Turkey" data (Turkish asylum seekers abroad) is more complete and reliable for recent years, 
-    while "TO Turkey" data significantly underrepresents the true scale of Turkey's refugee population after 2018. 
-    Comparisons after 2018 should be interpreted with caution.
+    while "TO Turkey" data leaves out most Syrians in every year, so it significantly underrepresents the true 
+    scale of Turkey's refugee population. Comparisons across 2018 should be interpreted with caution.
     """)
 
 @st.cache_data

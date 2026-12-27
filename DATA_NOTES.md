@@ -121,8 +121,15 @@ from Turkey (65,597) is therefore about 3% too low. Japan has a similar gap in
 2020 and 2021.
 
 ### L2. Turkey's reporting changed after 2018
-Figures up to 2018 come from UNHCR's own procedure, and figures from 2019 from
-the Turkish government's. The fall after 2018 may partly reflect this change.
+UNHCR announced that it would stop registering non-Syrian asylum seekers in Turkey on
+10 September 2018, and the Turkish government took over
+([ECRE](https://ecre.org/turkey-unhcr-ends-registration-of-non-syrian-asylum-seekers/),
+read on 2026-12-27). The files show the same break: figures up to 2018 come from
+UNHCR's own procedure, and figures from 2019 from the government's.
+
+The later figures are less detailed. They name three or four origins a year, and put
+the rest under "Various / unknown". In 2014-2018 there were 43 to 53 origins a year.
+The fall after 2018 may partly reflect this change.
 
 ### L3. Most Syrians in Turkey are not in this data
 They are under Temporary Protection and do not go through the asylum procedure.
@@ -231,3 +238,8 @@ lost. The code always skipped the line below the header, but the files downloade
 2026-12-23 have no tag row there. This left out 81 applications to Turkey (Afghanistan,
 2000), 34 from Turkey (Albania, 2000), and 102 and 40 decisions for the same countries
 and year. No rounded figure or rate quoted in the text changed.
+
+**C5. Explanation corrected on 2026-12-27:** the text said the data after 2018 was
+incomplete because Turkey moved refugees to Temporary Protection. That status dates from
+2014, and Syrians were already mostly missing before 2018 (see L3). What changed in 2018
+is who registers asylum seekers (see L2).

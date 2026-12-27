@@ -20,7 +20,8 @@ def create_applications_to_turkey_map(theme='light'):
         title='First-Time Asylum Applications to Turkey by Origin Country (2000-2018)',
         turkey_label='Turkey (Destination)',
         view=dict(fitbounds='locations'),
-        # Later years are incomplete, as Turkey moved to Temporary Protection.
+        # Later figures come from the Turkish government instead of UNHCR, and
+        # name only three or four countries a year.
         last_year=2018,
     )
 
