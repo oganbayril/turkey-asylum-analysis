@@ -8,7 +8,7 @@ from PIL import Image
 from utils.map_functions import create_applications_to_turkey_map, create_applications_from_turkey_map
 from utils.config import VISUALIZATIONS_DIR, CLEAN_DATA_DIR, CLEAN_DATASETS
 from utils import data_palette as dp
-from utils.plot_theme import static_chart_name, phone_layout, theme_patch
+from utils.plot_theme import CHART_LAYOUTS, static_chart_name, phone_layout, theme_patch
 
 st.set_page_config(
     page_title='Turkey Migration Analysis',
@@ -92,18 +92,18 @@ export default function(component) {
 _theme_watch = st.components.v2.component('theme_watch', js=_THEME_WATCH_JS)
 
 # - Big numbers in the heading font (Fraunces), as on oganbayril.com.
-# - Maps come in a desktop (map_wide_*) and a phone (map_phone_*) layout,
-#   chosen by screen width.
-# - Static charts come in both palettes (chart_<theme>_*); the page theme
-#   chooses (before the watcher has run, the server's guess does).
+# - Maps (map_<layout>_*) and static charts (chart_<theme>_<layout>_*) come in
+#   a desktop (wide) and a phone layout, chosen by screen width.
+# - Static charts also come in both palettes; the page theme chooses (before
+#   the watcher has run, the server's guess does).
 # - The sidebar's About box takes its colours from the sidebar itself:
 #   Streamlit recolours info boxes a few hundred ms after the rest of the page.
 other = 'dark' if theme == 'light' else 'light'
 st.markdown(
     f"""<style>
     [data-testid='stMetricValue'] {{ font-family: Fraunces, serif; }}
-    @media (max-width: 480px) {{ [class*='st-key-map_wide_'] {{ display: none; }} }}
-    @media (min-width: 481px) {{ [class*='st-key-map_phone_'] {{ display: none; }} }}
+    @media (max-width: 480px) {{ [class*='st-key-map_wide_'], [class*='st-key-chart_'][class*='_wide_'] {{ display: none; }} }}
+    @media (min-width: 481px) {{ [class*='st-key-map_phone_'], [class*='st-key-chart_'][class*='_phone_'] {{ display: none; }} }}
     html[data-chart-theme='dark'] [class*='st-key-chart_light_'],
     html[data-chart-theme='light'] [class*='st-key-chart_dark_'],
     html:not([data-chart-theme]) [class*='st-key-chart_{other}_'] {{ display: none; }}
@@ -142,20 +142,25 @@ MAX_IMAGE_WIDTH = 1460
 
 
 @st.cache_data(show_spinner=False)
-def web_chart(stem, t):
+def web_chart(stem, t, layout):
     """A static chart at the widest size Streamlit serves."""
-    with Image.open(VISUALIZATIONS_DIR / static_chart_name(stem, t)) as im:
+    with Image.open(VISUALIZATIONS_DIR / static_chart_name(stem, t, layout)) as im:
         im = im.convert('RGB')
         im.thumbnail((MAX_IMAGE_WIDTH, im.height), Image.LANCZOS)
+    # 256 colours look the same on these flat charts and take 60% less to download.
+    im = im.quantize(256, dither=Image.Dither.NONE)
     buffer = io.BytesIO()
     im.save(buffer, format='PNG')
     return buffer.getvalue()
 
 
 def show_static_chart(stem):
-    for t in THEMES:
-        with st.container(key=f'chart_{t}_img_{stem}'):
-            st.image(web_chart(stem, t), width='stretch')
+    """One static chart, in both palettes and both layouts. CSS shows one of the four."""
+    with st.container(gap=None):  # no empty space for the three hidden ones
+        for t in THEMES:
+            for layout in CHART_LAYOUTS:
+                with st.container(key=f'chart_{t}_{layout}_{stem}'):
+                    st.image(web_chart(stem, t, layout), width='stretch')
 
 
 st.title('Turkey Migration Analysis Dashboard')
@@ -173,8 +178,8 @@ st.sidebar.info(
     - Refugees seeking asylum **IN** Turkey (mainly from Afghanistan, Iraq, Iran)
     - Turkish citizens seeking asylum **abroad** (post-2016 surge)
     
-    **Note:** Post-2018 data for applications TO Turkey is incomplete due to Turkey's 
-    shift to "Temporary Protection" status for many refugees.
+    **Note:** Data for applications TO Turkey is less detailed after 2018. The Turkish 
+    government took over registration from UNHCR that September.
     """
 )
 
@@ -212,8 +217,9 @@ with st.expander("Data Limitations & Important Context"):
     **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~2.3 million Syrian 
     refugees (end of 2025) are under "Temporary Protection" status and not reflected in these numbers.
     
-    **Missing recent data:** Some countries (Syria, Somalia) have incomplete data post-2018, likely due to 
-    reporting changes or Turkey's shift to Temporary Protection policies.
+    **Change after 2018:** Until September 2018, UNHCR registered non-Syrian asylum seekers in Turkey. Later 
+    figures come from the Turkish government and name only three or four countries of origin a year. Others, 
+    such as Somalia, no longer appear separately. Part of the fall after 2018 may come from this change.
     
     **Recognition vs. immigration:** Recognition rates reflect formal asylum/refugee decisions only, not other 
     immigration pathways (work visas, student visas, family reunification, etc.).
@@ -221,8 +227,8 @@ with st.expander("Data Limitations & Important Context"):
     ### Implications
     
     The "FROM Turkey" data (Turkish asylum seekers abroad) is more complete and reliable for recent years, 
-    while "TO Turkey" data significantly underrepresents the true scale of Turkey's refugee population after 2018. 
-    Comparisons after 2018 should be interpreted with caution.
+    while "TO Turkey" data leaves out most Syrians in every year, so it significantly underrepresents the true 
+    scale of Turkey's refugee population. Comparisons across 2018 should be interpreted with caution.
     """)
 
 @st.cache_data

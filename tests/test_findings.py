@@ -109,3 +109,15 @@ def test_years_when_more_left_than_arrived(clean, dashboard, analysis):
     assert f'have exceeded those to Turkey every year since {latest[0]}' in dashboard
     assert f'This also happened in {earlier}; from {gap[0]} to {gap[-1]}, Turkey received more' in dashboard
     assert f'every year since {latest[0]} (as they also did in {earlier})' in analysis
+
+
+def test_reporting_change_after_2018(clean, dashboard, readme, analysis):
+    apps = clean['apps_to_turkey']
+    before, after = apps[apps['Year'] <= 2018], apps[apps['Year'] > 2018]
+    assert set(before['Procedure Name']) == {'UNHCR'}
+    assert set(after['Procedure Name']) == {'Government'}
+    named = after[after['Country of Origin Name'] != 'Various / unknown']
+    assert set(named.groupby('Year')['Country of Origin Name'].nunique()) == {3, 4}
+    assert 'Somalia' not in set(named['Country of Origin Name'])
+    for text in (dashboard, readme, analysis):
+        assert 'name only three or four countries of origin a year' in text

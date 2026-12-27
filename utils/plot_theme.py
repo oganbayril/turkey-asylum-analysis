@@ -4,12 +4,14 @@ Colours come only from data_palette.py. Fonts: Inter for text, Fraunces for
 titles; the browser gets them from the app's self-hosted @font-face rules
 (.streamlit/config.toml), matplotlib from the TTFs in utils/fonts.
 """
+import textwrap
 from pathlib import Path
 
 import numpy as np
 import plotly.graph_objects as go
 
 from . import data_palette as dp
+from .config import VISUALIZATIONS_DIR
 
 TEXT_FONT = "Inter, sans-serif"
 TITLE_FONT = "Fraunces, serif"
@@ -204,9 +206,71 @@ def phone_layout(fig):
 FONT_DIR = Path(__file__).parent / "fonts"
 
 
-def static_chart_name(stem, theme="light"):
-    """File name of a static chart: light keeps the original name, dark adds _dark."""
-    return f"{stem}.png" if theme == "light" else f"{stem}_dark.png"
+# 'wide' puts the panels side by side, 'phone' stacks them in one column.
+CHART_LAYOUTS = ("wide", "phone")
+
+# A phone shows the charts about 325px wide. At this figure width (in inches),
+# 10pt text comes out at about 11px there.
+PHONE_CHART_WIDTH = 4.2
+PHONE_PANEL_HEIGHT = 3.7
+
+
+def static_chart_name(stem, theme="light", layout="wide"):
+    """File name of a static chart: light and wide keep the original name, others add _phone, _dark."""
+    return stem + ("_phone" if layout == "phone" else "") + ("_dark" if theme == "dark" else "") + ".png"
+
+
+def chart_panels(rows, cols, layout="wide", **kwargs):
+    """Figure and axes for a chart of several panels, indexed the same way in both layouts."""
+    import matplotlib.pyplot as plt
+
+    if layout == "wide":
+        return plt.subplots(rows, cols, figsize=(20, 8), **kwargs)
+    # A subfigure per panel gives each its own margins, so one panel's long
+    # country names do not shrink the others. They cannot share an axis.
+    panels = rows * cols
+    fig = plt.figure(figsize=(PHONE_CHART_WIDTH, PHONE_PANEL_HEIGHT * panels), layout="constrained")
+    axes = np.array([part.subplots() for part in fig.subfigures(panels, 1)])
+    return fig, axes.reshape(rows, cols).squeeze()
+
+
+def save_chart(fig, stem, theme="light", layout="wide"):
+    """Save a finished chart for the dashboard. Notebooks show only the wide layout."""
+    import matplotlib.pyplot as plt
+
+    path = VISUALIZATIONS_DIR / static_chart_name(stem, theme, layout)
+    if layout == "wide":
+        fig.tight_layout()
+        fig.savefig(path, dpi=120, bbox_inches="tight")
+        plt.show()
+    else:
+        _fit_for_phone(fig)
+        fig.savefig(path, dpi=240)
+        plt.close(fig)
+
+
+def _fit_for_phone(fig):
+    """Fit titles, legends, counts (50000 to 50k) and lines to a narrow column. The data is untouched."""
+    from matplotlib.ticker import EngFormatter
+
+    for ax in fig.axes:
+        # Titles and legends go above the plot, where they have the full width.
+        ax.figure.suptitle(textwrap.fill(ax.get_title(), 48), x=0.02, ha="left", fontsize=11.5,
+                           color=ax.title.get_color())
+        ax.set_title("")
+        for axis in (ax.xaxis, ax.yaxis):
+            label = axis.get_label_text()
+            if label.startswith("Number of"):
+                axis.set_major_formatter(EngFormatter(sep=""))
+                axis.set_label_text(textwrap.fill(label, 30))
+        for line in ax.lines:
+            line.set(linewidth=1.5, markersize=3)
+        if ax.get_legend():
+            longest = sorted(len(text.get_text()) for text in ax.get_legend().get_texts())[-2:]
+            ax.legend(loc="lower left", bbox_to_anchor=(0, 1), ncols=2 if sum(longest) <= 40 else 1, fontsize=9,
+                      handlelength=1.4, columnspacing=1.2, borderaxespad=0.2)
+    fig.get_layout_engine().set(h_pad=0.1)
+    fig.suptitle(textwrap.fill(fig.get_suptitle(), 32), fontsize=14, fontweight="bold", fontfamily="Fraunces")
 
 
 def mpl_rc(theme="light"):
