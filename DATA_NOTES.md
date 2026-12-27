@@ -16,13 +16,14 @@ CC BY-IGO.
 
 | Measure | Raw file in `data/raw/` | Rows | Rows after cleaning | Years |
 |---|---|---|---|---|
-| Applications to Turkey | `asylum_applications_residing_tur.csv` | 942 | 716 | 2000-2025 |
-| Applications from Turkey | `asylum_applications_originating_tur.csv` | 1,874 | 1,321 | 2000-2025 |
-| Decisions by Turkey | `asylum_decisions_residing_tur.csv` | 900 | 900 | 2000-2023 |
-| Decisions by other countries | `asylum_decisions_originating_tur.csv` | 1,765 | 1,702 | 2000-2025 |
+| Applications to Turkey | `asylum_applications_residing_tur.csv` | 943 | 717 | 2000-2025 |
+| Applications from Turkey | `asylum_applications_originating_tur.csv` | 1,875 | 1,322 | 2000-2025 |
+| Decisions by Turkey | `asylum_decisions_residing_tur.csv` | 901 | 901 | 2000-2023 |
+| Decisions by other countries | `asylum_decisions_originating_tur.csv` | 1,766 | 1,703 | 2000-2025 |
 
-Downloaded on 2026-12-23. HDX had last updated them on 2026-11-24. The second
-line of each file holds HXL tags, not data, and is skipped.
+Downloaded on 2026-12-23. HDX had last updated them on 2026-11-24. Some downloads
+have a row of HXL tags, not data, below the header. These files do not, but older
+ones did, so `utils/raw_data.py` skips that row only when it is there.
 
 ## 2. Coverage
 
@@ -44,7 +45,7 @@ they are left out:
 | Application type | To Turkey | From Turkey | Kept? |
 |---|---|---|---|
 | New | 825,497 | 516,546 | Yes |
-| Various | 26,179 | 199,249 | Yes |
+| Various | 26,260 | 199,283 | Yes |
 | New and repeat | - | 7,675 | Yes |
 | New and appeal | - | 2,309 | Yes |
 | First and appeal | - | 185 | Yes |
@@ -52,7 +53,7 @@ they are left out:
 | Repeat | 1,728 | 30,054 | No |
 | Judiciary | - | 15,839 | No |
 | Repeat/reopened | - | 7,795 | No |
-| **Kept / all** | **851,676 / 864,668** | **725,964 / 934,946** | |
+| **Kept / all** | **851,757 / 864,749** | **725,998 / 934,980** | |
 
 The three mixed types are kept because they contain first applications. They
 are 1.4% of the kept applications from Turkey. "Various" is explained in L6.
@@ -87,7 +88,7 @@ A low rate for Turkey therefore does not mean that most people were rejected
 
 ### D4. Complementary protection is not "recognized"
 Some countries give a weaker status than refugee status. Other countries gave it
-in 19,153 decisions on people from Turkey, next to 169,241 recognized refugees.
+in 19,153 decisions on people from Turkey, next to 169,251 recognized refugees.
 Turkey reports none. These decisions are in the base but not in the numerator.
 
 ### D5. Exact duplicate rows are dropped
@@ -97,7 +98,7 @@ real separate records. The effect is below 0.03%.
 
 ### D6. The map of applications to Turkey stops at 2018
 Later years are incomplete (see L2 and L3). The totals and charts still use all
-years, so the map covers 666,938 of the 851,676 applications.
+years, so the map covers 667,019 of the 851,757 applications.
 
 222 of the applications up to 2018 cannot be drawn, because they have no
 country: 209 stateless and 13 of unknown origin. A note on the map says so.
@@ -137,7 +138,7 @@ population file on the same HDX page (`end_year_population_totals_residing_tur.c
 | Syrian refugees in Turkey (millions) | 3.62 | 3.64 | 3.74 | 3.21 | 2.90 | 2.35 |
 
 ### L4. Most of Turkey's decisions are "otherwise closed"
-402,292 of 679,309 decisions (59.2%). The share was highest in 2018 (93.5%),
+402,341 of 679,411 decisions (59.2%). The share was highest in 2018 (93.5%),
 2019 (80.2%), 2017 (74.6%) and 2023 (73.2%). The files do not give reasons.
 
 ### L5. Some countries count cases, not people
@@ -151,7 +152,7 @@ own figures are people.
 | United States | 6,789 | 4,268 |
 | Australia | 615 | 988 |
 | Finland | 463 | 576 |
-| All countries | 18,945 of 725,964 | 41,682 of 892,746 |
+| All countries | 18,979 of 725,998 | 41,722 of 892,786 |
 
 The UK and US are therefore somewhat undercounted compared with Germany or
 France. For applications this affects 2000-2020, and mostly 2000-2002.
@@ -206,9 +207,10 @@ this is not a sign of missing months. Countries outside Eurostat, such as the UK
 and Canada, cannot be checked this way, but their 2025 figures are about twice
 the half-year figures in the older download.
 
-**C2. Automatic checks** (`uv run pytest`, also on GitHub): the clean files match
-the raw files, the definitions in D1 and D2 are applied, the maps show the data,
-and the main figures quoted in the app, README and notebook 02 match the data.
+**C2. Automatic checks** (`uv run pytest`, also on GitHub): every row of the raw files
+is loaded, the clean files match the raw files, the definitions in D1 and D2 are applied,
+the maps show the data, and the main figures quoted in the app, README and notebook 02
+match the data.
 
 **C3. Errors found and corrected on 2026-12-23:**
 - **Appeals and repeat applications were counted as new.** This gave 150,996
@@ -223,3 +225,9 @@ and the main figures quoted in the app, README and notebook 02 match the data.
 - **Greece was named as a top 3 destination.** The top three are Germany
   (255,269), France (124,332) and the United States (41,394).
 - **The Syrian refugee figure was out of date.** The text said ~3.6 million.
+
+**C4. Error found and corrected on 2026-12-27:** the first data row of each file was
+lost. The code always skipped the line below the header, but the files downloaded on
+2026-12-23 have no tag row there. This left out 81 applications to Turkey (Afghanistan,
+2000), 34 from Turkey (Albania, 2000), and 102 and 40 decisions for the same countries
+and year. No rounded figure or rate quoted in the text changed.
