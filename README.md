@@ -109,6 +109,11 @@ pip install -r requirements.txt
 
 3. **Run Jupyter notebooks**
 ```bash
+# Using uv
+uv run --with notebook jupyter notebook
+
+# Or using pip
+pip install notebook
 jupyter notebook
 ```
 
@@ -116,6 +121,10 @@ Navigate to `/notebooks` and run them in order (01 → 02 → 03)
 
 4. **Run the dashboard locally**
 ```bash
+# Using uv
+uv run streamlit run dashboard.py
+
+# Or using pip
 streamlit run dashboard.py
 ```
 
@@ -153,7 +162,9 @@ Definitions, decisions and known data issues: [DATA_NOTES.md](DATA_NOTES.md).
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The code is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+The data is not covered by that license. It comes from UNHCR, and the Humanitarian Data Exchange publishes it under [CC BY-IGO](https://creativecommons.org/licenses/by/3.0/igo/), which asks you to credit UNHCR. The files in `data/clean/` are filtered versions of the original files.
 
 ## 🙏 Acknowledgments
 
