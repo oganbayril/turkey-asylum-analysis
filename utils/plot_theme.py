@@ -220,12 +220,15 @@ def static_chart_name(stem, theme="light", layout="wide"):
     return stem + ("_phone" if layout == "phone" else "") + ("_dark" if theme == "dark" else "") + ".png"
 
 
-def chart_panels(rows, cols, layout="wide", **kwargs):
-    """Figure and axes for a chart of several panels, indexed the same way in both layouts."""
+def chart_panels(rows, cols, layout="wide", figsize=(20, 8), **kwargs):
+    """Figure and axes for a chart of several panels, indexed the same way in both layouts.
+
+    `figsize` is for the wide layout. A smaller figure gives larger text on the page.
+    """
     import matplotlib.pyplot as plt
 
     if layout == "wide":
-        return plt.subplots(rows, cols, figsize=(20, 8), **kwargs)
+        return plt.subplots(rows, cols, figsize=figsize, **kwargs)
     # A subfigure per panel gives each its own margins, so one panel's long
     # country names do not shrink the others. They cannot share an axis.
     panels = rows * cols

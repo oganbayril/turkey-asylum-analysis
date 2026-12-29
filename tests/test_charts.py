@@ -6,7 +6,7 @@ from utils import data_palette as dp
 from utils.config import VISUALIZATIONS_DIR
 from utils.plot_theme import CHART_LAYOUTS, static_chart_name
 
-CHARTS = ('to_turkey_analysis', 'from_turkey_analysis', 'comparison_analysis')
+CHARTS = ('to_turkey_analysis', 'from_turkey_analysis', 'comparison_analysis', 'refugee_population')
 
 
 def test_file_names_do_not_clash():

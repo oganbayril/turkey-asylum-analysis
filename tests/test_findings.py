@@ -8,8 +8,8 @@ from itertools import groupby
 
 import pytest
 
-from utils.config import PROJECT_ROOT
-from utils.metrics import recognition_rate
+from utils.config import FIRST_COMPARABLE_YEAR_ABROAD, LAST_FULL_YEAR, PROJECT_ROOT
+from utils.metrics import accepted, recognition_rate
 
 COUNT = 'Number of Applications'
 SHORT_NAMES = {
@@ -109,6 +109,53 @@ def test_years_when_more_left_than_arrived(clean, dashboard, analysis):
     assert f'have exceeded those to Turkey every year since {latest[0]}' in dashboard
     assert f'This also happened in {earlier}; from {gap[0]} to {gap[-1]}, Turkey received more' in dashboard
     assert f'every year since {latest[0]} (as they also did in {earlier})' in analysis
+
+
+def test_years_when_more_were_accepted_abroad(clean, analysis):
+    by_turkey, abroad = (accepted(clean[key]).groupby(clean[key]['Year']).sum() for key in ('decisions_turkey', 'decisions_others'))
+    last = by_turkey.index.max()
+    years = [year for year in by_turkey.index if abroad[year] > by_turkey[year]]
+    assert years == [*range(2000, 2007), *range(2018, last + 1)]
+    assert f'2000-2006 (early period) and 2018-{last} (recent period)' in analysis
+    assert f'no decision data after {last}' in analysis
+
+
+def test_refugee_population(clean, dashboard, readme, analysis):
+    there, abroad = clean['refugees_in_turkey'], clean['refugees_from_turkey']
+    in_turkey, from_turkey = (data.groupby('Year')['Refugees'].sum() for data in (there, abroad))
+    now = in_turkey.index.max()
+    assert now == from_turkey.index.max() == LAST_FULL_YEAR
+    syrians = there[(there['Year'] == now) & (there['Country of Origin Name'] == 'Syrian Arab Republic')]['Refugees'].sum()
+    total, peak_total = f'~{in_turkey[now] / 1e6:.1f} million', f'~{in_turkey.max() / 1e6:.1f} million'
+
+    assert f'peaked at {peak_total} in {in_turkey.idxmax()} and fell to {total} by the end of {now}' in dashboard
+    assert f'About {syrians / in_turkey[now] * 100:.0f}% are Syrians' in dashboard
+    assert f'{total} refugees lived in Turkey at the end of {now}' in dashboard
+    assert f'{total} refugees lived in Turkey at the end of {now}' in readme
+    assert f'At the end of {now}, {total} refugees lived in Turkey' in analysis
+    for text in (dashboard, readme, analysis):
+        assert f'~{syrians / 1e6:.1f} million' in text
+
+    comparable = from_turkey[from_turkey.index >= FIRST_COMPARABLE_YEAR_ABROAD]
+    low = comparable.idxmin()
+    assert f'from ~{comparable[low] / 1000:.0f}k in {low} to ~{from_turkey[now] / 1000:.0f}k in {now}' in dashboard
+    assert f'~{from_turkey[now] / 1000:.0f}k refugees from Turkey lived abroad at the end of {now}' in dashboard
+    assert f'~{from_turkey[now] / 1000:.0f},000 refugees from Turkey lived abroad at the end of {now}' in readme
+    assert f'~{from_turkey[now] / 1000:.0f},000 refugees from Turkey lived abroad at the end of {now}, up from ~{comparable[low] / 1000:.0f},000 in {low}' in analysis
+    hosts = abroad[abroad['Year'] == now].groupby('Country of Asylum Name')['Refugees'].sum()
+    assert f'with the most in {hosts.idxmax()} (~{hosts.max() / 1000:.0f}k)' in dashboard
+
+
+def test_number_accepted(clean, readme):
+    by_turkey, abroad = (accepted(clean[key]).sum() for key in ('decisions_turkey', 'decisions_others'))
+    assert f"Turkey accepted ~{round(by_turkey, -3):,} people in 2000-{clean['decisions_turkey']['Year'].max()}" in readme
+    assert f'~{round(abroad, -3):,} people from Turkey were accepted abroad in 2000-{LAST_FULL_YEAR}' in readme
+
+
+def test_decisions_by_turkey_end_in_2023(clean, dashboard, readme):
+    last = clean['decisions_turkey']['Year'].max()
+    assert f'decisions by Turkey end in {last}' in dashboard
+    assert f'none by Turkey after {last}' in readme
 
 
 def test_reporting_change_after_2018(clean, dashboard, readme, analysis):

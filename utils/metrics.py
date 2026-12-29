@@ -2,15 +2,25 @@
 
 # UNHCR application types that include a person's first application. Appeals,
 # court reviews and repeat applications are left out, as they count the same
-# person again. 'Various' is not broken down by UNHCR; it is nearly all of the
-# data before 2006, so it is kept.
-# Matched by name, not code: pandas reads the code 'NA' (New and appeal) as missing.
+# person again. 'Various' is nearly all of the data before 2006, so it is kept.
 FIRST_TIME_TYPES = ('New', 'New and repeat', 'New and appeal', 'First and appeal', 'Various')
+
+# Those types are not enough: UNHCR also files some appeals and repeat applications
+# under them, mostly under 'Various'. The stage of the procedure shows which:
+# administrative review, judicial review, repeat or reopened application.
+LATER_STAGES = ('AR', 'JR', 'RA')
 
 
 def first_time_applications(applications):
     """Only the rows that count first-time applications."""
-    return applications[applications['Application Type'].isin(FIRST_TIME_TYPES)]
+    return applications[applications['Application Type'].isin(FIRST_TIME_TYPES)
+                        & ~applications['Stage of Procedure'].isin(LATER_STAGES)]
+
+
+def accepted(decisions):
+    """People given protection, for each row: recognized refugees plus those given a
+    weaker status (complementary protection)."""
+    return decisions['Recognized'] + decisions['Complementary Protection']
 
 
 def recognition_rate(decisions, by):

@@ -5,34 +5,47 @@ open. Raw material for the README.
 
 Definitions are applied in code in `utils/metrics.py`, and the cleaning is in
 `notebooks/01_data_exploration_and_cleaning.ipynb`. Numbers marked *(live
-check)* come from other sources, read once on 2026-12-23, and will drift as those
+check)* come from other sources, read on 2026-12-23 or 2026-12-29, and will drift as those
 are updated.
 
 ## 1. Datasets
 
-All four files come from UNHCR through the Humanitarian Data Exchange,
+These six files come from UNHCR through the Humanitarian Data Exchange,
 [HDX](https://data.humdata.org/dataset/unhcr-population-data-for-tur), licence
 CC BY-IGO.
 
 | Measure | Raw file in `data/raw/` | Rows | Rows after cleaning | Years |
 |---|---|---|---|---|
-| Applications to Turkey | `asylum_applications_residing_tur.csv` | 943 | 717 | 2000-2025 |
-| Applications from Turkey | `asylum_applications_originating_tur.csv` | 1,875 | 1,322 | 2000-2025 |
+| Applications to Turkey | `asylum_applications_residing_tur.csv` | 943 | 684 | 2000-2025 |
+| Applications from Turkey | `asylum_applications_originating_tur.csv` | 1,875 | 1,247 | 2000-2025 |
 | Decisions by Turkey | `asylum_decisions_residing_tur.csv` | 901 | 901 | 2000-2023 |
 | Decisions by other countries | `asylum_decisions_originating_tur.csv` | 1,766 | 1,703 | 2000-2025 |
+| Refugees in Turkey | `end_year_population_totals_residing_tur.csv` | 999 | 822 | 2000-2025 |
+| Refugees from Turkey | `end_year_population_totals_originating_tur.csv` | 1,793 | 1,552 | 2000-2025 |
 
-Downloaded on 2026-12-23. HDX had last updated them on 2026-11-24. Some downloads
+Downloaded on 2026-12-23 (the refugee files on 2026-12-29). HDX had last updated them on 2026-11-24. Some downloads
 have a row of HXL tags, not data, below the header. These files do not, but older
 ones did, so `utils/raw_data.py` skips that row only when it is there.
 
+**Stage of the procedure.** The HDX application files leave out one column that UNHCR
+publishes: the stage (first instance, appeal, repeat application). It is needed for D1,
+so it comes from UNHCR's own export of the same rows, downloaded on 2026-12-29:
+
+- `asylum_application_stages_residing_tur.csv`:
+  `https://api.unhcr.org/population/v1/asylum-applications/?limit=10000&yearFrom=2000&yearTo=2026&coa=TUR&coo_all=true&cf_type=ISO&download=true`
+- `asylum_application_stages_originating_tur.csv`: the same with `coo=TUR&coa_all=true`
+
+`load_applications` in `utils/raw_data.py` matches the two files row by row and stops if
+any full year differs. **Update both files on the same day.**
+
 ## 2. Coverage
 
-- **Applications:** every year from 2000 to 2025. The raw files also hold part of
-  2026, which is left out (see D7).
+- **Applications and refugees:** every year from 2000 to 2025. The raw files also hold
+  part of 2026, which is left out (see D7), and the refugee files start before 2000.
 - **Decisions by Turkey:** nothing for 2024 and 2025.
 - **Small numbers:** the smallest count in every file is 5, so very small groups
   are missing or rounded.
-- **Countries:** Turkey received applications from 72 origins, including
+- **Countries:** Turkey received applications from 71 origins, including
   "Stateless" and "Various / unknown". People from Turkey applied in 112
   countries.
 
@@ -40,23 +53,33 @@ ones did, so `utils/raw_data.py` skips that row only when it is there.
 
 ### D1. Applications = first-time applications
 Appeals, court reviews and repeat applications count the same person again, so
-they are left out:
+they are left out. A row is kept only if its type **and** its stage allow it:
 
-| Application type | To Turkey | From Turkey | Kept? |
-|---|---|---|---|
-| New | 825,497 | 516,546 | Yes |
-| Various | 26,260 | 199,283 | Yes |
-| New and repeat | - | 7,675 | Yes |
-| New and appeal | - | 2,309 | Yes |
-| First and appeal | - | 185 | Yes |
-| Appeal | 11,264 | 155,294 | No |
-| Repeat | 1,728 | 30,054 | No |
-| Judiciary | - | 15,839 | No |
-| Repeat/reopened | - | 7,795 | No |
-| **Kept / all** | **851,757 / 864,749** | **725,998 / 934,980** | |
+| Application type | To Turkey: all | kept | From Turkey: all | kept |
+|---|---|---|---|---|
+| New | 825,497 | 823,723 | 516,712 | 513,477 |
+| Various | 26,265 | 26,255 | 199,289 | 146,789 |
+| New and repeat | - | - | 7,675 | 3,688 |
+| New and appeal | - | - | 2,309 | 2,309 |
+| First and appeal | - | - | 185 | 185 |
+| Appeal | 11,264 | 0 | 155,294 | 0 |
+| Repeat | 1,728 | 0 | 30,054 | 0 |
+| Judiciary | - | - | 15,839 | 0 |
+| Repeat/reopened | - | - | 7,795 | 0 |
+| **Total** | **864,754** | **849,978** | **935,152** | **666,448** |
 
-The three mixed types are kept because they contain first applications. They
-are 1.4% of the kept applications from Turkey. "Various" is explained in L6.
+**Why the stage is needed.** UNHCR files some appeals and repeat applications under
+"Various" and "New". For example, Germany in 2000 has two "Various" rows: 8,968 new
+applications and 5,387 repeat applications. Three stages are left out: `AR`
+(administrative review), `RA` (repeat or reopened) and `JR` (judicial review).
+`AR` and `RA` are explained in the documentation of the R package
+[refugees](https://rdrr.io/cran/refugees/man/asylum_decisions.html). No official
+description of `JR` was found, but it is the stage of nearly all rows of the type "Judiciary".
+Leaving these out brings the figures in line with Eurostat (see C1).
+
+**What still mixes both.** Some countries report first applications and appeals
+together (stage `FA`): 45,147 applications, of which 31,993 to Austria and 7,614 to
+Italy. They are kept, because they contain first applications.
 
 The filter matters most in recent years. In 2025 it keeps 34,021 of 94,965
 applications from Turkey.
@@ -89,16 +112,18 @@ A low rate for Turkey therefore does not mean that most people were rejected
 ### D4. Complementary protection is not "recognized"
 Some countries give a weaker status than refugee status. Other countries gave it
 in 19,153 decisions on people from Turkey, next to 169,251 recognized refugees.
-Turkey reports none. These decisions are in the base but not in the numerator.
+Turkey reports none. For the recognition rate, these decisions are in the base but not
+in the numerator. They do count as accepted (see D8).
 
-### D5. Exact duplicate rows are dropped
-Five rows (172 applications) from Turkey and one row (5 applications) to Turkey
-repeat another row in every column. Nothing shows whether they are errors or
-real separate records. The effect is below 0.03%.
+### D5. Rows that only look like duplicates are kept
+Without the stage, six rows up to 2025 repeat another row in every column, and they were
+dropped until 2026-12-29. The stage shows that they are different records: five are
+appeals or repeat applications, which D1 leaves out anyway, and one (Russia 2014,
+5 applications) is a separate first application. No exact duplicates are left.
 
 ### D6. The map of applications to Turkey stops at 2018
 Later years are incomplete (see L2 and L3). The totals and charts still use all
-years, so the map covers 667,019 of the 851,757 applications.
+years, so the map covers 665,240 of the 849,978 applications.
 
 222 of the applications up to 2018 cannot be drawn, because they have no
 country: 209 stateless and 13 of unknown origin. A note on the map says so.
@@ -111,6 +136,31 @@ the full year.
 
 2025 is a full year (see C1). Until 2026-12-23 the project used an older download
 with only part of 2025: 15,637 applications from Turkey instead of 34,021.
+
+### D8. Accepted = recognized + complementary protection
+People given refugee status or a weaker one: 205,047 by Turkey (2000-2023) and 188,404
+from Turkey in other countries (2000-2025). A person is normally accepted only once, so
+appeals matter less here than for applications.
+
+It is shown next to applications and does not replace them:
+- It is counted in the year of the decision, often later than the application.
+- It depends on how strict and how fast each country is, not only on how many people come.
+- There is nothing from Turkey after 2023, and most of its decisions are "otherwise
+  closed" (see L4).
+
+UNHCR does not count people who enter a country, so that cannot be shown.
+
+### D9. Refugee population: the number at the end of each year
+The column "Refugees" of the population files. It includes people under Temporary
+Protection, so it is the only figure here that covers the Syrians in Turkey. It is a
+total and not a yearly flow: the same person is in it every year.
+
+Refugees from Turkey abroad are shown from 2013 only (`FIRST_COMPARABLE_YEAR_ABROAD` in
+`utils/config.py`), because of Germany:
+- UNHCR has no figure for Germany before 2002. The total jumps from 47,085 to 193,697.
+- In 2013 UNHCR changed how it counts refugees in Germany
+  ([Statistical Yearbook 2013](https://www.cis.org/sites/default/files/2018-01/UNHCR_Yearbook_2013.pdf)).
+  Refugees from Turkey there fall from 90,773 to 24,449.
 
 ## 4. Known issues (data not altered)
 
@@ -131,14 +181,11 @@ The later figures are less detailed. They name three or four origins a year, and
 the rest under "Various / unknown". In 2014-2018 there were 43 to 53 origins a year.
 The fall after 2018 may partly reflect this change.
 
-### L3. Most Syrians in Turkey are not in this data
+### L3. Most Syrians in Turkey are not among the applications and decisions
 They are under Temporary Protection and do not go through the asylum procedure.
-Only 8,946 Syrian applications appear in 26 years, 8,366 of them in 2014.
+Only 8,936 Syrian applications appear in 26 years, 8,366 of them in 2014.
 
-The app, README and notebook 02 quote ~2.3 million Syrian refugees at the end of
-2025. That number is not in this project's files. It comes from UNHCR's
-population file on the same HDX page (`end_year_population_totals_residing_tur.csv`,
-*live check*):
+The refugee population includes them:
 
 | | 2018 | 2020 | 2021 | 2023 | 2024 | 2025 |
 |---|---|---|---|---|---|---|
@@ -157,18 +204,21 @@ own figures are people.
 |---|---|---|
 | United Kingdom | 10,525 | 34,503 |
 | United States | 6,789 | 4,268 |
-| Australia | 615 | 988 |
 | Finland | 463 | 576 |
-| All countries | 18,979 of 725,998 | 41,722 of 892,786 |
+| Australia | 249 | 988 |
+| All countries | 18,608 of 666,448 | 41,722 of 892,786 |
 
 The UK and US are therefore somewhat undercounted compared with Germany or
 France. For applications this affects 2000-2020, and mostly 2000-2002.
 
-### L6. 2000-2005 is mostly one type, "Various"
-UNHCR does not split it, so it may include appeals and repeat applications. It
-is all of the applications to Turkey in those years, and nearly all of those
-from Turkey. It makes up 27% of the total from Turkey and 3% of the total to
-Turkey. Comparisons between years before and after 2006 are rough.
+### L6. 2000-2005 is less certain
+UNHCR files nearly everything in these years under one type, "Various". The stage
+separates most appeals and repeat applications (see D1), but 18,938 applications from
+Turkey are first applications and appeals together (stage `FA`). "Various" makes up 22%
+of the total from Turkey and 3% of the total to Turkey.
+
+In 2007 the numbers to and from Turkey are almost the same (7,626 and 7,632), so which
+one is higher says little.
 
 ### L7. Six decision rows do not add up
 The parts and "Total Decided" differ. The total is used as reported:
@@ -182,19 +232,33 @@ The parts and "Total Decided" differ. The total is used as reported:
 | Canada 2020 | AR | 37 | 63 |
 | Canada 2020 | FI | 647 | 668 |
 
-### L8. The code `NA` is read as missing
-UNHCR uses `NA` for "New and appeal", which pandas treats as an empty value.
-Application types are therefore matched by name, not by code. The decision files
-have no name column. There, 21 rows have the code `NA`, all for Germany. They
-count towards the rates like any other row.
+### L8. The code `NA` is not a missing value
+UNHCR uses `NA` as a code (new applications), which pandas treats as an empty value by
+default. `utils/raw_data.py` turns that off. In code that reads the clean files, use
+the same setting (`MISSING`) if the code columns matter.
 
 ### L9. Some countries have decisions but no first-time applications
-Romania, Israel and Western Sahara as origins, and Mozambique as a destination.
+Romania, Israel, Western Sahara and the United States as origins, and Mozambique as a destination.
 They do not appear on the maps.
+
+### L10. The refugee population is partly estimated
+UNHCR's footnotes say that the Turkish government does not publish the number of
+non-Syrian refugees by nationality for 2024 and 2025, so UNHCR estimated it. Syrian
+figures for 2015-2018 are government estimates.
+
+Some changes look like corrections and not like people moving, with no reason given:
+non-Syrian refugees in Turkey fall from 59,322 to 3,161 in 2019, and refugees from
+Turkey fall in 2022 in Germany (35,953 to 26,527) and Iraq (13,396 to 4,743).
 
 ## 5. Checks
 
-**C1. 2025 is complete.** First-time applications from Turkey match Eurostat's
+**C1. First-time applications match Eurostat.** For Germany the two are within 5 in every
+year from 2000 to 2025, except 2008 (1,408 and 1,320). For France they are within 5 in
+2003-2006 and 2009-2011. Before the stage was used, Germany in 2000 was 14,355 instead of 8,968
+(Eurostat 8,970), and France in 2004 was 12,189 instead of 4,741 (Eurostat 4,740). Source for
+the years to 2007: `migr_asyctz`, *live check*.
+
+**2025 is complete.** First-time applications from Turkey match Eurostat's
 full-year figures, which are rounded to 5 (`migr_asyappctza`, `citizen=TR`,
 `applicant=FRST`, *live check*):
 
@@ -215,9 +279,9 @@ and Canada, cannot be checked this way, but their 2025 figures are about twice
 the half-year figures in the older download.
 
 **C2. Automatic checks** (`uv run pytest`, also on GitHub): every row of the raw files
-is loaded, the clean files match the raw files, the definitions in D1 and D2 are applied,
-the maps show the data, and the main figures quoted in the app, README and notebook 02
-match the data.
+is loaded, the two application sources have the same rows, the clean files match the raw
+files, the definitions in D1, D2 and D8 are applied, Germany and France match Eurostat, the maps
+show the data, and the main figures quoted in the app, README and notebook 02 match the data.
 
 **C3. Errors found and corrected on 2026-12-23:**
 - **Appeals and repeat applications were counted as new.** This gave 150,996
@@ -230,7 +294,7 @@ match the data.
 - **The years when more people left than arrived were wrong.** They are
   2000-2007, 2009, and every year since 2022.
 - **Greece was named as a top 3 destination.** The top three are Germany
-  (255,269), France (124,332) and the United States (41,394).
+  (255,269), France (124,332) and the United States (41,394). C6 corrects these figures.
 - **The Syrian refugee figure was out of date.** The text said ~3.6 million.
 
 **C4. Error found and corrected on 2026-12-27:** the first data row of each file was
@@ -243,3 +307,20 @@ and year. No rounded figure or rate quoted in the text changed.
 incomplete because Turkey moved refugees to Temporary Protection. That status dates from
 2014, and Syrians were already mostly missing before 2018 (see L3). What changed in 2018
 is who registers asylum seekers (see L2).
+
+**C6. Error found and corrected on 2026-12-29: appeals and repeat applications were still
+counted.** The filter used the type only, and these notes said that UNHCR does not split
+"Various". It does, in a column that the HDX files leave out (see D1).
+
+| First-time applications | Before | Now |
+|---|---|---|
+| From Turkey, 2000-2025 | 725,998 | 666,448 |
+| From Turkey, 2000-2005 | 200,247 | 147,747 |
+| To Germany | 255,269 | 231,417 |
+| To France | 124,332 | 92,474 |
+| To Turkey, 2000-2025 | 851,757 | 849,978 |
+
+The peaks (2015 and 2023), the top three countries and the years when more people left
+than arrived stay the same. Recognition rates do not use applications, so they did not change.
+The tests had missed it because they compared the text only with the project's own
+data. They now also compare it with Eurostat.
