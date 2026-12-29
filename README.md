@@ -14,7 +14,7 @@ This project analyzes UNHCR asylum application and decision data to explore refu
 ## ✨ Key Features
 
 - **Interactive Choropleth Maps** - Year-by-year animated visualizations showing refugee movements with country-level detail
-- **Statistical Analysis** - Recognition rates, application volumes, and temporal trends across 25+ years
+- **Statistical Analysis** - Application volumes, people accepted, recognition rates, refugee population, and temporal trends across 25+ years
 - **Live Dashboard** - Streamlit-powered interactive exploration tool with filters and detailed breakdowns
 - **Comprehensive Documentation** - Fully documented Jupyter notebooks covering data cleaning, analysis, and visualization
 
@@ -27,24 +27,31 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 ## 📈 Key Findings
 
 **Definitions**
-- **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out because they count the same person again. Before 2006, UNHCR mostly reports a single "Various" type, which is kept and may include some of these. Some countries, mainly the UK and US, report some years as cases, which can cover more than one person.
+- **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out because they count the same person again. A few countries, mainly Austria, report first applications and appeals together, and those are kept. Some countries, mainly the UK and US, report some years as cases, which can cover more than one person.
+- **Accepted** is recognized refugees plus people given a weaker status (complementary protection), counted in the year of the decision.
+- **Refugees** is the number living in a country at the end of a year, including people under Temporary Protection. It is a total, not a yearly flow, so it cannot be added to applications.
 - **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise closed cases, and decisions on appeal.
 
-### Turkey as Refugee Host (2011-2018)
+### Turkey as Refugee Host
 - Applications peaked at ~133,000 in 2015, mostly from Afghanistan and Iraq
 - Few Syrians appear in this data (~9,000 applications in total), as most are under Temporary Protection
 - Afghanistan, Iraq, and Iran were top origin countries
 - Recognition rates varied widely by nationality
+- Turkey accepted ~205,000 people in 2000-2023
+- ~2.4 million refugees lived in Turkey at the end of 2025, nearly all of them Syrians
 
-### Turkey as Origin Country (2016-present)
+### Turkey as Origin Country
 - Initial surge after 2016 coup attempt
 - Dramatic increase 2021-2023 driven by economic crisis, political repression, and deteriorating rule of law
 - Applications peaked at ~125,000 in 2023
 - Germany, France, and the United States were top destination countries
+- ~188,000 people from Turkey were accepted abroad in 2000-2025
+- ~149,000 refugees from Turkey lived abroad at the end of 2025
 
 ### Data Limitations
 - **Change after 2018:** Until September 2018, UNHCR registered non-Syrian asylum seekers in Turkey. Later figures come from the Turkish government and name only three or four countries of origin a year, so the years before and after are hard to compare.
-- **Syrians:** Most Syrians in Turkey do not appear in any year. They are under "Temporary Protection", outside the asylum procedure: ~2.3 million at the end of 2025.
+- **Syrians:** Most Syrians in Turkey do not appear among applications and decisions. They are under "Temporary Protection", outside the asylum procedure. Only the refugee population includes them: ~2.3 million at the end of 2025.
+- **Decisions:** There are none by Turkey after 2023.
 
 ## 🗂️ Project Structure
 ```
@@ -59,7 +66,7 @@ turkey-asylum-analysis/
 ├── utils/
 │   ├── config.py              # Centralized paths and configuration
 │   ├── raw_data.py            # Loads the raw files
-│   ├── metrics.py             # Shared definitions (first-time applications, recognition rate)
+│   ├── metrics.py             # Shared definitions (first-time applications, accepted, recognition rate)
 │   ├── map_functions.py       # Reusable map creation functions
 │   ├── plot_theme.py          # Shared chart look, light and dark
 │   ├── data_palette.py        # Colours for charts, maps and the page
@@ -121,8 +128,9 @@ They check the definitions, the maps, and that the figures quoted in the text ma
 ## 📊 Data Source
 
 **UNHCR Population Statistics Database** (via Humanitarian Data Exchange)
-- Asylum applications and decisions data (2000-2025)
-- Covers 4 datasets: applications to/from Turkey, decisions by Turkey/other countries
+- Asylum applications, asylum decisions and refugee population data (2000-2025)
+- Covers 6 datasets: applications to/from Turkey, decisions by Turkey/other countries, refugees in/from Turkey
+- The stage of each application (first instance, appeal, repeat) comes from UNHCR's [Refugee Statistics API](https://api.unhcr.org/docs/refugee-statistics.html)
 - Available at: https://data.humdata.org/dataset/unhcr-population-data-for-tur
 
 Definitions, decisions and known data issues: [DATA_NOTES.md](DATA_NOTES.md).

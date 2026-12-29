@@ -18,7 +18,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2000,TUR,FRA,Türkiye,France,G,Government,FI,P,Persons,0,523,0,0,2486,3009
 2000,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,BL,C,Cases,0,0,1215,80,0,1295
 2000,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,C,Cases,0,180,135,995,1095,2405
-2000,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,1782,42,426,6879,9129
+2000,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,1782,42,426,6879,9129
 2000,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,367,43,4742,488,5640
 2000,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,30,23,0,333,386
 2000,TUR,HUN,Türkiye,Hungary,G,Government,FI,P,Persons,0,5,0,58,52,115
@@ -60,7 +60,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2001,TUR,FRA,Türkiye,France,G,Government,FI,P,Persons,0,371,0,0,4134,4505
 2001,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,272,0,0,0,272
 2001,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,C,Cases,0,195,275,925,6270,7665
-2001,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,1728,31,569,7395,9723
+2001,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,1728,31,569,7395,9723
 2001,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,387,92,4009,347,4835
 2001,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,48,20,106,108,282
 2001,TUR,HUN,Türkiye,Hungary,G,Government,FI,P,Persons,0,0,0,42,30,72
@@ -109,7 +109,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2002,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,248,0,0,0,248
 2002,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,1320,0,130,4070,5520
 2002,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,C,Cases,0,150,200,340,2805,3495
-2002,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,1348,45,772,7987,10152
+2002,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,1348,45,772,7987,10152
 2002,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,290,74,3968,320,4652
 2002,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,5,5,184,879,1073
 2002,TUR,HUN,Türkiye,Hungary,G,Government,FI,P,Persons,0,5,5,122,63,195
@@ -162,7 +162,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2003,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,368,0,0,0,368
 2003,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,1665,0,185,3880,5730
 2003,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,129,146,327,3547,4149
-2003,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,979,64,550,7119,8712
+2003,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,979,64,550,7119,8712
 2003,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,131,54,3636,246,4067
 2003,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,0,46,166,212
 2003,TUR,HUN,Türkiye,Hungary,G,Government,FI,P,Persons,0,10,5,86,20,121
@@ -214,7 +214,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2004,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,563,0,0,0,563
 2004,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,840,0,110,2680,3630
 2004,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,121,99,265,2295,2780
-2004,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,499,32,434,4129,5094
+2004,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,499,32,434,4129,5094
 2004,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,101,34,2767,205,3107
 2004,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,5,12,119,136
 2004,TUR,HRV,Türkiye,Croatia,G,Government,FI,P,Persons,0,0,0,11,22,33
@@ -271,7 +271,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2005,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,786,0,0,0,786
 2005,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,430,0,120,1315,1865
 2005,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,41,67,104,957,1169
-2005,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,328,17,341,2806,3492
+2005,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,328,17,341,2806,3492
 2005,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,341,30,2006,116,2493
 2005,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,0,28,94,122
 2005,TUR,HRV,Türkiye,Croatia,G,Government,FI,P,Persons,0,0,0,0,5,5
@@ -324,7 +324,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2006,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,291,5,0,0,296
 2006,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,150,0,30,435,650
 2006,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,18,37,53,434,542
-2006,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,103,5,257,1703,2068
+2006,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,103,5,257,1703,2068
 2006,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,45,18,1028,105,1196
 2006,TUR,GRC,Türkiye,Greece,G,Government,FA,P,Persons,0,0,0,15,115,130
 2006,TUR,HUN,Türkiye,Hungary,G,Government,FI,P,Persons,0,5,5,5,27,42
@@ -372,7 +372,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2007,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,465,11,0,0,476
 2007,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,105,0,20,270,395
 2007,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,28,36,65,332,461
-2007,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,73,10,224,1183,1490
+2007,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,73,10,224,1183,1490
 2007,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,29,10,620,42,701
 2007,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,0,0,84,84
 2007,TUR,HUN,Türkiye,Hungary,G,Government,FI,P,Persons,0,5,5,24,22,56
@@ -421,7 +421,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2008,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,50,0,5,100,155
 2008,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,17,12,69,152,250
 2008,TUR,GEO,Türkiye,Georgia,G,Government,FA,P,Persons,0,0,0,5,0,5
-2008,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,76,5,222,637,940
+2008,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,76,5,222,637,940
 2008,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,43,5,373,22,443
 2008,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,0,0,56,56
 2008,TUR,HRV,Türkiye,Croatia,G,Government,FI,P,Persons,0,0,0,11,0,11
@@ -468,7 +468,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2009,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,316,10,0,0,326
 2009,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,40,0,5,75,120
 2009,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,17,10,35,135,197
-2009,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,147,12,349,997,1505
+2009,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,147,12,349,997,1505
 2009,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,47,15,371,21,454
 2009,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,0,10,46,56
 2009,TUR,HRV,Türkiye,Croatia,G,Government,FI,P,Persons,0,0,0,5,0,5
@@ -517,7 +517,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2010,TUR,FRA,Türkiye,France,G,Government,RA,P,Persons,0,354,17,0,0,371
 2010,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,28,10,30,160,228
 2010,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,RA,P,Persons,0,0,0,5,0,5
-2010,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,188,13,256,1259,1716
+2010,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,188,13,256,1259,1716
 2010,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,63,12,342,33,450
 2010,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,5,18,28,51
 2010,TUR,HRV,Türkiye,Croatia,G,Government,FI,P,Persons,0,0,0,0,5,5
@@ -570,7 +570,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2011,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,32,0,5,65,102
 2011,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,28,15,26,126,195
 2011,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,RA,P,Persons,0,0,5,0,0,5
-2011,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,116,15,243,1118,1492
+2011,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,116,15,243,1118,1492
 2011,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,15,11,259,39,324
 2011,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,5,0,0,0,5
 2011,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,0,5,13,5,23
@@ -619,7 +619,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2012,TUR,FRA,Türkiye,France,G,Government,FI,P,Persons,0,78,0,0,1693,1771
 2012,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,26,0,10,50,86
 2012,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,31,5,23,93,152
-2012,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,105,16,177,683,981
+2012,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,105,16,177,683,981
 2012,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,21,13,233,21,288
 2012,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,10,20,0,0,30
 2012,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,5,5,17,25,52
@@ -669,7 +669,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2013,TUR,FRA,Türkiye,France,G,Government,FI,P,Persons,0,143,5,0,1612,1760
 2013,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,34,0,10,54,98
 2013,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,24,14,28,131,197
-2013,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,74,21,258,732,1085
+2013,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,74,21,258,732,1085
 2013,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,17,13,165,30,225
 2013,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,5,10,5,5,25
 2013,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,5,5,14,28,52
@@ -720,7 +720,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2014,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,AR,C,Cases,0,33,0,10,60,103
 2014,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,38,37,29,187,291
 2014,TUR,GEO,Türkiye,Georgia,G,Government,FI,P,Persons,0,0,0,0,5,5
-2014,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,79,33,379,507,998
+2014,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,79,33,379,507,998
 2014,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,5,11,115,39,170
 2014,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,18,0,56,28,102
 2014,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,15,5,58,54,132
@@ -777,7 +777,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2015,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,35,33,31,216,315
 2015,TUR,GEO,Türkiye,Georgia,G,Government,FI,P,Persons,0,0,0,5,26,31
 2015,TUR,DEU,Türkiye,Germany,G,Government,JR,P,Persons,0,26,10,236,166,438
-2015,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,75,27,399,237,738
+2015,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,75,27,399,237,738
 2015,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,23,5,93,28,149
 2015,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,0,0,0,5,5
 2015,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,14,0,10,5,29
@@ -836,7 +836,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2016,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,22,14,28,176,240
 2016,TUR,GEO,Türkiye,Georgia,G,Government,FI,P,Persons,0,0,0,10,15,25
 2016,TUR,DEU,Türkiye,Germany,G,Government,JR,P,Persons,0,21,11,153,88,273
-2016,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,99,45,855,643,1642
+2016,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,99,45,855,643,1642
 2016,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,5,0,128,62,195
 2016,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,0,0,5,0,5
 2016,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,10,0,28,41,79
@@ -911,7 +911,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2017,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,36,10,28,180,254
 2017,TUR,GEO,Türkiye,Georgia,G,Government,FI,P,Persons,0,0,0,5,36,41
 2017,TUR,DEU,Türkiye,Germany,G,Government,JR,P,Persons,0,47,23,698,180,948
-2017,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,3260,233,1654,6602,11749
+2017,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,3260,233,1654,6602,11749
 2017,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,31,19,430,388,868
 2017,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,0,0,0,10,10
 2017,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,53,0,209,52,314
@@ -1002,7 +1002,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2018,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,368,10,53,334,765
 2018,TUR,GEO,Türkiye,Georgia,G,Government,FI,P,Persons,0,0,0,10,26,36
 2018,TUR,DEU,Türkiye,Germany,G,Government,JR,P,Persons,0,120,35,1808,859,2822
-2018,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,3644,92,793,4090,8619
+2018,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,3644,92,793,4090,8619
 2018,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,22,14,245,217,498
 2018,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,14,0,10,5,29
 2018,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,258,0,1228,42,1528
@@ -1098,7 +1098,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2019,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,RA,P,Persons,0,0,0,5,0,5
 2019,TUR,GEO,Türkiye,Georgia,G,Government,FI,P,Persons,0,0,0,24,79,103
 2019,TUR,DEU,Türkiye,Germany,G,Government,JR,P,Persons,0,361,45,1957,1783,4146
-2019,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,4809,62,658,4251,9780
+2019,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,4809,62,658,4251,9780
 2019,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,62,10,390,184,646
 2019,TUR,GRC,Türkiye,Greece,G,Government,FI,P,Persons,0,168,0,3299,45,3512
 2019,TUR,HRV,Türkiye,Croatia,G,Government,FI,P,Persons,0,0,0,30,10,40
@@ -1194,7 +1194,7 @@ Year,Country of Origin Code,Country of Asylum Code,Country of Origin Name,Countr
 2020,TUR,GBR,Türkiye,United Kingdom of Great Britain and Northern Ireland,G,Government,FI,P,Persons,0,245,5,46,131,427
 2020,TUR,GEO,Türkiye,Georgia,G,Government,FI,P,Persons,0,0,0,10,38,48
 2020,TUR,DEU,Türkiye,Germany,G,Government,JR,P,Persons,0,550,88,1796,1830,4264
-2020,TUR,DEU,Türkiye,Germany,G,Government,,P,Persons,0,4162,27,4492,577,9258
+2020,TUR,DEU,Türkiye,Germany,G,Government,NA,P,Persons,0,4162,27,4492,577,9258
 2020,TUR,DEU,Türkiye,Germany,G,Government,RA,P,Persons,0,89,11,400,219,719
 2020,TUR,GHA,Türkiye,Ghana,G,Government,FI,P,Persons,0,42,0,5,0,47
 2020,TUR,GRC,Türkiye,Greece,G,Government,AR,P,Persons,0,5,0,5,49,59

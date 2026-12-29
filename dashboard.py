@@ -6,8 +6,9 @@ from pathlib import Path
 from PIL import Image
 
 from utils.map_functions import create_applications_to_turkey_map, create_applications_from_turkey_map
-from utils.config import VISUALIZATIONS_DIR, CLEAN_DATA_DIR, CLEAN_DATASETS
+from utils.config import VISUALIZATIONS_DIR, CLEAN_DATA_DIR, CLEAN_DATASETS, LAST_FULL_YEAR
 from utils import data_palette as dp
+from utils.metrics import accepted
 from utils.plot_theme import CHART_LAYOUTS, static_chart_name, phone_layout, theme_patch
 
 st.set_page_config(
@@ -154,13 +155,16 @@ def web_chart(stem, t, layout):
     return buffer.getvalue()
 
 
-def show_static_chart(stem):
-    """One static chart, in both palettes and both layouts. CSS shows one of the four."""
+def show_static_chart(stem, alt):
+    """One static chart, in both palettes and both layouts. CSS shows one of the four.
+
+    `alt` describes the chart for people who cannot see it.
+    """
     with st.container(gap=None):  # no empty space for the three hidden ones
         for t in THEMES:
             for layout in CHART_LAYOUTS:
                 with st.container(key=f'chart_{t}_{layout}_{stem}'):
-                    st.image(web_chart(stem, t, layout), width='stretch')
+                    st.image(web_chart(stem, t, layout), width='stretch', alt=alt)
 
 
 st.title('Turkey Migration Analysis Dashboard')
@@ -186,15 +190,17 @@ st.sidebar.info(
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Key Findings:**")
 st.sidebar.markdown("""
-**Turkey as Refugee Host (2011-2018):**
+**Turkey as Refugee Host:**
 - Applications peaked at ~133k in 2015, mostly from Afghanistan and Iraq
-- Few Syrians appear here: most are under Temporary Protection, outside this data
+- Few Syrians applied: most are under Temporary Protection, outside the asylum procedure
+- ~2.4 million refugees lived in Turkey at the end of 2025, nearly all of them Syrians
 - Recognition rates varied widely by nationality
 
-**Turkey as Origin Country (2016-present):**
+**Turkey as Origin Country:**
 - Initial surge after 2016 coup attempt
 - Dramatic increase 2021-2023 (economic crisis, political repression)
 - Applications peaked at ~125k in 2023
+- ~149k refugees from Turkey lived abroad at the end of 2025
 """)
 
 with st.sidebar:
@@ -205,17 +211,26 @@ with st.expander("Data Limitations & Important Context"):
     ### Definitions
 
     **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out, 
-    because they count the same person again. Before 2006, UNHCR mostly reports a single "Various" type, 
-    which is kept and may include some of these. Some countries, mainly the UK and US, report some years 
+    because they count the same person again. A few countries, mainly Austria, report first applications and 
+    appeals together, and those are kept. Some countries, mainly the UK and US, report some years 
     as cases, which can cover more than one person.
+
+    **Accepted** is recognized refugees plus people given a weaker status (complementary protection). They are 
+    counted in the year of the decision, which is often later than the year of the application.
+
+    **Refugees** is the number living in a country at the end of a year, including people under Temporary 
+    Protection. It is a total, not a yearly flow, so it cannot be added to applications.
 
     **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise 
     closed cases, and decisions on appeal.
 
     ### Data Completeness Issues
     
-    **Syrian refugees:** This dataset captures formal asylum applications only. Turkey's ~2.3 million Syrian 
-    refugees (end of 2025) are under "Temporary Protection" status and not reflected in these numbers.
+    **Syrian refugees:** Applications and decisions cover the formal asylum procedure only. Turkey's ~2.3 million 
+    Syrian refugees (end of 2025) are under "Temporary Protection", outside that procedure. They appear only in 
+    the number of refugees living in Turkey.
+
+    **Decisions by Turkey:** UNHCR has none after 2023, so the number accepted by Turkey stops there.
     
     **Change after 2018:** Until September 2018, UNHCR registered non-Syrian asylum seekers in Turkey. Later 
     figures come from the Turkish government and name only three or four countries of origin a year. Others, 
@@ -227,18 +242,28 @@ with st.expander("Data Limitations & Important Context"):
     ### Implications
     
     The "FROM Turkey" data (Turkish asylum seekers abroad) is more complete and reliable for recent years, 
-    while "TO Turkey" data leaves out most Syrians in every year, so it significantly underrepresents the true 
-    scale of Turkey's refugee population. Comparisons across 2018 should be interpreted with caution.
+    while "TO Turkey" applications leave out most Syrians in every year, so they significantly underrepresent the 
+    true scale of Turkey's refugee population. For that, use the number of refugees living in Turkey. 
+    Comparisons across 2018 should be interpreted with caution.
     """)
 
 @st.cache_data
 def load_data():
     apps_to = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['apps_to_turkey'])
     apps_from = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['apps_from_turkey'])
+    decisions_by = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['decisions_turkey'])
+    decisions_abroad = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['decisions_others'])
+    refugees_in = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['refugees_in_turkey'])
+    refugees_from = pd.read_csv(CLEAN_DATA_DIR / CLEAN_DATASETS['refugees_from_turkey'])
     
-    return apps_to, apps_from
+    return apps_to, apps_from, decisions_by, decisions_abroad, refugees_in, refugees_from
 
-apps_to_turkey, apps_from_turkey = load_data()
+apps_to_turkey, apps_from_turkey, decisions_by_turkey, decisions_abroad, refugees_in_turkey, refugees_from_turkey = load_data()
+
+
+def refugees_now(refugees):
+    """Refugees at the end of the last full year."""
+    return refugees.loc[refugees['Year'] == LAST_FULL_YEAR, 'Refugees'].sum()
 
 
 st.header('Quick Stats')
@@ -248,12 +273,20 @@ col1, col2 = st.columns(2)
 with col1:
     total_apps_to_turkey = apps_to_turkey['Number of Applications'].sum()
     st.metric('First-Time Applications TO Turkey', f"{total_apps_to_turkey:,}")
+    st.metric('Accepted BY Turkey', f"{accepted(decisions_by_turkey).sum():,}")
+    st.metric(f'Refugees Living IN Turkey, End of {LAST_FULL_YEAR}', f"{refugees_now(refugees_in_turkey):,}")
 
 with col2:
     total_apps_from_turkey = apps_from_turkey['Number of Applications'].sum()
     st.metric('First-Time Applications FROM Turkey', f"{total_apps_from_turkey:,}")
+    st.metric('From Turkey, Accepted ABROAD', f"{accepted(decisions_abroad).sum():,}")
+    st.metric(f'Refugees FROM Turkey Living Abroad, End of {LAST_FULL_YEAR}', f"{refugees_now(refugees_from_turkey):,}")
 
-st.caption('2000-2025. Appeals, court reviews and repeat applications are not counted.')
+st.caption("""
+Applications and people accepted are totals for 2000-2025, but decisions by Turkey end in 2023. Appeals, court reviews and 
+repeat applications are not counted. Accepted means refugee status or a weaker protection. Only the refugee numbers include 
+Syrians under Temporary Protection.
+""")
 
 
 
@@ -276,29 +309,41 @@ with tab2:
 st.header('Detailed Analysis')
 st.markdown("""
 The following charts provide deeper statistical insights into application volumes, 
-recognition rates by nationality, and temporal trends. Expand each section to explore.
+recognition rates by nationality, temporal trends, and the number of refugees. Expand each section to explore.
 """)
 
 with st.expander('Turkey as a Refugee Host Country'):
-    show_static_chart('to_turkey_analysis')
+    show_static_chart('to_turkey_analysis', 'Four charts on asylum in Turkey: applications and people accepted for the top 10 '
+                      'countries of origin, their recognition rates, applications per year, and the top 5 countries over time.')
     st.caption("""
-    **Key Insights:** Afghanistan sent the most applications overall (~389k), followed by Iraq (~301k).  
+    **Key Insights:** Afghanistan sent the most applications overall (~388k), followed by Iraq (~300k).  
     Syria has the highest recognition rate among top applicant countries (~94% of decisions), with others varying significantly.
     """)
 
 with st.expander('Turkey as an Origin Country'):
-    show_static_chart('from_turkey_analysis')
+    show_static_chart('from_turkey_analysis', 'Four charts on asylum seekers from Turkey: applications and people accepted for the '
+                      'top 10 destination countries, their recognition rates, applications per year, and the top 5 countries over time.')
     st.caption("""
-    **Key Insights:** Germany received the most Turkish asylum applications (~255k), followed by France.  
+    **Key Insights:** Germany received the most Turkish asylum applications (~231k), followed by France.  
     Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).
     """)
 
 with st.expander("Comparative Analysis: Turkey's Dual Role"):
-    show_static_chart('comparison_analysis')
+    show_static_chart('comparison_analysis', 'Two line charts for 2000 to 2025: applications to Turkey and from Turkey, and people '
+                      'accepted by Turkey and accepted abroad.')
     st.caption("""
     **Key Insight:** First-time applications from Turkey have exceeded those to Turkey every year since 2022. 
     This also happened in 2000-2007 and 2009; from 2010 to 2021, Turkey received more than its citizens filed abroad 
     (in formal applications tracked by UNHCR).
+    """)
+
+with st.expander('Refugee Population: In Turkey and From Turkey'):
+    show_static_chart('refugee_population', 'Two bar charts of refugees at the end of each year: those living in Turkey, split into '
+                      'Syrians and other nationalities, and those from Turkey living abroad since 2013.')
+    st.caption("""
+    **Key Insights:** Refugees in Turkey peaked at ~3.8 million in 2021 and fell to ~2.4 million by the end of 2025. About 98% are Syrians.  
+    Refugees from Turkey living abroad rose from ~58k in 2016 to ~149k in 2025, with the most in Germany (~49k). Earlier years 
+    are not shown, because UNHCR changed how it counts refugees in Germany in 2013.
     """)
     
 st.markdown("---")
