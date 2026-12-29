@@ -1,5 +1,5 @@
 # Portfolio theme (oganbayril.com). Colours mirror utils/data_palette.py TOKENS.
-# Streamlit 1.55: [theme] holds shared options, [theme.light] / [theme.dark] the
+# [theme] holds shared options, [theme.light] / [theme.dark] the
 # per-mode colours. Fonts are self-hosted from ./static (no third-party requests).
 
 [server]

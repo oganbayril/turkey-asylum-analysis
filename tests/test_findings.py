@@ -9,7 +9,8 @@ from itertools import groupby
 import pytest
 
 from utils.config import FIRST_COMPARABLE_YEAR_ABROAD, LAST_FULL_YEAR, PROJECT_ROOT
-from utils.metrics import accepted, recognition_rate
+from utils.map_functions import UNMAPPED_CODES
+from utils.metrics import LATER_STAGES, accepted, recognition_rate
 
 COUNT = 'Number of Applications'
 SHORT_NAMES = {
@@ -41,7 +42,9 @@ def analysis():
 
 
 def ranking(applications, side):
-    totals = applications.groupby(f'{side} Name')[COUNT].sum().sort_values(ascending=False)
+    """Applications by country. Stateless people and unknown origins are not a country."""
+    has_country = ~applications[f'{side} Code'].isin(UNMAPPED_CODES)
+    totals = applications[has_country].groupby(f'{side} Name')[COUNT].sum().sort_values(ascending=False)
     return totals.rename(index=SHORT_NAMES)
 
 
@@ -77,6 +80,13 @@ def test_top_origins(clean, dashboard, readme):
     assert f"~{round(totals['Syria'], -3):,} applications in total" in readme
 
 
+def test_origins_that_are_not_ranked(clean, dashboard, analysis):
+    apps = clean['apps_to_turkey']
+    total = apps.loc[apps['Country of Origin Code'].isin(UNMAPPED_CODES), COUNT].sum()
+    assert f'The ~{total / 1000:.0f}k applications without a named country of origin' in dashboard
+    assert f'The ~{total / 1000:.0f},000 applications without a named country of origin' in analysis
+
+
 def test_top_destinations(clean, dashboard, readme):
     totals = ranking(clean['apps_from_turkey'], 'Country of Asylum')
     a, b, c = totals.index[:3]
@@ -94,6 +104,17 @@ def test_highest_recognition_rate(clean, dashboard, apps_key, decisions_key, sid
     top10 = ranking(clean[apps_key], side).index[:10]
     rates = recognition_rate(clean[decisions_key], f'{side} Name').rename(index=SHORT_NAMES)[top10]
     assert sentence.format(country=rates.idxmax(), rate=rates.max()) in dashboard
+
+
+def test_appeals_change_the_order_of_france_and_germany(clean, dashboard, readme, analysis):
+    decisions = clean['decisions_others']
+    first = decisions[~decisions['Decision Type Code'].isin(LATER_STAGES)]
+    every_stage, without = (recognition_rate(data, 'Country of Asylum Name') for data in (decisions, first))
+    assert every_stage['France'] > every_stage['Germany'] and without['France'] < without['Germany']
+    sentence = (f"France is above Germany ({every_stage['France']:.1f}% and {every_stage['Germany']:.1f}%), but below it "
+                f"without appeals and repeat applications ({without['France']:.1f}% and {without['Germany']:.1f}%)")
+    for text in (dashboard, readme, analysis):
+        assert sentence in text
 
 
 def test_years_when_more_left_than_arrived(clean, dashboard, analysis):

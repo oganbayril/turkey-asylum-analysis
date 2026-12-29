@@ -30,7 +30,7 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 - **Applications** are first-time applications. Appeals, court reviews and repeat applications are left out because they count the same person again. A few countries, mainly Austria, report first applications and appeals together, and those are kept. Some countries, mainly the UK and US, report some years as cases, which can cover more than one person.
 - **Accepted** is recognized refugees plus people given a weaker status (complementary protection), counted in the year of the decision.
 - **Refugees** is the number living in a country at the end of a year, including people under Temporary Protection. It is a total, not a yearly flow, so it cannot be added to applications.
-- **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise closed cases, and decisions on appeal.
+- **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise closed cases, and decisions on appeal. Some countries report many more appeals than others, which can change their order: France is above Germany (14.6% and 13.4%), but below it without appeals and repeat applications (10.8% and 16.7%).
 
 ### Turkey as Refugee Host
 - Applications peaked at ~133,000 in 2015, mostly from Afghanistan and Iraq
@@ -42,7 +42,7 @@ Explore the data yourself with interactive maps, year sliders, and detailed stat
 
 ### Turkey as Origin Country
 - Initial surge after 2016 coup attempt
-- Dramatic increase 2021-2023 driven by economic crisis, political repression, and deteriorating rule of law
+- Dramatic increase 2021-2023. This data does not show causes, but the EU's asylum agency [says](https://www.euaa.europa.eu/latest-asylum-trends-annual-analysis/applications) that repression, economic problems and weakening institutions contributed
 - Applications peaked at ~125,000 in 2023
 - Germany, France, and the United States were top destination countries
 - ~188,000 people from Turkey were accepted abroad in 2000-2025
@@ -174,5 +174,5 @@ The data is not covered by that license. It comes from UNHCR, and the Humanitari
 ---
 
 **Author:** [oganbayril](https://github.com/oganbayril)  
-**Contact:** oganbayril.dev@gmail.com
+**Contact:** oganbayril.dev@gmail.com  
 **Project Repository:** [turkey-asylum-analysis](https://github.com/oganbayril/turkey-asylum-analysis)
