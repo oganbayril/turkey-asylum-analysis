@@ -15,7 +15,7 @@ This project analyzes UNHCR asylum application and decision data to explore refu
 
 - **Interactive Choropleth Maps** - Year-by-year animated visualizations showing refugee movements with country-level detail
 - **Statistical Analysis** - Application volumes, people accepted, recognition rates, refugee population, and temporal trends across 25+ years
-- **Live Dashboard** - Streamlit-powered interactive exploration tool with filters and detailed breakdowns
+- **Live Dashboard** - Streamlit-powered interactive exploration tool with year sliders and detailed breakdowns
 - **Comprehensive Documentation** - Fully documented Jupyter notebooks covering data cleaning, analysis, and visualization
 
 ## 🎯 Live Demo
