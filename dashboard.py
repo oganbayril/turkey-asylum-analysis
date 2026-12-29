@@ -201,7 +201,7 @@ st.sidebar.markdown("""
 
 **Turkey as Origin Country:**
 - Initial surge after 2016 coup attempt
-- Dramatic increase 2021-2023 (economic crisis, political repression)
+- Dramatic increase 2021-2023. The EU's asylum agency [links it](https://www.euaa.europa.eu/latest-asylum-trends-annual-analysis/applications) to repression and economic problems
 - Applications peaked at ~125k in 2023
 - ~149k refugees from Turkey lived abroad at the end of 2025
 """)
@@ -225,7 +225,8 @@ with st.expander("Data Limitations & Important Context"):
     Protection. It is a total, not a yearly flow, so it cannot be added to applications.
 
     **Recognition rate** is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise 
-    closed cases, and decisions on appeal.
+    closed cases, and decisions on appeal. Some countries report many more appeals than others, so small 
+    differences between countries mean little.
 
     ### Data Completeness Issues
     
@@ -320,7 +321,9 @@ with st.expander('Turkey as a Refugee Host Country'):
                       'countries of origin, their recognition rates, applications per year, and the top 5 countries over time.')
     st.caption("""
     **Key Insights:** Afghanistan sent the most applications overall (~388k), followed by Iraq (~300k).  
-    Syria has the highest recognition rate among top applicant countries (~94% of decisions), with others varying significantly.
+    Syria has the highest recognition rate among top applicant countries (~94% of decisions), with others varying significantly.  
+    The ~9k applications without a named country of origin (various, unknown or stateless) count in the yearly totals, but 
+    are not ranked as a country.
     """)
 
 with st.expander('Turkey as an Origin Country'):
@@ -328,7 +331,9 @@ with st.expander('Turkey as an Origin Country'):
                       'top 10 destination countries, their recognition rates, applications per year, and the top 5 countries over time.')
     st.caption("""
     **Key Insights:** Germany received the most Turkish asylum applications (~231k), followed by France.  
-    Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).
+    Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).  
+    These rates include appeals, which can change the order: France is above Germany (14.6% and 13.4%), but below it without 
+    appeals and repeat applications (10.8% and 16.7%).
     """)
 
 with st.expander("Comparative Analysis: Turkey's Dual Role"):

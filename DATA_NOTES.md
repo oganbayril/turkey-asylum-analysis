@@ -92,6 +92,21 @@ every stage (first instance, appeal, review). Applications are not used as the
 base, because a decision often comes in a later year and one application can
 have several decisions.
 
+Some countries report many more appeals and repeat applications than others, and that can
+change their order. France is above Germany, but below it without these stages (`AR`, `JR`
+and `RA`, as in D1):
+
+| Destination | Decisions at these stages | Used here | Without them |
+|---|---|---|---|
+| Germany | 32.7% | 13.4% | 16.7% |
+| France | 39.6% | 14.6% | 10.8% |
+| United Kingdom | 33.8% | 19.3% | 15.6% |
+| Netherlands | 17.4% | 30.4% | 36.4% |
+
+For the other six of the top 10 destinations the difference is under 2 points. All stages stay in,
+because many people are only recognized on appeal. Small differences between countries
+therefore mean little.
+
 ### D3. "Otherwise closed" stays in the base
 These cases ended without a yes or no, for example because the person withdrew
 or left. Leaving them out would raise some rates a lot:
@@ -161,6 +176,20 @@ Refugees from Turkey abroad are shown from 2013 only (`FIRST_COMPARABLE_YEAR_ABR
 - In 2013 UNHCR changed how it counts refugees in Germany
   ([Statistical Yearbook 2013](https://www.cis.org/sites/default/files/2018-01/UNHCR_Yearbook_2013.pdf)).
   Refugees from Turkey there fall from 90,773 to 24,449.
+
+### D10. Only countries are ranked
+9,373 applications to Turkey have no country of origin: 9,164 are filed under "Various /
+unknown" (nearly all after 2018, see L2) and 209 are from stateless people. They count in the totals and
+the yearly figures. They are left out of the top 10 and top 5 charts, where "Various /
+unknown" would otherwise be fifth.
+
+### D11. The data does not show causes
+It counts applications and decisions, not reasons. For the rise in 2021-2023 the text
+cites the EU's asylum agency, the EUAA ([Latest Asylum Trends](https://www.euaa.europa.eu/latest-asylum-trends-annual-analysis/applications),
+read on 2026-12-29): "Türkiye's domestic climate remained repressive, with economic challenges and
+institutional decay continuing to shape outward mobility. These conditions contributed to
+surging applications in earlier years." The page is updated every year, so the
+wording may change.
 
 ## 4. Known issues (data not altered)
 
@@ -324,3 +353,8 @@ The peaks (2015 and 2023), the top three countries and the years when more peopl
 than arrived stay the same. Recognition rates do not use applications, so they did not change.
 The tests had missed it because they compared the text only with the project's own
 data. They now also compare it with Eurostat.
+
+**C7. Corrected on 2026-12-29:**
+- **Causes were stated as fact.** The README said the 2021-2023 rise was "driven by" economic
+  crisis and repression, without a source (see D11).
+- **"Various / unknown" was ranked as a country** in the charts of applications to Turkey (see D10).
