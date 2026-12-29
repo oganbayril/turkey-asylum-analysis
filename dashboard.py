@@ -97,12 +97,15 @@ _theme_watch = st.components.v2.component('theme_watch', js=_THEME_WATCH_JS)
 #   a desktop (wide) and a phone layout, chosen by screen width.
 # - Static charts also come in both palettes; the page theme chooses (before
 #   the watcher has run, the server's guess does).
+# - Captions hold the key insights, so they are darker than Streamlit's default
+#   (60% opacity), which has too little contrast on the light page.
 # - The sidebar's About box takes its colours from the sidebar itself:
 #   Streamlit recolours info boxes a few hundred ms after the rest of the page.
 other = 'dark' if theme == 'light' else 'light'
 st.markdown(
     f"""<style>
     [data-testid='stMetricValue'] {{ font-family: Fraunces, serif; }}
+    [data-testid='stCaptionContainer'] {{ opacity: 0.8 !important; }}
     @media (max-width: 480px) {{ [class*='st-key-map_wide_'], [class*='st-key-chart_'][class*='_wide_'] {{ display: none; }} }}
     @media (min-width: 481px) {{ [class*='st-key-map_phone_'], [class*='st-key-chart_'][class*='_phone_'] {{ display: none; }} }}
     html[data-chart-theme='dark'] [class*='st-key-chart_light_'],

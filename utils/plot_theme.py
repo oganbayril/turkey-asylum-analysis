@@ -209,6 +209,11 @@ FONT_DIR = Path(__file__).parent / "fonts"
 # 'wide' puts the panels side by side, 'phone' stacks them in one column.
 CHART_LAYOUTS = ("wide", "phone")
 
+# Small laptops and tablets show the wide layout about 700-790px wide. At this
+# figure size (in inches), 10pt text comes out at about 9-10px there.
+WIDE_CHART_SIZE = (11, 7.6)
+WIDE_DPI = 140
+
 # A phone shows the charts about 325px wide. At this figure width (in inches),
 # 10pt text comes out at about 11px there.
 PHONE_CHART_WIDTH = 4.2
@@ -220,10 +225,10 @@ def static_chart_name(stem, theme="light", layout="wide"):
     return stem + ("_phone" if layout == "phone" else "") + ("_dark" if theme == "dark" else "") + ".png"
 
 
-def chart_panels(rows, cols, layout="wide", figsize=(20, 8), **kwargs):
+def chart_panels(rows, cols, layout="wide", figsize=WIDE_CHART_SIZE, **kwargs):
     """Figure and axes for a chart of several panels, indexed the same way in both layouts.
 
-    `figsize` is for the wide layout. A smaller figure gives larger text on the page.
+    `figsize` is for the wide layout. Keep its width, so that the text has the same size in every chart.
     """
     import matplotlib.pyplot as plt
 
@@ -243,8 +248,9 @@ def save_chart(fig, stem, theme="light", layout="wide"):
 
     path = VISUALIZATIONS_DIR / static_chart_name(stem, theme, layout)
     if layout == "wide":
+        _fit_for_wide(fig)
         fig.tight_layout()
-        fig.savefig(path, dpi=120, bbox_inches="tight")
+        fig.savefig(path, dpi=WIDE_DPI, bbox_inches="tight")
         plt.show()
     else:
         _fit_for_phone(fig)
@@ -252,20 +258,38 @@ def save_chart(fig, stem, theme="light", layout="wide"):
         plt.close(fig)
 
 
-def _fit_for_phone(fig):
-    """Fit titles, legends, counts (50000 to 50k) and lines to a narrow column. The data is untouched."""
+def _shorten_counts(ax):
+    """Write counts on an axis as 50k instead of 50000."""
     from matplotlib.ticker import EngFormatter
 
+    for axis in (ax.xaxis, ax.yaxis):
+        if axis.get_label_text().startswith("Number of"):
+            axis.set_major_formatter(EngFormatter(sep=""))
+
+
+def _fit_for_wide(fig):
+    """Fit titles, counts and slanted country names to panels side by side. The data is untouched."""
+    for ax in fig.axes:
+        side_by_side = ax.get_subplotspec().get_gridspec().ncols > 1
+        if side_by_side and len(ax.get_title()) > 50:
+            ax.set_title(ax.get_title().replace(" - ", "\n"))  # the part after the dash gets its own line
+        _shorten_counts(ax)
+        for label in ax.get_xticklabels():
+            if label.get_rotation() % 90:
+                label.set(ha="right", rotation_mode="anchor")  # the end of the name points at its bar
+
+
+def _fit_for_phone(fig):
+    """Fit titles, legends, counts and lines to a narrow column. The data is untouched."""
     for ax in fig.axes:
         # Titles and legends go above the plot, where they have the full width.
         ax.figure.suptitle(textwrap.fill(ax.get_title(), 48), x=0.02, ha="left", fontsize=11.5,
                            color=ax.title.get_color())
         ax.set_title("")
+        _shorten_counts(ax)
         for axis in (ax.xaxis, ax.yaxis):
-            label = axis.get_label_text()
-            if label.startswith("Number of"):
-                axis.set_major_formatter(EngFormatter(sep=""))
-                axis.set_label_text(textwrap.fill(label, 30))
+            if axis.get_label_text().startswith("Number of"):
+                axis.set_label_text(textwrap.fill(axis.get_label_text(), 30))
         for line in ax.lines:
             line.set(linewidth=1.5, markersize=3)
         if ax.get_legend():
