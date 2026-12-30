@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from utils.config import FIRST_YEAR, LAST_FULL_YEAR, RAW_DATA_DIR, RAW_DATASETS, RAW_STAGES
-from utils.metrics import first_time_applications
+from utils.metrics import FRANCE_REPEATED_YEARS, accepted, count_decisions_once, first_time_applications
 from utils.raw_data import STAGE, add_stage, load_applications, load_raw, read_raw
 
 
@@ -48,6 +48,18 @@ def test_stage_needs_the_same_rows_in_both_files():
         add_stage(applications.iloc[1:], stages)
 
 
+def test_french_rows_left_out_repeat_the_appeals():
+    """The reason for leaving them out must hold in the raw data, and for no other year."""
+    decisions = load_raw('decisions_originating')
+    france = decisions[decisions['Country of Asylum Code'] == 'FRA'].assign(Accepted=accepted)
+    appeals, repeats = (france[france['Decision Type Code'] == stage].set_index('Year') for stage in ('AR', 'RA'))
+    only_accepted = repeats[repeats['Accepted'] == repeats['Total Decided']]
+    in_both = only_accepted.index.intersection(appeals.index)
+    assert in_both.tolist() == list(FRANCE_REPEATED_YEARS)
+    ratio = only_accepted.loc[in_both, 'Accepted'] / appeals.loc[in_both, 'Accepted']
+    assert ratio.between(0.9, 1).all()
+
+
 # Eurostat's first-time applicants from Turkey, rounded to 5. Read on 2026-12-29 from
 # migr_asyctz (to 2007) and migr_asyappctza (from 2008, applicant=FRST).
 EUROSTAT = {
@@ -82,4 +94,6 @@ def test_clean_matches_raw(clean, raw_key, clean_key):
     expected = expected[expected['Year'].between(FIRST_YEAR, LAST_FULL_YEAR)]
     if clean_key.startswith('apps'):
         expected = first_time_applications(expected)
+    if clean_key.startswith('decisions'):
+        expected = count_decisions_once(expected)
     pd.testing.assert_frame_equal(clean[clean_key], expected.reset_index(drop=True))

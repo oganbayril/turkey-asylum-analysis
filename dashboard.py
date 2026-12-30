@@ -236,6 +236,9 @@ with st.expander("Data Limitations & Important Context"):
 
     **Decisions by Turkey:** UNHCR has none after 2023, so the number accepted by Turkey stops there.
     
+    **United States in 2025:** UNHCR has only one of the two figures that the US normally reports. The missing one was 
+    3,099 applications in 2024, so applications from Turkey and people accepted abroad are too low for 2025.
+
     **Change after 2018:** Until September 2018, UNHCR registered non-Syrian asylum seekers in Turkey. Later 
     figures come from the Turkish government and name only three or four countries of origin a year. Others, 
     such as Somalia, no longer appear separately. Part of the fall after 2018 may come from this change.
@@ -332,8 +335,9 @@ with st.expander('Turkey as an Origin Country'):
     st.caption("""
     **Key Insights:** Germany received the most Turkish asylum applications (~231k), followed by France.  
     Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).  
-    These rates include appeals, which can change the order: France is above Germany (14.6% and 13.4%), but below it without 
-    appeals and repeat applications (10.8% and 16.7%).
+    These rates include appeals, which can change the order: the United Kingdom is above Germany (19.3% and 13.4%), but below 
+    it without appeals and repeat applications (15.6% and 16.7%).  
+    The US figure for 2025 is incomplete, so its line falls too far that year.
     """)
 
 with st.expander("Comparative Analysis: Turkey's Dual Role"):
@@ -341,8 +345,8 @@ with st.expander("Comparative Analysis: Turkey's Dual Role"):
                       'accepted by Turkey and accepted abroad.')
     st.caption("""
     **Key Insight:** First-time applications from Turkey have exceeded those to Turkey every year since 2022. 
-    This also happened in 2000-2007 and 2009; from 2010 to 2021, Turkey received more than its citizens filed abroad 
-    (in formal applications tracked by UNHCR).
+    This also happened in 2000-2006 and 2009. In 2007 the two numbers were almost the same. From 2010 to 2021, Turkey received 
+    more than its citizens filed abroad (in formal applications tracked by UNHCR).
     """)
 
 with st.expander('Refugee Population: In Turkey and From Turkey'):

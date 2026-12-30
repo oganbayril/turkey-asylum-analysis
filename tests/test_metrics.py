@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from utils.metrics import accepted, first_time_applications, recognition_rate
+from utils.metrics import accepted, count_decisions_once, first_time_applications, recognition_rate
 
 
 @pytest.mark.parametrize('kind, kept', [
@@ -29,6 +29,20 @@ def test_later_stages_are_not_first_time(stage, kept):
     """UNHCR files some appeals and repeat applications under 'Various' and 'New'."""
     rows = pd.DataFrame({'Application Type': ['Various', 'New'], 'Stage of Procedure': stage})
     assert len(first_time_applications(rows)) == (2 if kept else 0)
+
+
+def test_new_us_applications_filed_as_appeals_are_first_time():
+    rows = pd.DataFrame({'Application Type': 'Appeal', 'Stage of Procedure': ['EO', 'AR', 'JR', 'FI']})
+    assert first_time_applications(rows)['Stage of Procedure'].tolist() == ['EO']
+
+
+def test_only_the_repeated_french_rows_are_left_out():
+    decisions = pd.DataFrame({
+        'Country of Asylum Code': ['FRA', 'FRA', 'FRA', 'DEU'],
+        'Decision Type Code': ['RA', 'AR', 'RA', 'RA'],
+        'Year': [2004, 2004, 2009, 2004],
+    })
+    assert count_decisions_once(decisions).index.tolist() == [1, 2, 3]
 
 
 def test_accepted_includes_the_weaker_status():
