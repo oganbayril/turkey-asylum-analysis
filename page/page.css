@@ -39,6 +39,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .segmented button:hover { background: var(--rule); }
 .segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .segmented button:focus-visible { position: relative; z-index: 1; }
+.map-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 
 /* Two columns in both sizes: to Turkey on the left, from Turkey on the right. */
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 0 0 1rem; }

@@ -117,6 +117,27 @@ class Page:
         return self.js(f"""(() => {{ const slider = document.getElementById("map-{name}")._fullLayout.sliders[0];
             return slider.steps[slider.active].label; }})()""")
 
+    def click_on_slider(self, name, year):
+        """With the mouse, on the place of this year."""
+        x, y = self.js(f"""(() => {{ const map = document.getElementById("map-{name}");
+            const rail = map.querySelector(".slider-rail-touch-rect");
+            rail.scrollIntoView({{block: "center", behavior: "instant"}});
+            const r = rail.getBoundingClientRect(), steps = map._fullLayout.sliders[0].steps;
+            return [r.x + r.width * steps.findIndex(s => s.label === "{year}") / (steps.length - 1), r.y + r.height / 2]; }})()""")
+        for kind in ('mousePressed', 'mouseReleased'):
+            self.command('Input.dispatchMouseEvent', type=kind, x=x, y=y, button='left', clickCount=1)
+        # The label changes first, the map in the next moment.
+        self.wait_for(f'document.getElementById("map-{name}")._fullLayout._currentFrame === "{year}"')
+        self.wait_for_year(name, year)
+
+    def wait_for_year(self, name, year):
+        self.wait_for(f"""(() => {{ const slider = document.getElementById("map-{name}")._fullLayout.sliders[0];
+            return slider.steps[slider.active].label === "{year}"; }})()""")
+
+    def play_button(self):
+        return self.js("""(() => { const button = document.querySelector("[data-play]");
+            return [button.textContent, button.getAttribute("aria-pressed")]; })()""")
+
     def scale(self, name='to'):
         return self.js(f'document.getElementById("map-{name}")._fullLayout.geo._subplot.projection.scale()')
 
@@ -247,13 +268,9 @@ def test_a_click_on_the_year_slider_shows_that_year(page, clean):
     colours = dp.sequential('light', len(BIN_EDGES) + 1)
     expected = {code: colours[np.digitize(count, BIN_EDGES)] for code, count in in_2015.items()}
 
-    x, y = page.js("""(() => { const rail = document.querySelector("#map-to .slider-rail-touch-rect");
-        rail.scrollIntoView({block: "center", behavior: "instant"});
-        const r = rail.getBoundingClientRect(); return [r.x + r.width * 15 / 18, r.y + r.height / 2]; })()""")
-    for kind in ('mousePressed', 'mouseReleased'):
-        page.command('Input.dispatchMouseEvent', type=kind, x=x, y=y, button='left', clickCount=1)
-    page.wait_for('document.getElementById("map-to")._fullLayout.sliders[0].active === 15')
-    page.wait_for('document.querySelectorAll("#map-to .choroplethlayer path").length > 40')
+    page.click_on_slider('to', 2015)
+    # On this map, someone came from the Dominican Republic in this year only.
+    page.wait_for("""[...document.querySelectorAll("#map-to .choroplethlayer path")].some(p => p.__data__.loc === "DOM")""")
     shown = page.js("""Object.fromEntries([...document.querySelectorAll("#map-to .choroplethlayer path")]
         .filter(p => p.__data__.loc !== "TUR").map(p => [p.__data__.loc,
             "#" + p.getAttribute("fill").match(/\\d+/g).slice(0, 3).map(n => (+n).toString(16).padStart(2, "0")).join("")]))""")
@@ -261,6 +278,61 @@ def test_a_click_on_the_year_slider_shows_that_year(page, clean):
     assert shown == {code: expected[code] for code in shown}
     # Not drawn: people without a country, and places too small for this map.
     assert in_2015[~in_2015.index.isin(shown)].sum() < 0.01 * in_2015.sum()
+
+
+# --- Play and Pause ------------------------------------------------------------
+
+PLAY, PAUSE = ['Play', 'false'], ['Pause', 'true']
+
+
+def test_play_and_pause(page):
+    view = page.scale()
+    assert (page.year('to'), page.play_button()) == ('2018', PLAY)
+    page.click('[data-play]')
+    page.wait_for_year('to', 2000)  # after the last year comes the first
+    assert page.play_button() == PAUSE
+    page.wait_for_year('to', 2002)
+    assert page.scale() == view
+    page.click('[data-play]')
+    paused = page.year('to')
+    time.sleep(1.5)
+    assert (page.year('to'), page.play_button()) == (paused, PLAY)
+    page.click('[data-play]')
+    page.wait_for_year('to', int(paused) + 1)
+
+
+def test_play_ends_at_the_last_year(page):
+    page.click_on_slider('to', 2016)
+    page.click('[data-play]')
+    page.wait_for_year('to', 2018)
+    page.wait_for('document.querySelector("[data-play]").textContent === "Play"')
+    time.sleep(1)
+    assert (page.year('to'), page.play_button()) == ('2018', PLAY)
+
+
+def test_the_slider_stops_play(page):
+    page.click('[data-play]')
+    page.wait_for_year('to', 2001)
+    page.click_on_slider('to', 2012)
+    time.sleep(1.5)
+    assert (page.year('to'), page.play_button()) == ('2012', PLAY)
+
+
+def test_the_other_map_stops_play(page):
+    page.click('[data-play]')
+    page.wait_for_year('to', 2001)
+    page.click('[data-map-button=from]')
+    page.wait_for_map('from')
+    stopped = page.year('to')
+    time.sleep(1.5)
+    assert (page.year('to'), page.year('from'), page.play_button()) == (stopped, '2025', PLAY)
+
+
+def test_play_waits_for_a_map_that_is_loading(page):
+    page.js("""document.querySelector("[data-map-button=from]").click(); document.querySelector("[data-play]").click()""")
+    page.wait_for_map('from')
+    page.wait_for_year('from', 2001)
+    assert (page.year('to'), page.play_button()) == ('2018', PAUSE)
 
 
 # --- theme and layout ----------------------------------------------------------
@@ -303,15 +375,27 @@ def test_theme_choice_is_remembered_and_system_follows_the_computer(page):
 
 
 def test_theme_switch_while_the_years_play(page):
-    page.js("""(() => { const map = document.getElementById("map-to");
-               const play = map._fullLayout.updatemenus[0].buttons[0];
-               Plotly.animate(map, ...play.args); })()""")
-    page.wait_for('+document.getElementById("map-to")._fullLayout.sliders[0].active > 1')
+    page.click('[data-play]')
+    page.wait_for_year('to', 2002)
     page.click('[data-theme-button=dark]')
     page.wait_for(map_is('to', 'dark'))
     year = int(page.year('to'))
     page.wait_for(f'document.getElementById("map-to")._fullLayout.sliders[0].active > {year - 2000}')
     assert page.js(map_is('to', 'dark'))
+    assert page.play_button() == PAUSE
+
+
+def test_turning_the_phone_stops_play(page):
+    page.open(PHONE)
+    page.click('[data-play]')
+    page.wait_for_year('to', 2002)
+    page.resize((844, 390))
+    page.wait_for('!document.getElementById("map-to")._fullLayout.title.text.includes("<br>")')
+    page.wait_for('document.querySelector("[data-play]").textContent === "Play"')
+    page.wait_for('document.querySelectorAll("#map-to .choroplethlayer path").length > 1')
+    stopped = page.year('to')
+    time.sleep(1.5)
+    assert page.year('to') == stopped != '2018'
 
 
 def test_turning_the_phone_changes_the_layout_and_keeps_the_year(page):

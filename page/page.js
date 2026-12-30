@@ -18,10 +18,12 @@
   async function draw(name) {
     const gd = element(name);
     const map = maps[name];
+    const firstShown = map.frames.at(-1).name;  // the figure opens on its last year
+    pause();
     const state = {
       theme: root.dataset.theme,
       size: phoneQuery.matches ? "phone" : "wide",
-      year: drawn[name] ? drawn[name].year : map.frames[0].name,
+      year: drawn[name] ? drawn[name].year : firstShown,
     };
     // Plotly changes what it is given, so it gets copies.
     const figure = structuredClone({
@@ -29,7 +31,7 @@
     });
     figure.data[1].marker.line.color = patches[state.theme].outline["marker.line.color"];
     await Plotly.newPlot(gd, figure);
-    if (state.year !== map.frames[0].name) {
+    if (state.year !== firstShown) {
       await Plotly.animate(gd, [state.year],
         { mode: "immediate", frame: { duration: 0, redraw: true }, transition: { duration: 0 } });
     }
@@ -64,6 +66,7 @@
   }
 
   function showMap(name) {
+    if (name !== shown) pause();
     shown = name;
     for (const button of document.querySelectorAll("[data-map-button]")) {
       const chosen = button.dataset.mapButton === name;
@@ -71,6 +74,34 @@
       element(button.dataset.mapButton).hidden = !chosen;
     }
     scheduleRefresh();
+  }
+
+  // ---- Play / Pause -------------------------------------------------------
+  const playButton = document.querySelector("[data-play]");
+  let playing = null;  // the map whose years are running
+
+  function setPlaying(name) {
+    playing = name;
+    playButton.setAttribute("aria-pressed", String(name !== null));
+    playButton.textContent = name === null ? "Play" : "Pause";
+  }
+  function play() {
+    const name = shown;
+    if (!drawn[name]) return;
+    // From the year after the one on the map; from the first year if that was the last.
+    const years = maps[name].frames.map(frame => frame.name);
+    const next = (years.indexOf(drawn[name].year) + 1) % years.length;
+    setPlaying(name);
+    // Plotly rejects this promise when Pause or the slider interrupts it, which is no error here.
+    const stopped = () => setPlaying(null);
+    Plotly.animate(element(name), years.slice(next),
+      { mode: "immediate", frame: { duration: 700, redraw: true }, transition: { duration: 0 } }).then(stopped, stopped);
+  }
+  function pause() {
+    if (playing === null) return;
+    Plotly.animate(element(playing), [null],
+      { mode: "immediate", frame: { duration: 0, redraw: false }, transition: { duration: 0 } }).catch(() => {});
+    setPlaying(null);
   }
 
   // ---- theme --------------------------------------------------------------
@@ -101,6 +132,10 @@
       if (event.deltaY > 0 && drawn[name] && atStart(name)) event.stopPropagation();
     }, { capture: true, passive: true });
   }
+  playButton.addEventListener("click", () => {
+    // After any change under way, because the map may still be loading.
+    queue = queue.then(() => playing === null ? play() : pause());
+  });
   darkQuery.addEventListener("change", () => applyTheme(storedChoice()));
   phoneQuery.addEventListener("change", scheduleRefresh);
 

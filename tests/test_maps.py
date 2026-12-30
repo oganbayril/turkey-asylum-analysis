@@ -102,7 +102,21 @@ def test_palette_contrast():
 
 @pytest.mark.parametrize('name', MAPS)
 def test_map_sets_its_own_view(name):
-    """Left unset, the view is up to the map library, and its default has changed before."""
+    """Left unset, the view is up to the map library, and its default has changed before.
+    Fitted to the countries, it would jump from year to year."""
     fig = MAPS[name][0]()
     for figure in (fig, phone_layout(fig)):
-        assert figure.layout.geo.fitbounds is not None
+        assert figure.layout.geo.fitbounds is False
+
+
+@pytest.mark.parametrize('name, last_year', [('to', LAST_YEAR_TO_TURKEY), ('from', 2025)])
+def test_map_opens_on_its_last_year(name, last_year):
+    fig = MAPS[name][0]()
+    for figure in (fig, phone_layout(fig)):
+        [slider] = figure.layout.sliders
+        assert slider.steps[slider.active].label == figure.frames[-1].name == str(last_year)
+        opening, last = figure.data[0], figure.frames[-1].data[0]
+        assert list(opening.locations) == list(last.locations)
+        assert list(opening.z) == list(last.z)
+        assert opening.customdata.tolist() == last.customdata.tolist()
+        assert not figure.layout.updatemenus  # the page has its own Play button
