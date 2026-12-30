@@ -13,7 +13,7 @@ from utils.map_functions import (
     create_applications_to_turkey_map,
 )
 from utils.metrics import recognition_rate
-from utils.plot_theme import BIN_LABELS, apply_binned_scale, phone_layout, theme_patch
+from utils.plot_theme import BIN_LABELS, apply_binned_scale, phone_layout, theme_patch, wide_layout
 
 LAST_YEAR_TO_TURKEY = 2018
 MAPS = {
@@ -87,13 +87,15 @@ def test_theme_patch_fits_the_map(name, theme):
     assert fig.layout.paper_bgcolor == patch['layout']['paper_bgcolor']
 
 
+@pytest.mark.parametrize('layout', [wide_layout, phone_layout])
 @pytest.mark.parametrize('name', MAPS)
-def test_phone_layout_leaves_the_original_alone(name):
+def test_page_layouts_leave_the_original_alone(name, layout):
     fig = MAPS[name][0]()
     before = fig.to_json()
-    phone = phone_layout(fig)
+    changed = layout(fig)
     assert fig.to_json() == before
-    assert len(phone.frames) == len(fig.frames)
+    assert len(changed.frames) == len(fig.frames)
+    assert fig.layout.title.text and not changed.layout.title.text  # a heading on the page instead
 
 
 def test_palette_contrast():
@@ -105,14 +107,14 @@ def test_map_sets_its_own_view(name):
     """Left unset, the view is up to the map library, and its default has changed before.
     Fitted to the countries, it would jump from year to year."""
     fig = MAPS[name][0]()
-    for figure in (fig, phone_layout(fig)):
+    for figure in (fig, wide_layout(fig), phone_layout(fig)):
         assert figure.layout.geo.fitbounds is False
 
 
 @pytest.mark.parametrize('name, last_year', [('to', LAST_YEAR_TO_TURKEY), ('from', 2025)])
 def test_map_opens_on_its_last_year(name, last_year):
     fig = MAPS[name][0]()
-    for figure in (fig, phone_layout(fig)):
+    for figure in (fig, wide_layout(fig), phone_layout(fig)):
         [slider] = figure.layout.sliders
         assert slider.steps[slider.active].label == figure.frames[-1].name == str(last_year)
         opening, last = figure.data[0], figure.frames[-1].data[0]

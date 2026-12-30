@@ -118,12 +118,13 @@ def _build_map(theme, *, apps_key, decisions_key, side, title, turkey_label, vie
     note = 'Source: UNHCR Population Statistics Database'
     unmapped = data.loc[data['ISO_Code'].isin(UNMAPPED_CODES), 'Applications'].sum()
     if unmapped:
-        note += f'<br>Not shown: {unmapped:,} applications from stateless people or unknown origins'
+        # Short enough for one line on a phone.
+        note += f'<br>Not shown: {unmapped:,} applications (stateless or unknown origin)'
     fig.add_annotation(
         text=note,
         align='left',
         xref='paper', yref='paper',
-        x=0, y=-0.1,
+        x=0, y=0, yanchor='top', yshift=-12,
         showarrow=False,
         font=dict(size=10, color=dp.TOKENS[theme]['muted'])
     )

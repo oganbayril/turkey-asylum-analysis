@@ -12,8 +12,11 @@
   let shown = "to";
   const drawn = {};  // for each map on the page: its theme, layout and year
 
-  function subplot(name) { return element(name)._fullLayout.geo._subplot; }
-  function atStart(name) { return subplot(name).projection.scale() <= drawn[name].startScale * 1.001; }
+  // Not zoomed in: the map fits its frame, whatever the size of the window.
+  function atStart(name) {
+    const { projection, fitScale } = element(name)._fullLayout.geo._subplot;
+    return projection.scale() <= fitScale * 1.001;
+  }
 
   async function draw(name) {
     const gd = element(name);
@@ -35,10 +38,11 @@
       await Plotly.animate(gd, [state.year],
         { mode: "immediate", frame: { duration: 0, redraw: true }, transition: { duration: 0 } });
     }
-    state.startScale = subplot(name).projection.scale();
     drawn[name] = state;
     gd.classList.remove("zoomed");
     gd.on("plotly_sliderchange", event => { state.year = event.step.label; });
+    // Released during a redraw, the slider still counts as dragged in Plotly 3.3.1 and stops following the year.
+    gd.on("plotly_sliderend", () => { gd._fullLayout.sliders[0]._dragging = false; });
     gd.on("plotly_animatingframe", event => { state.year = event.name; });
     gd.on("plotly_relayout", () => gd.classList.toggle("zoomed", !atStart(name)));
   }
@@ -71,7 +75,7 @@
     for (const button of document.querySelectorAll("[data-map-button]")) {
       const chosen = button.dataset.mapButton === name;
       button.setAttribute("aria-pressed", String(chosen));
-      element(button.dataset.mapButton).hidden = !chosen;
+      document.getElementById("panel-" + button.dataset.mapButton).hidden = !chosen;
     }
     scheduleRefresh();
   }
