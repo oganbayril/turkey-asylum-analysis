@@ -10,7 +10,7 @@ from build_site import CHARTS, MAPS, OG_IMAGE, SITE_DIR
 from utils import data_palette as dp
 from utils.config import VISUALIZATIONS_DIR
 from utils.metrics import accepted
-from utils.plot_theme import CHART_LAYOUTS, phone_layout, static_chart_name
+from utils.plot_theme import CHART_LAYOUTS, phone_layout, static_chart_name, wide_layout
 
 REBUILD = 'run: uv run python build_site.py'
 
@@ -62,7 +62,7 @@ def test_only_this_version_of_the_map_library():
 @pytest.mark.parametrize('name', MAPS)
 def test_one_copy_of_the_map_data_fits_every_version(name):
     """The page has the data and frames once; only the outline's colour is changed (page.js)."""
-    light, dark = (json.loads(MAPS[name](theme).to_json()) for theme in dp.THEMES)
+    light, dark = (json.loads(wide_layout(MAPS[name](theme)).to_json()) for theme in dp.THEMES)
     phone = json.loads(phone_layout(MAPS[name]('light')).to_json())
     assert light['frames'] == dark['frames'] == phone['frames']
     assert light['data'] == phone['data']

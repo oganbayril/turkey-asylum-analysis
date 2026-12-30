@@ -49,9 +49,11 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 32px; }
 .columns h3 { margin-top: 0.5rem; }
 
-/* The same heights as the figures, so the page does not jump when they appear. */
-.map { height: 600px; margin-top: 12px; }
-@media (max-width: 480px) { .map { height: 534px; } }
+.map-title { margin-top: 1rem; }
+.years { white-space: nowrap; }
+/* As on the other map sites, the height follows the window. On phones it is the height of the figure. */
+.map { height: clamp(360px, 75vw, 620px); }
+@media (max-width: 480px) { .map { height: 474px; } }
 /* One finger scrolls the page until the map is zoomed in (page.js). */
 .map { touch-action: pan-x pan-y; }
 .map.zoomed { touch-action: none; }

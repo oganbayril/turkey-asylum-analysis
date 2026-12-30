@@ -16,7 +16,7 @@ import pytest
 from choreographer.browsers.chromium import Chromium
 from choreographer.errors import ChromeNotFoundError
 
-from build_site import CHARTS, SITE_DIR
+from build_site import CHARTS, MAPS, SITE_DIR
 from utils import data_palette as dp
 from utils.plot_theme import BIN_EDGES, static_chart_name
 
@@ -318,6 +318,18 @@ def test_the_slider_stops_play(page):
     assert (page.year('to'), page.play_button()) == ('2012', PLAY)
 
 
+def test_the_slider_follows_play_after_a_quick_click_on_it(page):
+    """Released while the map is being redrawn: Plotly then took the slider for still being dragged."""
+    page.js("""(() => { const map = document.getElementById("map-to"), rail = map.querySelector(".slider-rail-touch-rect");
+        const r = rail.getBoundingClientRect(), at = {bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2};
+        map.once("plotly_animatingframe", () => setTimeout(() => rail.dispatchEvent(new MouseEvent("mouseup", at))));
+        rail.dispatchEvent(new MouseEvent("mousedown", at)); })()""")
+    page.wait_for_year('to', 2009)
+    time.sleep(0.5)
+    page.click('[data-play]')
+    page.wait_for_year('to', 2011)
+
+
 def test_the_other_map_stops_play(page):
     page.click('[data-play]')
     page.wait_for_year('to', 2001)
@@ -337,6 +349,8 @@ def test_play_waits_for_a_map_that_is_loading(page):
 
 # --- theme and layout ----------------------------------------------------------
 
+# On phones the colourbar lies below the map.
+PHONE_LAYOUT = '(document.getElementById("map-to")._fullLayout.coloraxis.colorbar.orientation === "h")'
 PAPER = {theme: dp.TOKENS[theme]['paper'] for theme in dp.THEMES}
 
 
@@ -390,7 +404,7 @@ def test_turning_the_phone_stops_play(page):
     page.click('[data-play]')
     page.wait_for_year('to', 2002)
     page.resize((844, 390))
-    page.wait_for('!document.getElementById("map-to")._fullLayout.title.text.includes("<br>")')
+    page.wait_for(f'!{PHONE_LAYOUT}')
     page.wait_for('document.querySelector("[data-play]").textContent === "Play"')
     page.wait_for('document.querySelectorAll("#map-to .choroplethlayer path").length > 1')
     stopped = page.year('to')
@@ -400,15 +414,30 @@ def test_turning_the_phone_stops_play(page):
 
 def test_turning_the_phone_changes_the_layout_and_keeps_the_year(page):
     page.open(PHONE)
-    title = 'document.getElementById("map-to")._fullLayout.title.text.includes("<br>")'
-    assert page.js(title)
+    assert page.js(PHONE_LAYOUT)
     page.show_year('to', 2015)
     page.resize((844, 390))
-    page.wait_for(f'!{title}')
+    page.wait_for(f'!{PHONE_LAYOUT}')
     page.wait_for('document.getElementById("map-to")._fullLayout.sliders[0].active === 15')
     page.resize(PHONE)
-    page.wait_for(title)
+    page.wait_for(PHONE_LAYOUT)
     page.wait_for('document.getElementById("map-to")._fullLayout.sliders[0].active === 15')
+
+
+@pytest.mark.parametrize('width', [320, 360, 480, 481, 640, 768, 1280])
+def test_no_text_of_the_maps_is_cut_off(page, width):
+    page.open((width, 900))
+    page.js('document.querySelector("[data-map-button=from]").click()')
+    page.wait_for_map('from')
+    for name in MAPS:
+        page.click(f'[data-map-button={name}]')
+        cut = page.js(f"""(() => {{ const map = document.getElementById("map-{name}"), box = map.getBoundingClientRect();
+            return [...map.querySelectorAll("svg text")].filter(text => {{ const r = text.getBoundingClientRect();
+                return r.width && (r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom);
+            }}).map(text => text.textContent); }})()""")
+        assert cut == []
+        title = page.js(f'document.getElementById("title-{name}").textContent')
+        assert title == MAPS[name]().layout.title.text
 
 
 # --- moving the map ------------------------------------------------------------
@@ -421,6 +450,17 @@ def test_wheel_zooms_in_and_otherwise_scrolls_the_page(page):
     assert page.scale() > start
     assert page.wheel(200) == 0  # down again: the map zooms out first
     assert page.scale() == pytest.approx(start, rel=0.01)
+
+
+def test_a_larger_window_does_not_count_as_zoomed_in(page):
+    page.open((700, 900))
+    small = page.scale()
+    page.resize(DESKTOP)
+    page.wait_for(f'document.getElementById("map-to")._fullLayout.geo._subplot.projection.scale() > {small * 1.2}')
+    assert not page.js('document.getElementById("map-to").classList.contains("zoomed")')
+    larger = page.scale()
+    assert page.wheel(200) > 0
+    assert page.scale() == larger
 
 
 def test_one_finger_scrolls_the_page_until_the_map_is_zoomed_in(page):

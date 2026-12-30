@@ -32,7 +32,7 @@ from utils import data_palette as dp
 from utils.config import CLEAN_DATA_DIR, CLEAN_DATASETS, LAST_FULL_YEAR, PROJECT_ROOT, VISUALIZATIONS_DIR
 from utils.map_functions import create_applications_from_turkey_map, create_applications_to_turkey_map
 from utils.metrics import accepted
-from utils.plot_theme import FONT_DIR, phone_layout, static_chart_name, theme_patch
+from utils.plot_theme import FONT_DIR, phone_layout, static_chart_name, theme_patch, wide_layout
 
 PAGE_DIR = PROJECT_ROOT / 'page'
 SITE_DIR = PROJECT_ROOT / 'site'
@@ -109,11 +109,17 @@ def map_data():
         light = create('light')
         layouts = {}
         for theme in dp.THEMES:
-            wide = create(theme)
-            layouts[theme] = {'wide': wide.layout.to_plotly_json(), 'phone': phone_layout(wide).layout.to_plotly_json()}
+            fig = create(theme)
+            layouts[theme] = {'wide': wide_layout(fig).layout.to_plotly_json(),
+                              'phone': phone_layout(fig).layout.to_plotly_json()}
         figure = json.loads(light.to_json())
         maps[name] = {'data': figure['data'], 'frames': figure['frames'], 'layouts': layouts}
     return {'maps': maps, 'patches': {theme: theme_patch(theme) for theme in dp.THEMES}, 'config': MAP_CONFIG}
+
+
+def map_title(fig):
+    """The figure's title as text for the page, with the years kept on one line."""
+    return re.sub(r'\(\d{4}-\d{4}\)', r'<span class="years">\g<0></span>', html.escape(fig.layout.title.text))
 
 
 def file_version(path):
@@ -194,6 +200,7 @@ def build_page():
         '__CSS__': css(),
         '__STATS__': stats_html(),
         **{f'__CHART_{stem}__': chart_html(stem) for stem in CHARTS},
+        **{f'__MAP_TITLE_{name}__': map_title(create()) for name, create in MAPS.items()},
         # "</" would end the script element early.
         '__MAP_DATA__': json.dumps(map_data(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
         '__SCRIPT__': read('page.js'),

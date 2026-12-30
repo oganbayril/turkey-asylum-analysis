@@ -145,44 +145,42 @@ def theme_patch(theme="light"):
     return {"layout": layout, "outline": {"marker.line.color": dp.highlight(theme)}}
 
 
-def _wrap_title(text):
-    """Break a one-line title at the space nearest its middle (same words, two lines)."""
-    if "<br>" in text or " " not in text:
-        return text
-    middle = len(text) / 2
-    cut = min((i for i, ch in enumerate(text) if ch == " "), key=lambda i: abs(i - middle))
-    return text[:cut] + "<br>" + text[cut + 1:]
+TOOLBAR = 36  # pixels above the map, for Plotly's toolbar
 
 
-PHONE_HEIGHT = 534
+def wide_layout(fig):
+    """Copy of an animated map laid out for the web page: without its title, which
+    is text on the page there, and as high as the page makes it (page/page.css)."""
+    fig = go.Figure(fig)
+    fig.update_layout(title=None, height=None, margin_t=TOOLBAR)
+    # In pixels: all labels fit when the map is low, and the toolbar stays clear of them.
+    fig.update_coloraxes(colorbar=dict(lenmode="pixels", len=200))
+    return fig
+
+
+PHONE_HEIGHT = 474
 
 
 def phone_layout(fig):
     """Copy of an animated map laid out for phones (about 480px wide or less).
 
     The map gets the full width; the colourbar runs horizontally below it, then
-    the source note (up to two lines), then the year slider. The title wraps onto
-    two lines at a smaller size so it is not clipped. Data, frames and hover are
-    untouched.
+    the source note (up to two lines), then the year slider. The title is text on
+    the page. Data, frames and hover are untouched.
     """
     fig = go.Figure(fig)
-    top, bottom = 96, 204  # top leaves a strip above the title for Plotly's toolbar
-    plot_h = PHONE_HEIGHT - top - bottom
+    bottom = 204
+    plot_h = PHONE_HEIGHT - TOOLBAR - bottom
     below = lambda px: -px / plot_h  # paper y for `px` pixels under the map
 
-    fig.update_layout(
-        height=PHONE_HEIGHT,
-        margin=dict(l=0, r=0, t=top, b=bottom),
-        title=dict(text=_wrap_title(fig.layout.title.text), font=dict(size=16), x=0.02,
-                   yref="paper", y=1, yanchor="bottom", pad=dict(b=10)),
-    )
+    fig.update_layout(title=None, height=PHONE_HEIGHT, margin=dict(l=0, r=0, t=TOOLBAR, b=bottom))
     fig.update_geos(domain_x=[0, 1])
     fig.update_coloraxes(colorbar=dict(
         orientation="h", lenmode="fraction", len=1, x=0.5, xanchor="center",
         y=below(6), yanchor="top", thickness=12,
         title=dict(side="top"), tickfont=dict(size=10),
     ))
-    fig.update_annotations(y=below(84), yanchor="top", x=0, xanchor="left")
+    fig.update_annotations(yshift=-84)
     fig.update_layout(sliders=[dict(pad=dict(l=8, r=8, t=118, b=10))])  # the sides: room for the first and last year
     return fig
 

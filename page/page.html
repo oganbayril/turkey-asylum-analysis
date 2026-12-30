@@ -116,8 +116,14 @@ Hover over countries (or tap them) for detailed statistics including recognition
   </div>
 </div>
 <noscript><p>The maps need JavaScript. The rest of the page works without it.</p></noscript>
-<div class="map" id="map-to" role="group" aria-label="Map of applications to Turkey"></div>
-<div class="map" id="map-from" role="group" aria-label="Map of applications from Turkey" hidden></div>
+<div id="panel-to">
+<h3 class="map-title" id="title-to">__MAP_TITLE_to__</h3>
+<div class="map" id="map-to" role="group" aria-labelledby="title-to"></div>
+</div>
+<div id="panel-from" hidden>
+<h3 class="map-title" id="title-from">__MAP_TITLE_from__</h3>
+<div class="map" id="map-from" role="group" aria-labelledby="title-from"></div>
+</div>
 
 <h2>Detailed Analysis</h2>
 <p>The following charts provide deeper statistical insights into application volumes,
