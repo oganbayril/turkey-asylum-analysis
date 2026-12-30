@@ -17,9 +17,9 @@ CC BY-IGO.
 | Measure | Raw file in `data/raw/` | Rows | Rows after cleaning | Years |
 |---|---|---|---|---|
 | Applications to Turkey | `asylum_applications_residing_tur.csv` | 943 | 684 | 2000-2025 |
-| Applications from Turkey | `asylum_applications_originating_tur.csv` | 1,875 | 1,247 | 2000-2025 |
+| Applications from Turkey | `asylum_applications_originating_tur.csv` | 1,875 | 1,251 | 2000-2025 |
 | Decisions by Turkey | `asylum_decisions_residing_tur.csv` | 901 | 901 | 2000-2023 |
-| Decisions by other countries | `asylum_decisions_originating_tur.csv` | 1,766 | 1,703 | 2000-2025 |
+| Decisions by other countries | `asylum_decisions_originating_tur.csv` | 1,766 | 1,695 | 2000-2025 |
 | Refugees in Turkey | `end_year_population_totals_residing_tur.csv` | 999 | 822 | 2000-2025 |
 | Refugees from Turkey | `end_year_population_totals_originating_tur.csv` | 1,793 | 1,552 | 2000-2025 |
 
@@ -62,11 +62,11 @@ they are left out. A row is kept only if its type **and** its stage allow it:
 | New and repeat | - | - | 7,675 | 3,688 |
 | New and appeal | - | - | 2,309 | 2,309 |
 | First and appeal | - | - | 185 | 185 |
-| Appeal | 11,264 | 0 | 155,294 | 0 |
+| Appeal | 11,264 | 0 | 155,294 | 130 |
 | Repeat | 1,728 | 0 | 30,054 | 0 |
 | Judiciary | - | - | 15,839 | 0 |
 | Repeat/reopened | - | - | 7,795 | 0 |
-| **Total** | **864,754** | **849,978** | **935,152** | **666,448** |
+| **Total** | **864,754** | **849,978** | **935,152** | **666,578** |
 
 **Why the stage is needed.** UNHCR files some appeals and repeat applications under
 "Various" and "New". For example, Germany in 2000 has two "Various" rows: 8,968 new
@@ -76,6 +76,10 @@ applications and 5,387 repeat applications. Three stages are left out: `AR`
 [refugees](https://rdrr.io/cran/refugees/man/asylum_decisions.html). No official
 description of `JR` was found, but it is the stage of nearly all rows of the type "Judiciary".
 Leaving these out brings the figures in line with Eurostat (see C1).
+
+**One exception.** The US reports new applications at two stages, `IN` and `EO`. UNHCR files
+those at `EO` as "New", but as "Appeal" in 2007 and 2010-2012 (130 applications). US appeals have
+the stage `AR`, so these 130 are kept.
 
 **What still mixes both.** Some countries report first applications and appeals
 together (stage `FA`): 45,147 applications, of which 31,993 to Austria and 7,614 to
@@ -93,13 +97,13 @@ base, because a decision often comes in a later year and one application can
 have several decisions.
 
 Some countries report many more appeals and repeat applications than others, and that can
-change their order. France is above Germany, but below it without these stages (`AR`, `JR`
-and `RA`, as in D1):
+change their order. The United Kingdom is above Germany, but below it without these stages (`AR`,
+`JR` and `RA`, as in D1). France and Germany are close, but far apart without them:
 
 | Destination | Decisions at these stages | Used here | Without them |
 |---|---|---|---|
 | Germany | 32.7% | 13.4% | 16.7% |
-| France | 39.6% | 14.6% | 10.8% |
+| France | 38.5% | 13.0% | 10.8% |
 | United Kingdom | 33.8% | 19.3% | 15.6% |
 | Netherlands | 17.4% | 30.4% | 36.4% |
 
@@ -117,7 +121,7 @@ or left. Leaving them out would raise some rates a lot:
 | Afghanistan (decided by Turkey) | 14.5% | 60.5% |
 | Iran (decided by Turkey) | 46.8% | 71.8% |
 | Germany | 13.4% | 19.2% |
-| France | 14.6% | 15.0% |
+| France | 13.0% | 13.4% |
 | United States | 58.8% | 77.4% |
 | Canada | 81.1% | 87.2% |
 
@@ -126,7 +130,7 @@ A low rate for Turkey therefore does not mean that most people were rejected
 
 ### D4. Complementary protection is not "recognized"
 Some countries give a weaker status than refugee status. Other countries gave it
-in 19,153 decisions on people from Turkey, next to 169,251 recognized refugees.
+in 19,120 decisions on people from Turkey, next to 165,904 recognized refugees.
 Turkey reports none. For the recognition rate, these decisions are in the base but not
 in the numerator. They do count as accepted (see D8).
 
@@ -149,13 +153,13 @@ they would look like a sharp fall, so the clean files stop at 2025
 (`LAST_FULL_YEAR` in `utils/config.py`). Move it to 2026 once UNHCR publishes
 the full year.
 
-2025 is a full year (see C1). Until 2026-12-23 the project used an older download
+2025 is a full year (see C1), except for the United States (see L1). Until 2026-12-23 the project used an older download
 with only part of 2025: 15,637 applications from Turkey instead of 34,021.
 
 ### D8. Accepted = recognized + complementary protection
-People given refugee status or a weaker one: 205,047 by Turkey (2000-2023) and 188,404
+People given refugee status or a weaker one: 205,047 by Turkey (2000-2023) and 185,024
 from Turkey in other countries (2000-2025). A person is normally accepted only once, so
-appeals matter less here than for applications.
+appeals matter less here than for applications. D12 is an exception.
 
 It is shown next to applications and does not replace them:
 - It is counted in the year of the decision, often later than the application.
@@ -191,13 +195,45 @@ institutional decay continuing to shape outward mobility. These conditions contr
 surging applications in earlier years." The page is updated every year, so the
 wording may change.
 
+### D12. France's successful appeals are counted once
+In 2001-2007 and 2010, France has a row for appeals (`AR`) and one for repeat applications (`RA`).
+The second repeats the people accepted in the first:
+
+| Year | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 | 2010 |
+|---|---|---|---|---|---|---|---|---|
+| Accepted, `AR` | 288 | 262 | 397 | 566 | 789 | 298 | 480 | 375 |
+| Accepted, `RA` | 272 | 248 | 368 | 563 | 786 | 296 | 476 | 371 |
+
+The `RA` rows hold no rejected or closed cases at all, which real repeat applications would have. They are
+left out (`count_decisions_once` in `utils/metrics.py`): 3,380 decisions, all of them positive.
+The `RA` row of 2009 stays, because France has no appeals row that year.
+
+**This is a conclusion from the numbers. UNHCR has not confirmed it.** With these rows, France would
+be at 14.6% instead of 13.0%, above Germany (13.4%).
+
 ## 4. Known issues (data not altered)
 
-### L1. Belgium is missing in 2024
-The file has no first-time applications to Belgium for that year, only appeals
-and repeat applications. Eurostat counts 1,995 *(live check)*. The 2024 total
-from Turkey (65,597) is therefore about 3% too low. Japan has a similar gap in
-2020 and 2021.
+### L1. Some countries are missing in some years
+The totals from Turkey are too low in these years. Nothing was estimated to fill the gaps.
+
+| Missing | Years | Nearest figures |
+|---|---|---|
+| United States, stage `IN`: applications | 2025 | 3,099 in 2024 |
+| United States, stage `IN`: decisions | 2025 | 1,090 in 2024 |
+| Belgium: applications | 2024 | 2,402 in 2023 and 2,104 in 2025 |
+| Belgium: decisions | 2018 | 835 in 2017 and 587 in 2019 |
+| Japan: applications | 2020-2021 | 1,331 in 2019 and 445 in 2022 |
+| Japan: decisions | 2019-2021 | 1,160 in 2018 and 1,055 in 2022 |
+| Austria: decisions | 2014 | 352 in 2013 and 178 in 2015 |
+| Australia: applications | 2021 | 104 in 2020 and 130 in 2022 |
+| Australia: applications | 2024 | 267 in 2023 and 265 in 2025 |
+
+- **United States:** it normally reports two figures, `EO` and `IN`, and 2025 has only `EO`. If `IN` were
+  as high as in 2024, the 2025 total from Turkey (34,021) would be about 9% higher. It would still be far
+  below 2024.
+- **Belgium:** for 2024 the file has only appeals and repeat applications. Eurostat counts 1,995
+  first-time applications *(live check)*, so the 2024 total (65,597) is about 3% too low.
+- Iraq and Hungary report irregularly and are not listed.
 
 ### L2. Turkey's reporting changed after 2018
 UNHCR announced that it would stop registering non-Syrian asylum seekers in Turkey on
@@ -235,7 +271,7 @@ own figures are people.
 | United States | 6,789 | 4,268 |
 | Finland | 463 | 576 |
 | Australia | 249 | 988 |
-| All countries | 18,608 of 666,448 | 41,722 of 892,786 |
+| All countries | 18,608 of 666,578 | 41,722 of 889,406 |
 
 The UK and US are therefore somewhat undercounted compared with Germany or
 France. For applications this affects 2000-2020, and mostly 2000-2002.
@@ -246,8 +282,8 @@ separates most appeals and repeat applications (see D1), but 18,938 applications
 Turkey are first applications and appeals together (stage `FA`). "Various" makes up 22%
 of the total from Turkey and 3% of the total to Turkey.
 
-In 2007 the numbers to and from Turkey are almost the same (7,626 and 7,632), so which
-one is higher says little.
+In 2007 the numbers to and from Turkey are almost the same (7,626 and 7,660), so which
+one is higher says little. The text therefore does not count 2007 on either side.
 
 ### L7. Six decision rows do not add up
 The parts and "Total Decided" differ. The total is used as reported:
@@ -287,7 +323,7 @@ year from 2000 to 2025, except 2008 (1,408 and 1,320). For France they are withi
 (Eurostat 8,970), and France in 2004 was 12,189 instead of 4,741 (Eurostat 4,740). Source for
 the years to 2007: `migr_asyctz`, *live check*.
 
-**2025 is complete.** First-time applications from Turkey match Eurostat's
+**2025 is complete in Europe.** First-time applications from Turkey match Eurostat's
 full-year figures, which are rounded to 5 (`migr_asyappctza`, `citizen=TR`,
 `applicant=FRST`, *live check*):
 
@@ -305,11 +341,11 @@ full-year figures, which are rounded to 5 (`migr_asyappctza`, `citizen=TR`,
 France is also lower than Eurostat in other years (2023: 8,457 and 9,805), so
 this is not a sign of missing months. Countries outside Eurostat, such as the UK
 and Canada, cannot be checked this way, but their 2025 figures are about twice
-the half-year figures in the older download.
+the half-year figures in the older download. The United States is not complete (see L1).
 
 **C2. Automatic checks** (`uv run pytest`, also on GitHub): every row of the raw files
 is loaded, the two application sources have the same rows, the clean files match the raw
-files, the definitions in D1, D2 and D8 are applied, Germany and France match Eurostat, the maps
+files, the definitions in D1, D2, D8 and D12 are applied, Germany and France match Eurostat, the maps
 show the data, and the main figures quoted in the app, README and notebook 02 match the data.
 
 **C3. Errors found and corrected on 2026-12-23:**
@@ -321,7 +357,7 @@ show the data, and the main figures quoted in the app, README and notebook 02 ma
 - **The 2015 peak was linked to Syrians.** It came mostly from Afghanistan
   (63,443) and Iraq (55,574). No Syrian applications are recorded for that year.
 - **The years when more people left than arrived were wrong.** They are
-  2000-2007, 2009, and every year since 2022.
+  2000-2007, 2009, and every year since 2022. C8 corrects 2007.
 - **Greece was named as a top 3 destination.** The top three are Germany
   (255,269), France (124,332) and the United States (41,394). C6 corrects these figures.
 - **The Syrian refugee figure was out of date.** The text said ~3.6 million.
@@ -358,3 +394,21 @@ data. They now also compare it with Eurostat.
 - **Causes were stated as fact.** The README said the 2021-2023 rise was "driven by" economic
   crisis and repression, without a source (see D11).
 - **"Various / unknown" was ranked as a country** in the charts of applications to Turkey (see D10).
+
+**C8. Errors found and corrected on 2026-12-30**, in a check of the saved files:
+- **France's successful appeals were very likely counted twice** (see D12). The text said that France recognizes
+  a higher share than Germany. Counted once, it does not.
+- **130 new applications to the United States were left out** as appeals (see D1).
+- **2007 was counted as a year when more people left than arrived.** It is too close to call (see L6).
+- **The notes said that 2025 was complete.** One of the two US figures is missing. Gaps in the
+  decisions of Belgium, Austria and Japan were not mentioned either (see L1).
+
+| | Before | Now |
+|---|---|---|
+| Recognition rate, France | 14.6% | 13.0% |
+| Accepted abroad, 2000-2025 | 188,404 | 185,024 |
+| First-time applications from Turkey, 2000-2025 | 666,448 | 666,578 |
+| First-time applications to the United States | 41,394 | 41,524 |
+
+The tests had missed these because they compared the text only with the project's own data. They now
+also check that the French rows repeat the appeals, and that the US figure is still missing.

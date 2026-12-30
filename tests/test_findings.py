@@ -106,13 +106,14 @@ def test_highest_recognition_rate(clean, dashboard, apps_key, decisions_key, sid
     assert sentence.format(country=rates.idxmax(), rate=rates.max()) in dashboard
 
 
-def test_appeals_change_the_order_of_france_and_germany(clean, dashboard, readme, analysis):
+def test_appeals_change_the_order_of_the_uk_and_germany(clean, dashboard, readme, analysis):
     decisions = clean['decisions_others']
     first = decisions[~decisions['Decision Type Code'].isin(LATER_STAGES)]
     every_stage, without = (recognition_rate(data, 'Country of Asylum Name') for data in (decisions, first))
-    assert every_stage['France'] > every_stage['Germany'] and without['France'] < without['Germany']
-    sentence = (f"France is above Germany ({every_stage['France']:.1f}% and {every_stage['Germany']:.1f}%), but below it "
-                f"without appeals and repeat applications ({without['France']:.1f}% and {without['Germany']:.1f}%)")
+    uk = 'United Kingdom of Great Britain and Northern Ireland'
+    assert every_stage[uk] > every_stage['Germany'] and without[uk] < without['Germany']
+    sentence = (f"the United Kingdom is above Germany ({every_stage[uk]:.1f}% and {every_stage['Germany']:.1f}%), but below it "
+                f"without appeals and repeat applications ({without[uk]:.1f}% and {without['Germany']:.1f}%)")
     for text in (dashboard, readme, analysis):
         assert sentence in text
 
@@ -120,16 +121,33 @@ def test_appeals_change_the_order_of_france_and_germany(clean, dashboard, readme
 def test_years_when_more_left_than_arrived(clean, dashboard, analysis):
     to_turkey = clean['apps_to_turkey'].groupby('Year')[COUNT].sum()
     from_turkey = clean['apps_from_turkey'].groupby('Year')[COUNT].sum()
+    # Some countries mix appeals into their figures, so a gap this small says nothing.
+    too_close = (from_turkey / to_turkey - 1).abs() < 0.02
+    [close] = too_close.index[too_close]
     runs = [(more, [year for year, _ in group])
-            for more, group in groupby((from_turkey > to_turkey).items(), key=lambda item: item[1])]
+            for more, group in groupby((from_turkey > to_turkey)[~too_close].items(), key=lambda item: item[1])]
     earlier = ' and '.join(f'{years[0]}-{years[-1]}' if len(years) > 1 else str(years[0])
                            for more, years in runs[:-1] if more)
     (gap_more, gap), (latest_more, latest) = runs[-2:]
     assert latest_more and not gap_more
 
     assert f'have exceeded those to Turkey every year since {latest[0]}' in dashboard
-    assert f'This also happened in {earlier}; from {gap[0]} to {gap[-1]}, Turkey received more' in dashboard
-    assert f'every year since {latest[0]} (as they also did in {earlier})' in analysis
+    assert f'This also happened in {earlier}. In {close} the two numbers were almost the same.' in dashboard
+    assert f'From {gap[0]} to {gap[-1]}, Turkey received more' in dashboard
+    assert f'every year since {latest[0]} (as they also did in {earlier}; in {close} the two were almost the same)' in analysis
+
+
+def test_us_figures_for_2025_are_incomplete(clean, dashboard, readme, analysis):
+    """If this fails because UNHCR has added the missing figure, remove the notes about it."""
+    for key, stage in (('apps_from_turkey', 'Stage of Procedure'), ('decisions_others', 'Decision Type Code')):
+        us = clean[key][clean[key]['Country of Asylum Code'] == 'USA']
+        assert {'EO', 'IN'} <= set(us.loc[us['Year'] == 2024, stage])
+        assert set(us.loc[us['Year'] == 2025, stage]) == {'EO'}
+    apps = clean['apps_from_turkey']
+    missing = apps[(apps['Country of Asylum Code'] == 'USA') & (apps['Year'] == 2024) & (apps['Stage of Procedure'] == 'IN')]
+    assert f'{missing[COUNT].sum():,} applications in 2024' in dashboard
+    for text in (dashboard, readme, analysis):
+        assert 'only one of the two figures that the US normally reports' in text
 
 
 def test_years_when_more_were_accepted_abroad(clean, analysis):
