@@ -232,7 +232,7 @@ def save_og_image():
     [frame] = [frame for frame in fig.frames if frame.name == OG_YEAR]
     fig.data[0].update(frame.data[0])
     fig.frames = ()
-    fig.layout.sliders = fig.layout.updatemenus = fig.layout.annotations = ()
+    fig.layout.sliders = fig.layout.annotations = ()
     fig.update_layout(title=None, margin=dict(l=0, r=0, t=0, b=0))
     fig.update_coloraxes(showscale=False)
     fig.update_geos(domain=dict(x=[0, 1], y=[0, 1]), lataxis_range=[-42, 78])

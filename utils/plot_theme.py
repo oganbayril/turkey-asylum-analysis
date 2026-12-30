@@ -76,19 +76,12 @@ def template(theme="light"):
             geo=map_geo(theme),
             annotationdefaults=dict(font=dict(color=t["muted"])),
             sliderdefaults=dict(
-                bgcolor=t["wash"],
-                activebgcolor=t["ink"],
-                bordercolor=t["rule"],
+                bgcolor=t["paper"],
+                activebgcolor=t["rule"],
+                bordercolor=t["muted"],
                 borderwidth=1,
                 tickcolor=t["muted"],
-                font=dict(color=t["body"], size=11),
-                currentvalue=dict(font=dict(family=TITLE_FONT, color=t["ink"], size=18)),
-            ),
-            updatemenudefaults=dict(
-                bgcolor=t["paper"],
-                bordercolor=t["ink"],
-                borderwidth=1,
-                font=dict(color=t["ink"]),
+                font=dict(color=t["ink"], size=11),
             ),
         ),
         data=dict(
@@ -168,7 +161,7 @@ def phone_layout(fig):
     """Copy of an animated map laid out for phones (about 480px wide or less).
 
     The map gets the full width; the colourbar runs horizontally below it, then
-    the source note (up to two lines), then the play buttons and year slider. The title wraps onto
+    the source note (up to two lines), then the year slider. The title wraps onto
     two lines at a smaller size so it is not clipped. Data, frames and hover are
     untouched.
     """
@@ -183,16 +176,14 @@ def phone_layout(fig):
         title=dict(text=_wrap_title(fig.layout.title.text), font=dict(size=16), x=0.02,
                    yref="paper", y=1, yanchor="bottom", pad=dict(b=10)),
     )
+    fig.update_geos(domain_x=[0, 1])
     fig.update_coloraxes(colorbar=dict(
         orientation="h", lenmode="fraction", len=1, x=0.5, xanchor="center",
         y=below(6), yanchor="top", thickness=12,
         title=dict(side="top"), tickfont=dict(size=10),
     ))
     fig.update_annotations(y=below(84), yanchor="top", x=0, xanchor="left")
-    fig.update_layout(
-        updatemenus=[dict(x=0, xanchor="left", pad=dict(t=126, r=10))],
-        sliders=[dict(x=0.27, len=0.68, pad=dict(t=118, b=10))],  # room for the last year label
-    )
+    fig.update_layout(sliders=[dict(pad=dict(l=8, r=8, t=118, b=10))])  # the sides: room for the first and last year
     return fig
 
 

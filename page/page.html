@@ -104,11 +104,16 @@ Syrians under Temporary Protection.</p>
 </div>
 
 <h2>Interactive Maps</h2>
-<p>Use the <strong>year slider</strong> on each map to see how refugee flows evolved over time.
+<p>Press <strong>Play</strong> or use the <strong>year slider</strong> under each map to see how refugee flows evolved over time.
 Hover over countries (or tap them) for detailed statistics including recognition rates (recognized ÷ total decisions).</p>
-<div class="segmented" role="group" aria-label="Map">
-  <button type="button" data-map-button="to" aria-pressed="true">Applications TO Turkey</button>
-  <button type="button" data-map-button="from" aria-pressed="false">Applications FROM Turkey</button>
+<div class="map-tools">
+  <div class="segmented" role="group" aria-label="Map">
+    <button type="button" data-map-button="to" aria-pressed="true">Applications TO Turkey</button>
+    <button type="button" data-map-button="from" aria-pressed="false">Applications FROM Turkey</button>
+  </div>
+  <div class="segmented" role="group" aria-label="Years">
+    <button type="button" data-play aria-pressed="false">Play</button>
+  </div>
 </div>
 <noscript><p>The maps need JavaScript. The rest of the page works without it.</p></noscript>
 <div class="map" id="map-to" role="group" aria-label="Map of applications to Turkey"></div>

@@ -19,7 +19,10 @@ def create_applications_to_turkey_map(theme='light'):
         side='Country of Origin',
         title='First-Time Asylum Applications to Turkey by Origin Country (2000-2018)',
         turkey_label='Turkey (Destination)',
-        view=dict(fitbounds='locations'),
+        # From the Dominican Republic to East Asia: every country of origin, except
+        # for the north and far east of Russia. Fitting the view to the countries
+        # of each year would make the map jump while the years play.
+        view=dict(fitbounds=False, projection_rotation_lon=36, lonaxis_range=[-75, 147], lataxis_range=[-36, 64]),
         # Later figures come from the Turkish government instead of UNHCR, and
         # name only three or four countries a year.
         last_year=2018,
@@ -66,7 +69,11 @@ def _map_data(apps_key, decisions_key, side, last_year=None):
 
 
 def _build_map(theme, *, apps_key, decisions_key, side, title, turkey_label, view, last_year=None):
-    """An animated map of applications by country, with Turkey outlined.
+    """A map of applications by country, with a year slider and Turkey outlined.
+
+    It opens on the last year. The page has its own Play button instead of
+    Plotly's, which turn white under the pointer, also in dark mode, and report
+    an error in the browser when they are stopped.
 
     The page recolours trace 1 (the outline) and annotation 0 (the source note)
     by position: see theme_patch() in plot_theme.py.
@@ -86,9 +93,14 @@ def _build_map(theme, *, apps_key, decisions_key, side, title, turkey_label, vie
         title=title,
     )
     fig.update_layout(height=600, template=template(theme), **page_layout(theme))
-    fig.update_geos(visible=False, projection_type='natural earth', **view, **map_geo(theme))
-    fig.update_coloraxes(colorbar=dict(title='Number of<br>Applications', thickness=15, len=0.7))
+    # The colourbar stands beside the map, inside the figure, so that the slider gets the full width.
+    fig.update_geos(visible=False, projection_type='natural earth', domain_x=[0, 0.87], **view, **map_geo(theme))
+    fig.update_coloraxes(colorbar=dict(title='Number of<br>Applications', thickness=15, len=0.7, x=0.87))
     apply_binned_scale(fig, theme)
+
+    fig.data[0].update(fig.frames[-1].data[0])
+    fig.layout.updatemenus = ()
+    fig.update_layout(sliders=[dict(active=len(fig.frames) - 1, currentvalue_prefix='Year: ', x=0, len=1)])
 
     fig.add_trace(
         go.Choropleth(
