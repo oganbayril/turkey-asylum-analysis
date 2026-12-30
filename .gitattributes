@@ -1,2 +1,9 @@
 *.html linguist-vendored
 *.ipynb linguist-documentation
+
+# Always LF: uploads compare these files byte by byte, and the server's shell cannot run CRLF scripts.
+/site/** text=auto eol=lf
+/page/** text=auto eol=lf
+/deploy/** text eol=lf
+/site/plotly-geo-*.min.js linguist-vendored
+/site/topojson/** linguist-vendored

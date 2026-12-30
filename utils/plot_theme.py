@@ -1,8 +1,8 @@
-"""Shared chart look for the dashboard (portfolio theme, light and dark).
+"""Shared chart look for the web page (portfolio theme, light and dark).
 
 Colours come only from data_palette.py. Fonts: Inter for text, Fraunces for
-titles; the browser gets them from the app's self-hosted @font-face rules
-(.streamlit/config.toml), matplotlib from the TTFs in utils/fonts.
+titles; the browser gets them from site/fonts (page/page.css), matplotlib from
+the TTFs in utils/fonts.
 """
 import textwrap
 from pathlib import Path
@@ -40,13 +40,8 @@ def map_geo(theme="light"):
 
 
 def page_layout(theme="light"):
-    """Background and text, to set on each figure as well as in the template.
-
-    Streamlit's chart wrapper fills paper_bgcolor, plot_bgcolor and font from
-    the page's *current* theme whenever the figure leaves them unset (a
-    template value does not count), so a chart drawn for the other theme would
-    take the wrong background and text colour.
-    """
+    """Background and text, set on each figure as well as in the template.
+    theme_patch() replaces them in both when the viewer switches theme."""
     t = dp.TOKENS[theme]
     return dict(
         paper_bgcolor=t["paper"],
@@ -243,7 +238,7 @@ def chart_panels(rows, cols, layout="wide", figsize=WIDE_CHART_SIZE, **kwargs):
 
 
 def save_chart(fig, stem, theme="light", layout="wide"):
-    """Save a finished chart for the dashboard. Notebooks show only the wide layout."""
+    """Save a finished chart for the web page. Notebooks show only the wide layout."""
     import matplotlib.pyplot as plt
 
     path = VISUALIZATIONS_DIR / static_chart_name(stem, theme, layout)

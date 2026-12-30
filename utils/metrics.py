@@ -1,4 +1,4 @@
-"""Definitions shared by the notebooks, the maps and the dashboard."""
+"""Definitions shared by the notebooks, the maps and the web page."""
 
 # UNHCR application types that include a person's first application. Appeals,
 # court reviews and repeat applications are left out, as they count the same

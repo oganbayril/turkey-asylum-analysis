@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+__SHARE_TAGS__
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>__EARLY_THEME__</script>
+<script src="__PLOTLY__" defer></script>
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>__TITLE__</h1>
+<div class="segmented" role="group" aria-label="Colour theme">
+  <button type="button" data-theme-button="system" aria-pressed="true">System</button>
+  <button type="button" data-theme-button="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme-button="dark" aria-pressed="false">Dark</button>
+</div>
+</header>
+
+<p>Interactive exploration of refugee and asylum seeker flows involving Turkey from 2000-2025.
+This page examines Turkey's unique dual role as both a major refugee host country and a source of asylum seekers:</p>
+<ul>
+  <li>Refugees seeking asylum <strong>IN</strong> Turkey (mainly from Afghanistan, Iraq, Iran)</li>
+  <li>Turkish citizens seeking asylum <strong>abroad</strong> (post-2016 surge)</li>
+</ul>
+<p><strong>Note:</strong> Data for applications TO Turkey is less detailed after 2018. The Turkish
+government took over registration from UNHCR that September.</p>
+
+<details>
+<summary>Data Limitations &amp; Important Context</summary>
+<div class="details-body">
+<h3>Definitions</h3>
+<p><strong>Applications</strong> are first-time applications. Appeals, court reviews and repeat applications are left out,
+because they count the same person again. A few countries, mainly Austria, report first applications and
+appeals together, and those are kept. Some countries, mainly the UK and US, report some years
+as cases, which can cover more than one person.</p>
+<p><strong>Accepted</strong> is recognized refugees plus people given a weaker status (complementary protection). They are
+counted in the year of the decision, which is often later than the year of the application.</p>
+<p><strong>Refugees</strong> is the number living in a country at the end of a year, including people under Temporary
+Protection. It is a total, not a yearly flow, so it cannot be added to applications.</p>
+<p><strong>Recognition rate</strong> is recognized refugees ÷ total decisions. Total decisions include rejected and otherwise
+closed cases, and decisions on appeal. Some countries report many more appeals than others, so small
+differences between countries mean little.</p>
+
+<h3>Data Completeness Issues</h3>
+<p><strong>Syrian refugees:</strong> Applications and decisions cover the formal asylum procedure only. Turkey's ~2.3 million
+Syrian refugees (end of 2025) are under "Temporary Protection", outside that procedure. They appear only in
+the number of refugees living in Turkey.</p>
+<p><strong>Decisions by Turkey:</strong> UNHCR has none after 2023, so the number accepted by Turkey stops there.</p>
+<p><strong>United States in 2025:</strong> UNHCR has only one of the two figures that the US normally reports. The missing one was
+3,099 applications in 2024, so applications from Turkey and people accepted abroad are too low for 2025.</p>
+<p><strong>Change after 2018:</strong> Until September 2018, UNHCR registered non-Syrian asylum seekers in Turkey. Later
+figures come from the Turkish government and name only three or four countries of origin a year. Others,
+such as Somalia, no longer appear separately. Part of the fall after 2018 may come from this change.</p>
+<p><strong>Recognition vs. immigration:</strong> Recognition rates reflect formal asylum/refugee decisions only, not other
+immigration pathways (work visas, student visas, family reunification, etc.).</p>
+
+<h3>Implications</h3>
+<p>The "FROM Turkey" data (Turkish asylum seekers abroad) is more complete and reliable for recent years,
+while "TO Turkey" applications leave out most Syrians in every year, so they significantly underrepresent the
+true scale of Turkey's refugee population. For that, use the number of refugees living in Turkey.
+Comparisons across 2018 should be interpreted with caution.</p>
+</div>
+</details>
+
+<h2>Quick Stats</h2>
+<dl class="stats">
+__STATS__
+</dl>
+<p class="caption">Applications and people accepted are totals for 2000-2025, but decisions by Turkey end in 2023. Appeals, court reviews and
+repeat applications are not counted. Accepted means refugee status or a weaker protection. Only the refugee numbers include
+Syrians under Temporary Protection.</p>
+
+<h2>Key Findings</h2>
+<div class="columns">
+<section>
+<h3>Turkey as Refugee Host</h3>
+<ul>
+  <li>Applications peaked at ~133k in 2015, mostly from Afghanistan and Iraq</li>
+  <li>Few Syrians applied: most are under Temporary Protection, outside the asylum procedure</li>
+  <li>~2.4 million refugees lived in Turkey at the end of 2025, nearly all of them Syrians</li>
+  <li>Recognition rates varied widely by nationality</li>
+</ul>
+</section>
+<section>
+<h3>Turkey as Origin Country</h3>
+<ul>
+  <li>Initial surge after 2016 coup attempt</li>
+  <li>Dramatic increase 2021-2023. The EU's asylum agency
+      <a href="https://www.euaa.europa.eu/latest-asylum-trends-annual-analysis/applications">links it</a>
+      to repression and economic problems</li>
+  <li>Applications peaked at ~125k in 2023</li>
+  <li>~149k refugees from Turkey lived abroad at the end of 2025</li>
+</ul>
+</section>
+</div>
+
+<h2>Interactive Maps</h2>
+<p>Use the <strong>year slider</strong> on each map to see how refugee flows evolved over time.
+Hover over countries (or tap them) for detailed statistics including recognition rates (recognized ÷ total decisions).</p>
+<div class="segmented" role="group" aria-label="Map">
+  <button type="button" data-map-button="to" aria-pressed="true">Applications TO Turkey</button>
+  <button type="button" data-map-button="from" aria-pressed="false">Applications FROM Turkey</button>
+</div>
+<noscript><p>The maps need JavaScript. The rest of the page works without it.</p></noscript>
+<div class="map" id="map-to" role="group" aria-label="Map of applications to Turkey"></div>
+<div class="map" id="map-from" role="group" aria-label="Map of applications from Turkey" hidden></div>
+
+<h2>Detailed Analysis</h2>
+<p>The following charts provide deeper statistical insights into application volumes,
+recognition rates by nationality, temporal trends, and the number of refugees. Expand each section to explore.</p>
+
+<details>
+<summary>Turkey as a Refugee Host Country</summary>
+<div class="details-body">
+__CHART_to_turkey_analysis__
+<p class="caption"><strong>Key Insights:</strong> Afghanistan sent the most applications overall (~388k), followed by Iraq (~300k).
+Syria has the highest recognition rate among top applicant countries (~94% of decisions), with others varying significantly.
+The ~9k applications without a named country of origin (various, unknown or stateless) count in the yearly totals, but
+are not ranked as a country.</p>
+</div>
+</details>
+
+<details>
+<summary>Turkey as an Origin Country</summary>
+<div class="details-body">
+__CHART_from_turkey_analysis__
+<p class="caption"><strong>Key Insights:</strong> Germany received the most Turkish asylum applications (~231k), followed by France.
+Recognition rates vary widely by destination country, with Canada showing the highest among the top 10 (~81% of decisions).
+These rates include appeals, which can change the order: the United Kingdom is above Germany (19.3% and 13.4%), but below
+it without appeals and repeat applications (15.6% and 16.7%).
+The US figure for 2025 is incomplete, so its line falls too far that year.</p>
+</div>
+</details>
+
+<details>
+<summary>Comparative Analysis: Turkey's Dual Role</summary>
+<div class="details-body">
+__CHART_comparison_analysis__
+<p class="caption"><strong>Key Insight:</strong> First-time applications from Turkey have exceeded those to Turkey every year since 2022.
+This also happened in 2000-2006 and 2009. In 2007 the two numbers were almost the same. From 2010 to 2021, Turkey received
+more than its citizens filed abroad (in formal applications tracked by UNHCR).</p>
+</div>
+</details>
+
+<details>
+<summary>Refugee Population: In Turkey and From Turkey</summary>
+<div class="details-body">
+__CHART_refugee_population__
+<p class="caption"><strong>Key Insights:</strong> Refugees in Turkey peaked at ~3.8 million in 2021 and fell to ~2.4 million by the end of 2025. About 98% are Syrians.
+Refugees from Turkey living abroad rose from ~58k in 2016 to ~149k in 2025, with the most in Germany (~49k). Earlier years
+are not shown, because UNHCR changed how it counts refugees in Germany in 2013.</p>
+</div>
+</details>
+</main>
+
+<footer>
+<p>Data: UNHCR Population Statistics Database | Analysis: 2000-2025<br>
+<a href="https://github.com/oganbayril/turkey-asylum-analysis">View on GitHub</a>
+for detailed methodology and Jupyter notebooks</p>
+<p><a href="https://oganbayril.com/projects">Part of oganbayril.com</a></p>
+</footer>
+<script type="application/json" id="map-data">__MAP_DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>
