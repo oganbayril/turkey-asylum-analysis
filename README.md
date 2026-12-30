@@ -2,7 +2,7 @@
 
 An interactive data analysis project examining Turkey's dual role as both a major refugee host country and a source of asylum seekers (2000-2025).
 
-![Dashboard Preview](visualizations/dashboard_screenshot.png)
+![Preview of the web page](visualizations/page_screenshot.png)
 
 ## 📊 Project Overview
 
@@ -15,12 +15,12 @@ This project analyzes UNHCR asylum application and decision data to explore refu
 
 - **Interactive Choropleth Maps** - Year-by-year animated visualizations showing refugee movements with country-level detail
 - **Statistical Analysis** - Application volumes, people accepted, recognition rates, refugee population, and temporal trends across 25+ years
-- **Live Dashboard** - Streamlit-powered interactive exploration tool with year sliders and detailed breakdowns
+- **Web Page** - The maps with year sliders and detailed breakdowns, as a static page that needs no server-side code
 - **Comprehensive Documentation** - Fully documented Jupyter notebooks covering data cleaning, analysis, and visualization
 
 ## 🎯 Live Demo
 
-**[View Interactive Dashboard](https://turkey-asylum-analysis-97r3muw7kmhy7iycvs4fyn.streamlit.app/)**
+**[turkey-asylum.oganbayril.com](https://turkey-asylum.oganbayril.com/)**
 
 Explore the data yourself with interactive maps, year sliders, and detailed statistical breakdowns.
 
@@ -72,13 +72,15 @@ turkey-asylum-analysis/
 │   ├── plot_theme.py          # Shared chart look, light and dark
 │   ├── data_palette.py        # Colours for charts, maps and the page
 │   └── fonts/                 # Fonts for the static charts
-├── static/                    # Fonts and icon served by the dashboard
+├── page/                      # Source of the web page: text, styles, script
+├── site/                      # The built page, exactly as it is online
+├── deploy/                    # Uploads site/ to the server
 ├── visualizations/
 │   ├── applications_to_turkey_map.html
 │   ├── applications_from_turkey_map.html
 │   └── *.png                  # Static analysis figures
-├── tests/                     # Checks on the data, maps and quoted figures
-├── dashboard.py               # Streamlit dashboard application
+├── tests/                     # Checks on the data, maps, quoted figures and the page
+├── build_site.py              # Builds site/ from the data, the charts and page/
 ├── pyproject.toml             # Dependencies (exact versions in uv.lock)
 ├── requirements.txt           # The same versions, for pip
 ├── DATA_NOTES.md              # Definitions, decisions and known data issues
@@ -120,20 +122,29 @@ jupyter notebook
 
 Navigate to `/notebooks` and run them in order (01 → 02 → 03)
 
-4. **Run the dashboard locally**
+4. **Open the web page locally**
 ```bash
 # Using uv
-uv run streamlit run dashboard.py
+uv run python -m http.server -d site
 
 # Or using pip
-streamlit run dashboard.py
+python -m http.server -d site
 ```
+Then open http://localhost:8000.
+
+After changing the data, a chart or `page/`, build it again with `uv run python build_site.py` (needs Edge or Chrome for the link-preview picture).
 
 5. **Run the tests** (needs uv)
 ```bash
 uv run pytest
 ```
-They check the definitions, the maps, and that the figures quoted in the text match the data. GitHub runs them on every pull request.
+They check the definitions, the maps, that the figures quoted in the text match the data, and that `site/` is up to date. GitHub runs them on every pull request, except `tests/test_browser.py`, which opens the page in Edge or Chrome.
+
+6. **Put the page online** (with access to the server)
+```bash
+bash deploy/upload.sh --check   # only list what differs
+bash deploy/upload.sh
+```
 
 ## 📊 Data Source
 
@@ -151,7 +162,7 @@ Definitions, decisions and known data issues: [DATA_NOTES.md](DATA_NOTES.md).
 - **Pandas** - Data manipulation and analysis
 - **Plotly** - Interactive choropleth maps
 - **Matplotlib & Seaborn** - Statistical visualizations
-- **Streamlit** - Interactive dashboard framework
+- **HTML, CSS and JavaScript** - The web page, without a framework
 - **Jupyter** - Analysis notebooks
 
 ## 🔮 Future Enhancements

@@ -19,8 +19,9 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - name: Install (fails if uv.lock is out of date)
         run: uv sync --locked
+      # The browser tests are run on the owner's computer, before each upload.
       - name: Run the tests
-        run: uv run --no-sync pytest
+        run: uv run --no-sync pytest --ignore=tests/test_browser.py
       - name: Check that requirements.txt matches uv.lock
         run: |
           uv export --frozen --no-dev --no-hashes --no-emit-project --no-header -q -o /tmp/requirements.txt

@@ -78,7 +78,7 @@ def test_note_counts_applications_the_map_cannot_show(clean):
 @pytest.mark.parametrize('theme', dp.THEMES)
 @pytest.mark.parametrize('name', MAPS)
 def test_theme_patch_fits_the_map(name, theme):
-    """The page recolours trace 1 and annotation 0 by position (dashboard.py)."""
+    """The page recolours trace 1 and annotation 0 by position (page/page.js)."""
     fig = MAPS[name][0](theme)
     patch = theme_patch(theme)
     assert list(fig.data[1].locations) == ['TUR']

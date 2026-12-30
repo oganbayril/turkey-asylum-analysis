@@ -1,4 +1,4 @@
-"""The static charts saved by notebook 02, which the dashboard shows as images."""
+"""The static charts saved by notebook 02, which the web page shows as images."""
 import pytest
 from PIL import Image
 
